@@ -1,0 +1,757 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/21/2026 3:46:29 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="HELLO-KITTY-S-L"
+  DTS:CreatorName="HELLO-KITTY-S-L\BEN SAID"
+  DTS:DTSID="{8EA40C8C-DEFE-4904-9282-91CC62F2761F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="3072"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{BFDF2294-3E84-4CE6-80A9-FEC4DCB2F670}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Charger_SA_Barrage"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{0630CD83-784C-4B1C-A024-28E909CD2C03}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Charger_SA_Barrage"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[SA_Barrage]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FAECC25E-1931-497A-B872-0657C3AE1102}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Source_Fichier]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Source_Fichier"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_Fichier]"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Source_Fichier]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Feuille]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Feuille"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Feuille]"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Feuille]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Disposition]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Disposition"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Disposition]"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Disposition]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Ligne_Source]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Ligne_Source"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Ligne_Source]"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Ligne_Source]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Barrage]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Barrage"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Barrage]"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Barrage]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Apports_Mois]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Apports_Mois"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Apports_Mois]"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Apports_Mois]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Apports_Cumules]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Apports_Cumules"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Apports_Cumules]"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Apports_Cumules]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Taux_Remplissage]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Taux_Remplissage"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Taux_Remplissage]"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Taux_Remplissage]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Reserve]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Reserve"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Reserve]"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Reserve]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Reserve_N1]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Reserve_N1"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Reserve_N1]"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Reserve_N1]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Barrage_Arabe]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Barrage_Arabe"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Barrage_Arabe]"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Barrage_Arabe]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_Fichier]"
+                      dataType="wstr"
+                      length="100"
+                      name="Source_Fichier" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Feuille]"
+                      dataType="wstr"
+                      length="20"
+                      name="Feuille" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Disposition]"
+                      dataType="wstr"
+                      length="5"
+                      name="Disposition" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Ligne_Source]"
+                      dataType="wstr"
+                      length="10"
+                      name="Ligne_Source" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Barrage]"
+                      dataType="wstr"
+                      length="100"
+                      name="Barrage" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Apports_Mois]"
+                      dataType="wstr"
+                      length="50"
+                      name="Apports_Mois" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Apports_Cumules]"
+                      dataType="wstr"
+                      length="50"
+                      name="Apports_Cumules" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Taux_Remplissage]"
+                      dataType="wstr"
+                      length="50"
+                      name="Taux_Remplissage" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Reserve]"
+                      dataType="wstr"
+                      length="50"
+                      name="Reserve" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Reserve_N1]"
+                      dataType="wstr"
+                      length="50"
+                      name="Reserve_N1" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Barrage_Arabe]"
+                      dataType="wstr"
+                      length="200"
+                      name="Barrage_Arabe" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Chargement]"
+                      dataType="dbTimeStamp"
+                      name="Date_Chargement" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Charger_SA_Barrage\Source Excel"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Source Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source Excel"
+              name="Source Excel"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">Staging_Barrages$</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappage des paramètres de la commande SQL en variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Charger_SA_Barrage\Source Excel.Connections[OleDbConnection]"
+                  connectionManagerID="{B7CBD873-51C3-4DEF-BFBD-D91B490FC3E3}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Gestionnaire de connexions Excel]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel]"
+                  name="Sortie de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Source_Fichier]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Source_Fichier]"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Source_Fichier]"
+                      name="Source_Fichier"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Feuille]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Feuille]"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Feuille]"
+                      name="Feuille"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Disposition]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Disposition]"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Disposition]"
+                      name="Disposition"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Ligne_Source]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Ligne_Source]"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Ligne_Source]"
+                      name="Ligne_Source"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Barrage]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Barrage]"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Barrage]"
+                      name="Barrage"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Apports_Mois]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Apports_Mois]"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Apports_Mois]"
+                      name="Apports_Mois"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Apports_Cumules]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Apports_Cumules]"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Apports_Cumules]"
+                      name="Apports_Cumules"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Taux_Remplissage]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Taux_Remplissage]"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Taux_Remplissage]"
+                      name="Taux_Remplissage"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Reserve]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Reserve]"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Reserve]"
+                      name="Reserve"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Reserve_N1]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Reserve_N1]"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Reserve_N1]"
+                      name="Reserve_N1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Barrage_Arabe]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Barrage_Arabe]"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].Columns[Barrage_Arabe]"
+                      name="Barrage_Arabe"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Source_Fichier]"
+                      dataType="wstr"
+                      length="255"
+                      name="Source_Fichier" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Feuille]"
+                      dataType="wstr"
+                      length="255"
+                      name="Feuille" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Disposition]"
+                      dataType="wstr"
+                      length="255"
+                      name="Disposition" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Ligne_Source]"
+                      dataType="wstr"
+                      length="255"
+                      name="Ligne_Source" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Barrage]"
+                      dataType="wstr"
+                      length="255"
+                      name="Barrage" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Apports_Mois]"
+                      dataType="wstr"
+                      length="255"
+                      name="Apports_Mois" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Apports_Cumules]"
+                      dataType="wstr"
+                      length="255"
+                      name="Apports_Cumules" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Taux_Remplissage]"
+                      dataType="wstr"
+                      length="255"
+                      name="Taux_Remplissage" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Reserve]"
+                      dataType="wstr"
+                      length="255"
+                      name="Reserve" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Reserve_N1]"
+                      dataType="wstr"
+                      length="255"
+                      name="Reserve_N1" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Barrage_Arabe]"
+                      dataType="wstr"
+                      length="255"
+                      name="Barrage_Arabe" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Source_Fichier]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Source_Fichier]"
+                      name="Source_Fichier" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Feuille]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Feuille]"
+                      name="Feuille" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Disposition]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Disposition]"
+                      name="Disposition" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Ligne_Source]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Ligne_Source]"
+                      name="Ligne_Source" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Barrage]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Barrage]"
+                      name="Barrage" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Apports_Mois]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Apports_Mois]"
+                      name="Apports_Mois" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Apports_Cumules]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Apports_Cumules]"
+                      name="Apports_Cumules" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Taux_Remplissage]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Taux_Remplissage]"
+                      name="Taux_Remplissage" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Reserve]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Reserve]"
+                      name="Reserve" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Reserve_N1]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Reserve_N1]"
+                      name="Reserve_N1" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Barrage_Arabe]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Barrage_Arabe]"
+                      name="Barrage_Arabe" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Charger_SA_Barrage.Paths[Sortie de source Excel]"
+              endId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source Excel"
+              startId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_Vider_SA_Barrage"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{F9B2C76F-36AE-4E95-B130-9BBF9D1E2D74}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_Vider_SA_Barrage"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FAECC25E-1931-497A-B872-0657C3AE1102}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.SA_Barrage" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{3C6E70BC-368B-49DA-97C2-5EEEF2569430}"
+      DTS:From="Package\SQL_Vider_SA_Barrage"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\DFT_Charger_SA_Barrage" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="200.8,41.6"
+          Id="Package\DFT_Charger_SA_Barrage"
+          TopLeft="135.714286003186,90.999999920235" />
+        <NodeLayout
+          Size="188,41.6"
+          Id="Package\SQL_Vider_SA_Barrage"
+          TopLeft="90.7142859073926,24.4705882138447" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="184.714285907393,66.0705882138447">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="51.4000000957932,24.9294117063903"
+              Start="0,0"
+              End="51.4000000957932,17.4294117063903">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.46470585319514" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.46470585319514"
+                    Point2="0,12.4647058531951"
+                    Point3="4,12.4647058531951" />
+                  <mssgle:LineSegment
+                    End="47.4000000957932,12.4647058531951" />
+                  <mssgle:CubicBezierSegment
+                    Point1="47.4000000957932,12.4647058531951"
+                    Point2="51.4000000957932,12.4647058531951"
+                    Point3="51.4000000957932,16.4647058531951" />
+                  <mssgle:LineSegment
+                    End="51.4000000957932,17.4294117063903" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_Charger_SA_Barrage">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="138.4,41.6"
+          Id="Package\DFT_Charger_SA_Barrage\Source Excel"
+          TopLeft="92.1428573390051,104.764705790523" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT_Charger_SA_Barrage\Destination OLE DB"
+          TopLeft="287.142857754109,232.470588031525" />
+        <EdgeLayout
+          Id="Package\DFT_Charger_SA_Barrage.Paths[Sortie de source Excel]"
+          TopLeft="161.342857339005,146.364705790523">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="211.000000415104,86.105882241002"
+              Start="0,0"
+              End="211.000000415104,78.605882241002">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.052941120501" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,39.052941120501"
+                    Point2="0,43.052941120501"
+                    Point3="4,43.052941120501" />
+                  <mssgle:LineSegment
+                    End="207.000000415104,43.052941120501" />
+                  <mssgle:CubicBezierSegment
+                    Point1="207.000000415104,43.052941120501"
+                    Point2="211.000000415104,43.052941120501"
+                    Point3="211.000000415104,47.052941120501" />
+                  <mssgle:LineSegment
+                    End="211.000000415104,78.605882241002" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Charger_SA_Barrage\Source Excel">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Charger_SA_Barrage\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
