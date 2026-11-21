@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0"?>
 <DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
-  DTS:ObjectName="Gestionnaire de connexions Excel"
+  DTS:ObjectName="Excel_Barrages"
   DTS:DTSID="{B7CBD873-51C3-4DEF-BFBD-D91B490FC3E3}"
   DTS:CreationName="EXCEL">
   <DTS:ObjectData>

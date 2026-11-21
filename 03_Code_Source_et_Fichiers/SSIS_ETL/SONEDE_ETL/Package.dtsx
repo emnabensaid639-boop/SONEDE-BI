@@ -11,8 +11,8 @@
   DTS:LocaleID="3072"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="10"
-  DTS:VersionGUID="{616A750D-5D53-4EA0-AE28-85C46CC19B9E}">
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{21DF1B7B-F292-4A22-A6FB-F0CAD2AEEEAA}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -314,7 +314,7 @@
                 <connection
                   refId="Package\DFT_Charger_SA_Barrage\Source Excel.Connections[OleDbConnection]"
                   connectionManagerID="{B7CBD873-51C3-4DEF-BFBD-D91B490FC3E3}:external"
-                  connectionManagerRefId="Project.ConnectionManagers[Gestionnaire de connexions Excel]"
+                  connectionManagerRefId="Project.ConnectionManagers[Excel_Barrages]"
                   description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
                   name="OleDbConnection" />
               </connections>
@@ -588,6 +588,417 @@
               endId="Package\DFT_Charger_SA_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
               name="Sortie de source Excel"
               startId="Package\DFT_Charger_SA_Barrage\Source Excel.Outputs[Sortie de source Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Charger_SA_Production_Pole"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{34653DC7-40B1-4982-955F-3CE65B1D52E9}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Charger_SA_Production_Pole"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Charger_SA_Production_Pole\Conversion de données"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Conversion de données;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Conversion de données"
+              name="Conversion de données"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Charger_SA_Production_Pole\Conversion de données.Inputs[Entrée de conversion de données]"
+                  name="Entrée de conversion de données">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Conversion de données.Inputs[Entrée de conversion de données].Columns[Annee]"
+                      cachedDataType="r8"
+                      cachedName="Annee"
+                      lineageId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel].Columns[Annee]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Conversion de données.Inputs[Entrée de conversion de données].Columns[Production_eau_potable_par_pôle_m3]"
+                      cachedDataType="r8"
+                      cachedName="Production_eau_potable_par_pôle_m3"
+                      lineageId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel].Columns[Production_eau_potable_par_pôle_m3]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Charger_SA_Production_Pole\Conversion de données.Outputs[Sortie de conversion de données]"
+                  exclusionGroup="1"
+                  name="Sortie de conversion de données"
+                  synchronousInputId="Package\DFT_Charger_SA_Production_Pole\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of Annee]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\DFT_Charger_SA_Production_Pole\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of Annee]"
+                      name="Copy of Annee"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel].Columns[Annee]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of Production_eau_potable_par_pôle_m3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\DFT_Charger_SA_Production_Pole\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of Production_eau_potable_par_pôle_m3]"
+                      name="Copy of Production_eau_potable_par_pôle_m3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel].Columns[Production_eau_potable_par_pôle_m3]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Charger_SA_Production_Pole\Conversion de données.Outputs[Sortie d'erreur de conversion de données]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de conversion de données"
+                  synchronousInputId="Package\DFT_Charger_SA_Production_Pole\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_SA_Production_Pole\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_SA_Production_Pole\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[SA_Production_Pole]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FAECC25E-1931-497A-B872-0657C3AE1102}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Copy of Annee]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of Annee"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\DFT_Charger_SA_Production_Pole\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of Annee]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Production_eau_potable_par_pôle_m3]"
+                      cachedDataType="r8"
+                      cachedName="Production_eau_potable_par_pôle_m3"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Production_Mm3]"
+                      lineageId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel].Columns[Production_eau_potable_par_pôle_m3]" />
+                    <inputColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Pôles de production]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Pôles de production"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Pole_Production]"
+                      lineageId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel].Columns[Pôles de production]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      dataType="wstr"
+                      length="10"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Pole_Production]"
+                      dataType="wstr"
+                      length="150"
+                      name="Pole_Production" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Production_Mm3]"
+                      dataType="wstr"
+                      length="50"
+                      name="Production_Mm3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Chargement]"
+                      dataType="dbTimeStamp"
+                      name="Date_Chargement" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Charger_SA_Production_Pole\Source Excel"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Source Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source Excel"
+              name="Source Excel"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">Feuil1$</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappage des paramètres de la commande SQL en variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Connections[OleDbConnection]"
+                  connectionManagerID="{73A42C51-D322-404D-B557-4B65AF4BBA54}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Excel_Production_Pole]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel]"
+                  name="Sortie de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel].Columns[Annee]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Annee]"
+                      lineageId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel].Columns[Annee]"
+                      name="Annee"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel].Columns[Pôles de production]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Pôles de production]"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel].Columns[Pôles de production]"
+                      name="Pôles de production"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel].Columns[Production_eau_potable_par_pôle_m3]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Production_eau_potable_par_pôle_m3]"
+                      lineageId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel].Columns[Production_eau_potable_par_pôle_m3]"
+                      name="Production_eau_potable_par_pôle_m3"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Annee]"
+                      dataType="r8"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Pôles de production]"
+                      dataType="wstr"
+                      length="255"
+                      name="Pôles de production" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Production_eau_potable_par_pôle_m3]"
+                      dataType="r8"
+                      name="Production_eau_potable_par_pôle_m3" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie d'erreur de source Excel]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Annee]"
+                      dataType="r8"
+                      lineageId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Annee]"
+                      name="Annee" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Pôles de production]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Pôles de production]"
+                      name="Pôles de production" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Production_eau_potable_par_pôle_m3]"
+                      dataType="r8"
+                      lineageId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Production_eau_potable_par_pôle_m3]"
+                      name="Production_eau_potable_par_pôle_m3" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Charger_SA_Production_Pole.Paths[Sortie de conversion de données]"
+              endId="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de conversion de données"
+              startId="Package\DFT_Charger_SA_Production_Pole\Conversion de données.Outputs[Sortie de conversion de données]" />
+            <path
+              refId="Package\DFT_Charger_SA_Production_Pole.Paths[Sortie de source Excel]"
+              endId="Package\DFT_Charger_SA_Production_Pole\Conversion de données.Inputs[Entrée de conversion de données]"
+              name="Sortie de source Excel"
+              startId="Package\DFT_Charger_SA_Production_Pole\Source Excel.Outputs[Sortie de source Excel]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -1114,6 +1525,14 @@
       DTS:LogicalAnd="True"
       DTS:ObjectName="Contrainte 1"
       DTS:To="Package\DFT_Charger_SA_Production_Source" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{BD393CB4-8FAC-485C-A7FE-D6E4FEA0CE3E}"
+      DTS:From="Package\DFT_Charger_SA_Production_Source"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\DFT_Charger_SA_Production_Pole" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
@@ -1130,37 +1549,37 @@
         <NodeLayout
           Size="200.8,41.6"
           Id="Package\DFT_Charger_SA_Barrage"
-          TopLeft="135.714286003186,90.999999920235" />
+          TopLeft="189.285714688654,128.470588122685" />
         <NodeLayout
           Size="188,41.6"
           Id="Package\SQL_Vider_Staging"
-          TopLeft="90.7142859073926,24.4705882138447" />
+          TopLeft="107.857143086742,62.7058822979771" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte]"
-          TopLeft="184.714285907393,66.0705882138447">
+          TopLeft="201.857143086742,104.305882297977">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="51.4000000957932,24.9294117063903"
+              EndConnector="87.8285716019114,24.1647058247076"
               Start="0,0"
-              End="51.4000000957932,17.4294117063903">
+              End="87.8285716019114,16.6647058247076">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,8.46470585319514" />
+                    End="0,8.08235291235381" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,8.46470585319514"
-                    Point2="0,12.4647058531951"
-                    Point3="4,12.4647058531951" />
+                    Point1="0,8.08235291235381"
+                    Point2="0,12.0823529123538"
+                    Point3="4,12.0823529123538" />
                   <mssgle:LineSegment
-                    End="47.4000000957932,12.4647058531951" />
+                    End="83.8285716019114,12.0823529123538" />
                   <mssgle:CubicBezierSegment
-                    Point1="47.4000000957932,12.4647058531951"
-                    Point2="51.4000000957932,12.4647058531951"
-                    Point3="51.4000000957932,16.4647058531951" />
+                    Point1="83.8285716019114,12.0823529123538"
+                    Point2="87.8285716019114,12.0823529123538"
+                    Point3="87.8285716019114,16.0823529123538" />
                   <mssgle:LineSegment
-                    End="51.4000000957932,17.4294117063903" />
+                    End="87.8285716019114,16.6647058247076" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1175,30 +1594,62 @@
           TopLeft="265.714286279922,203.411764527584" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 1]"
-          TopLeft="236.114286003186,132.599999920235">
+          TopLeft="289.685714688654,170.070588122685">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="155.600000276736,70.8117646073491"
+              EndConnector="102.028571591268,33.3411764048994"
               Start="0,0"
-              End="155.600000276736,63.3117646073491">
+              End="102.028571591268,25.8411764048994">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,31.4058823036745" />
+                    End="0,12.6705882024497" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,31.4058823036745"
-                    Point2="0,35.4058823036745"
-                    Point3="4,35.4058823036745" />
+                    Point1="0,12.6705882024497"
+                    Point2="0,16.6705882024497"
+                    Point3="4,16.6705882024497" />
                   <mssgle:LineSegment
-                    End="151.600000276736,35.4058823036745" />
+                    End="98.0285715912678,16.6705882024497" />
                   <mssgle:CubicBezierSegment
-                    Point1="151.600000276736,35.4058823036745"
-                    Point2="155.600000276736,35.4058823036745"
-                    Point3="155.600000276736,39.4058823036745" />
+                    Point1="98.0285715912678,16.6705882024497"
+                    Point2="102.028571591268,16.6705882024497"
+                    Point3="102.028571591268,20.6705882024497" />
                   <mssgle:LineSegment
-                    End="155.600000276736,63.3117646073491" />
+                    End="102.028571591268,25.8411764048994" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="240,41.6"
+          Id="Package\DFT_Charger_SA_Production_Pole"
+          TopLeft="74.2857144438491,262.294117417148" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="265.714286279922,224.211764527584">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-71.4285718360726,38.0823528895638"
+              Start="0,0"
+              End="-71.4285718360726,30.5823528895638">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-67.4285718360726,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-67.4285718360726,0"
+                    Point2="-71.4285718360726,0"
+                    Point3="-71.4285718360726,4" />
+                  <mssgle:LineSegment
+                    End="-71.4285718360726,30.5823528895638" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1377,6 +1828,120 @@
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\DFT_Charger_SA_Production_Source\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT_Charger_SA_Production_Pole">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="138.4,41.6"
+          Id="Package\DFT_Charger_SA_Production_Pole\Source Excel"
+          TopLeft="189.999997168779,83.9999987483025" />
+        <NodeLayout
+          Size="188,41.6"
+          Id="Package\DFT_Charger_SA_Production_Pole\Conversion de données"
+          TopLeft="311.999995350838,195.999997079372" />
+        <EdgeLayout
+          Id="Package\DFT_Charger_SA_Production_Pole.Paths[Sortie de source Excel]"
+          TopLeft="259.199997168779,125.599998748302">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="146.799998182058,70.39999833107"
+              Start="0,0"
+              End="146.799998182058,62.89999833107">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.199999165535" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31.199999165535"
+                    Point2="0,35.199999165535"
+                    Point3="4,35.199999165535" />
+                  <mssgle:LineSegment
+                    End="142.799998182058,35.199999165535" />
+                  <mssgle:CubicBezierSegment
+                    Point1="142.799998182058,35.199999165535"
+                    Point2="146.799998182058,35.199999165535"
+                    Point3="146.799998182058,39.199999165535" />
+                  <mssgle:LineSegment
+                    End="146.799998182058,62.89999833107" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB"
+          TopLeft="409.999993890524,283.99999576807" />
+        <EdgeLayout
+          Id="Package\DFT_Charger_SA_Production_Pole.Paths[Sortie de conversion de données]"
+          TopLeft="405.999995350838,237.599997079372">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="89.1999985396862,46.3999986886978"
+              Start="0,0"
+              End="89.1999985396862,38.8999986886978">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.1999993443489" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19.1999993443489"
+                    Point2="0,23.1999993443489"
+                    Point3="4,23.1999993443489" />
+                  <mssgle:LineSegment
+                    End="85.1999985396862,23.1999993443489" />
+                  <mssgle:CubicBezierSegment
+                    Point1="85.1999985396862,23.1999993443489"
+                    Point2="89.1999985396862,23.1999993443489"
+                    Point3="89.1999985396862,27.1999993443489" />
+                  <mssgle:LineSegment
+                    End="89.1999985396862,38.8999986886978" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Charger_SA_Production_Pole\Source Excel">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Charger_SA_Production_Pole\Destination OLE DB">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
