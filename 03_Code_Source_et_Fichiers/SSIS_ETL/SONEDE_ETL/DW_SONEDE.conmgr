@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="DW_SONEDE"
+  DTS:DTSID="{B09301AD-EB20-4046-BFF7-C2744A61BA0A}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=SONEDE_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-SONEDE_ETL-{B09301AD-EB20-4046-BFF7-C2744A61BA0A}localhost.SONEDE_DW;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

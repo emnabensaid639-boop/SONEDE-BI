@@ -1,0 +1,2000 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/21/2026 7:38:43 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="HELLO-KITTY-S-L"
+  DTS:CreatorName="HELLO-KITTY-S-L\BEN SAID"
+  DTS:DTSID="{A60B2732-5F1D-4A3A-936E-0A8F3CF0F99D}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="3072"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="18"
+  DTS:VersionGUID="{6C33D889-6847-48F4-BB57-ADFC0F87951B}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Dim_Barrage"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{FCC2D958-0B54-483E-8DA1-1A6522009947}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Dim_Barrage"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Dim_Barrage\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Dim_Barrage]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Dim_Barrage\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{B09301AD-EB20-4046-BFF7-C2744A61BA0A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Dim_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Dim_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Nom_Barrage]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Nom_Barrage"
+                      externalMetadataColumnId="Package\DFT_Dim_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Barrage]"
+                      lineageId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Barrage]" />
+                    <inputColumn
+                      refId="Package\DFT_Dim_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Nom_Arabe]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Nom_Arabe"
+                      externalMetadataColumnId="Package\DFT_Dim_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Arabe]"
+                      lineageId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Arabe]" />
+                    <inputColumn
+                      refId="Package\DFT_Dim_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Region]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Region"
+                      externalMetadataColumnId="Package\DFT_Dim_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Region]"
+                      lineageId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Region]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Barrage_Key]"
+                      dataType="i4"
+                      name="Barrage_Key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Barrage]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nom_Barrage" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Arabe]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nom_Arabe" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Region]"
+                      dataType="wstr"
+                      length="20"
+                      name="Region" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Gouvernorat]"
+                      dataType="wstr"
+                      length="50"
+                      name="Gouvernorat" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Latitude]"
+                      dataType="numeric"
+                      name="Latitude"
+                      precision="9"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Longitude]"
+                      dataType="numeric"
+                      name="Longitude"
+                      precision="9"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee_Mise_Service]"
+                      dataType="i2"
+                      name="Annee_Mise_Service" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Capacite_Nominale_Mm3]"
+                      dataType="numeric"
+                      name="Capacite_Nominale_Mm3"
+                      precision="18"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_Capacite]"
+                      dataType="wstr"
+                      length="30"
+                      name="Source_Capacite" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Dim_Barrage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT_Dim_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Dim_Barrage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Dim_Barrage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Barrage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Dim_Barrage\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Dim_Barrage\Recherche"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="Recherche"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT Barrage_Key, Nom_Barrage FROM dbo.Dim_Barrage</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT Barrage_Key, Nom_Barrage FROM dbo.Dim_Barrage) [refTable]
+where [refTable].[Nom_Barrage] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Barrage_Key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Nom_Barrage" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Barrage]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Dim_Barrage\Recherche.Connections[OleDbConnection]"
+                  connectionManagerID="{B09301AD-EB20-4046-BFF7-C2744A61BA0A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW_SONEDE]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Dim_Barrage\Recherche.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Dim_Barrage\Recherche.Inputs[Entrée de recherche].Columns[Nom_Barrage]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Nom_Barrage"
+                      lineageId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Barrage]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Nom_Barrage</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Dim_Barrage\Recherche.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\DFT_Dim_Barrage\Recherche.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Dim_Barrage\Recherche.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\DFT_Dim_Barrage\Recherche.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Dim_Barrage\Recherche.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\DFT_Dim_Barrage\Recherche.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Dim_Barrage\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Dim_Barrage\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Barrage\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Dim_Barrage\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Dim_Barrage\Source OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Source OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">WITH b AS (
+    SELECT  Source_Fichier,
+            UPPER(LTRIM(RTRIM(Barrage))) AS Nom,
+            CAST(Ligne_Source AS INT)    AS L,
+            LTRIM(RTRIM(REPLACE(REPLACE(REPLACE(REPLACE(Barrage_Arabe,
+                 NCHAR(8235), N''), NCHAR(8236), N''), NCHAR(8207), N''), NCHAR(8206), N''))) AS Arabe
+    FROM dbo.SA_Barrage
+), r AS (
+    SELECT *,
+        MAX(CASE WHEN REPLACE(Nom, ' ', '') = 'S/TNORD'   THEN L END) OVER (PARTITION BY Source_Fichier) AS L_Nord,
+        MAX(CASE WHEN REPLACE(Nom, ' ', '') = 'S/TCENTRE' THEN L END) OVER (PARTITION BY Source_Fichier) AS L_Centre
+    FROM b
+)
+SELECT  CAST(Nom AS NVARCHAR(100)) AS Nom_Barrage,
+        CAST(MAX(Arabe) AS NVARCHAR(100)) AS Nom_Arabe,
+        CAST(MAX(CASE WHEN L &lt; L_Nord THEN N'Nord' WHEN L &lt; L_Centre THEN N'Centre' ELSE N'Cap-Bon' END) AS NVARCHAR(20)) AS Region
+FROM r
+WHERE REPLACE(Nom, ' ', '') NOT IN ('TOTAL', 'S/TNORD', 'S/TCENTRE', 'S/TCAP-BON')
+GROUP BY Nom;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Dim_Barrage\Source OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FAECC25E-1931-497A-B872-0657C3AE1102}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Barrage]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Barrage]"
+                      length="100"
+                      lineageId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Barrage]"
+                      name="Nom_Barrage"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Arabe]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Arabe]"
+                      length="100"
+                      lineageId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Arabe]"
+                      name="Nom_Arabe"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Region]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Region]"
+                      length="20"
+                      lineageId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Region]"
+                      name="Region"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Barrage]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nom_Barrage" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Arabe]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nom_Arabe" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Region]"
+                      dataType="wstr"
+                      length="20"
+                      name="Region" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Barrage]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Barrage]"
+                      name="Nom_Barrage" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Arabe]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Arabe]"
+                      name="Nom_Arabe" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Region]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Region]"
+                      name="Region" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Dim_Barrage.Paths[Sortie de recherche sans correspondance]"
+              endId="Package\DFT_Dim_Barrage\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de recherche sans correspondance"
+              startId="Package\DFT_Dim_Barrage\Recherche.Outputs[Sortie de recherche sans correspondance]" />
+            <path
+              refId="Package\DFT_Dim_Barrage.Paths[Sortie de source OLE DB]"
+              endId="Package\DFT_Dim_Barrage\Recherche.Inputs[Entrée de recherche]"
+              name="Sortie de source OLE DB"
+              startId="Package\DFT_Dim_Barrage\Source OLE DB.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Dim_Pole"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{12E34F05-002C-4C27-B074-E045F7F5F67B}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Dim_Pole"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Dim_Pole\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Dim_Pole]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Dim_Pole\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{B09301AD-EB20-4046-BFF7-C2744A61BA0A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Dim_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Dim_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Nom_Pole]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Nom_Pole"
+                      externalMetadataColumnId="Package\DFT_Dim_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Pole]"
+                      lineageId="Package\DFT_Dim_Pole\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Pole]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Pole_Key]"
+                      dataType="i4"
+                      name="Pole_Key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Pole]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nom_Pole" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Dim_Pole\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT_Dim_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Dim_Pole\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Dim_Pole\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Pole\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Dim_Pole\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Dim_Pole\Recherche"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="Recherche"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT Pole_Key, Nom_Pole FROM dbo.Dim_Pole</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT Pole_Key, Nom_Pole FROM dbo.Dim_Pole) [refTable]
+where [refTable].[Nom_Pole] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Pole_Key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Nom_Pole" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\DFT_Dim_Pole\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Pole]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Dim_Pole\Recherche.Connections[OleDbConnection]"
+                  connectionManagerID="{B09301AD-EB20-4046-BFF7-C2744A61BA0A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW_SONEDE]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Dim_Pole\Recherche.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Dim_Pole\Recherche.Inputs[Entrée de recherche].Columns[Nom_Pole]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Nom_Pole"
+                      lineageId="Package\DFT_Dim_Pole\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Pole]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Nom_Pole</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Dim_Pole\Recherche.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\DFT_Dim_Pole\Recherche.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Dim_Pole\Recherche.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\DFT_Dim_Pole\Recherche.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Dim_Pole\Recherche.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\DFT_Dim_Pole\Recherche.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Dim_Pole\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Dim_Pole\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Pole\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Dim_Pole\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Dim_Pole\Source OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Source OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[SA_Production_Pole]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DISTINCT CAST(LTRIM(RTRIM(Pole_Production)) AS NVARCHAR(100)) AS Nom_Pole
+FROM dbo.SA_Production_Pole
+WHERE UPPER(LTRIM(RTRIM(Pole_Production))) &lt;&gt; 'TOTAL';</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Dim_Pole\Source OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FAECC25E-1931-497A-B872-0657C3AE1102}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Dim_Pole\Source OLE DB.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Dim_Pole\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Pole]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Dim_Pole\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Pole]"
+                      length="100"
+                      lineageId="Package\DFT_Dim_Pole\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Pole]"
+                      name="Nom_Pole"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Pole\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Pole]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nom_Pole" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Dim_Pole\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Dim_Pole\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Pole]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT_Dim_Pole\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Pole]"
+                      name="Nom_Pole" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Pole\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Dim_Pole\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Pole\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Dim_Pole\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Dim_Pole.Paths[Sortie de recherche sans correspondance]"
+              endId="Package\DFT_Dim_Pole\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de recherche sans correspondance"
+              startId="Package\DFT_Dim_Pole\Recherche.Outputs[Sortie de recherche sans correspondance]" />
+            <path
+              refId="Package\DFT_Dim_Pole.Paths[Sortie de source OLE DB]"
+              endId="Package\DFT_Dim_Pole\Recherche.Inputs[Entrée de recherche]"
+              name="Sortie de source OLE DB"
+              startId="Package\DFT_Dim_Pole\Source OLE DB.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Dim_Source"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{5B0389D3-9C6D-4531-B28B-3A008C3C7630}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Dim_Source"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Dim_Source\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Dim_Source]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Dim_Source\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{B09301AD-EB20-4046-BFF7-C2744A61BA0A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Dim_Source\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Dim_Source\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Type_Source]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Type_Source"
+                      externalMetadataColumnId="Package\DFT_Dim_Source\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Type_Source]"
+                      lineageId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Type_Source]" />
+                    <inputColumn
+                      refId="Package\DFT_Dim_Source\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Nom_Source]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Nom_Source"
+                      externalMetadataColumnId="Package\DFT_Dim_Source\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Source]"
+                      lineageId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Source]" />
+                    <inputColumn
+                      refId="Package\DFT_Dim_Source\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Categorie_Ressource]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Categorie_Ressource"
+                      externalMetadataColumnId="Package\DFT_Dim_Source\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Categorie_Ressource]"
+                      lineageId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Categorie_Ressource]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Source\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Source_Key]"
+                      dataType="i4"
+                      name="Source_Key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Source\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Source]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nom_Source" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Source\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Type_Source]"
+                      dataType="wstr"
+                      length="50"
+                      name="Type_Source" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Source\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Categorie_Ressource]"
+                      dataType="wstr"
+                      length="30"
+                      name="Categorie_Ressource" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Dim_Source\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT_Dim_Source\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Dim_Source\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Dim_Source\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Source\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Dim_Source\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Dim_Source\Recherche"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="Recherche"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT Source_Key, Type_Source, Nom_Source FROM dbo.Dim_Source</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT Source_Key, Type_Source, Nom_Source FROM dbo.Dim_Source) [refTable]
+where [refTable].[Type_Source] = ? and [refTable].[Nom_Source] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Source_Key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Type_Source" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Nom_Source" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Type_Source]};#{Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Source]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Dim_Source\Recherche.Connections[OleDbConnection]"
+                  connectionManagerID="{B09301AD-EB20-4046-BFF7-C2744A61BA0A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW_SONEDE]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Dim_Source\Recherche.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Dim_Source\Recherche.Inputs[Entrée de recherche].Columns[Type_Source]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Type_Source"
+                      lineageId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Type_Source]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Type_Source</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Dim_Source\Recherche.Inputs[Entrée de recherche].Columns[Nom_Source]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Nom_Source"
+                      lineageId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Source]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Nom_Source</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Dim_Source\Recherche.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\DFT_Dim_Source\Recherche.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Dim_Source\Recherche.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\DFT_Dim_Source\Recherche.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Dim_Source\Recherche.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\DFT_Dim_Source\Recherche.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Dim_Source\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Dim_Source\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Source\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Dim_Source\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Dim_Source\Source OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Source OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT  Type_Source, Nom_Source,
+        CAST(CASE WHEN Type_Source LIKE N'%trait%'  THEN N'Surface (traitee)'
+                  WHEN Type_Source LIKE N'%souterr%' THEN N'Souterraine'
+                  WHEN Type_Source LIKE N'%dessal%' THEN N'Dessalement'
+                  WHEN Type_Source LIKE N'%ferini%' OR Type_Source LIKE N'%ferris%' THEN N'Deferrisation'
+                  ELSE N'A classer' END AS NVARCHAR(30)) AS Categorie_Ressource
+FROM (
+    SELECT DISTINCT
+        CAST(LTRIM(RTRIM(LEFT(Source, CHARINDEX('-', Source) - 1))) AS NVARCHAR(50))          AS Type_Source,
+        CAST(LTRIM(RTRIM(SUBSTRING(Source, CHARINDEX('-', Source) + 1, 150))) AS NVARCHAR(100)) AS Nom_Source
+    FROM dbo.SA_Production_Source
+    WHERE CHARINDEX('-', Source) &gt; 0
+) t;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Dim_Source\Source OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FAECC25E-1931-497A-B872-0657C3AE1102}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Type_Source]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Type_Source]"
+                      length="50"
+                      lineageId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Type_Source]"
+                      name="Type_Source"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Source]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Source]"
+                      length="100"
+                      lineageId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Source]"
+                      name="Nom_Source"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Categorie_Ressource]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Categorie_Ressource]"
+                      length="30"
+                      lineageId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Categorie_Ressource]"
+                      name="Categorie_Ressource"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Type_Source]"
+                      dataType="wstr"
+                      length="50"
+                      name="Type_Source" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Source]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nom_Source" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Categorie_Ressource]"
+                      dataType="wstr"
+                      length="30"
+                      name="Categorie_Ressource" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Type_Source]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Type_Source]"
+                      name="Type_Source" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Source]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Source]"
+                      name="Nom_Source" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Categorie_Ressource]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Categorie_Ressource]"
+                      name="Categorie_Ressource" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Dim_Source.Paths[Sortie de recherche sans correspondance]"
+              endId="Package\DFT_Dim_Source\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de recherche sans correspondance"
+              startId="Package\DFT_Dim_Source\Recherche.Outputs[Sortie de recherche sans correspondance]" />
+            <path
+              refId="Package\DFT_Dim_Source.Paths[Sortie de source OLE DB]"
+              endId="Package\DFT_Dim_Source\Recherche.Inputs[Entrée de recherche]"
+              name="Sortie de source OLE DB"
+              startId="Package\DFT_Dim_Source\Source OLE DB.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_Capacite_Provisoire"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{B94682B2-4901-4423-AFCB-2F71CB12E708}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_Capacite_Provisoire"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B09301AD-EB20-4046-BFF7-C2744A61BA0A}"
+          SQLTask:SqlStatementSource="UPDATE d&#xA;SET    Capacite_Nominale_Mm3 = CAST(x.Cap AS DECIMAL(18,3)),&#xA;       Source_Capacite       = N'Derivee (stock/taux)'&#xA;FROM   dbo.Dim_Barrage d&#xA;JOIN  (SELECT UPPER(LTRIM(RTRIM(Barrage))) AS Nom,&#xA;              SUM(SA_SONEDE.dbo.fn_Nombre(Reserve))&#xA;                / NULLIF(SUM(SA_SONEDE.dbo.fn_Nombre(Taux_Remplissage)), 0) * 100 AS Cap&#xA;       FROM   SA_SONEDE.dbo.SA_Barrage&#xA;       WHERE  REPLACE(UPPER(LTRIM(RTRIM(Barrage))), ' ', '') NOT IN ('TOTAL','S/TNORD','S/TCENTRE','S/TCAP-BON')&#xA;         AND  SA_SONEDE.dbo.fn_Nombre(Taux_Remplissage) &gt;= 5&#xA;         AND  SA_SONEDE.dbo.fn_Nombre(Reserve) IS NOT NULL&#xA;       GROUP BY UPPER(LTRIM(RTRIM(Barrage)))) x&#xA;  ON  x.Nom = d.Nom_Barrage&#xA;WHERE d.Source_Capacite IS NULL OR d.Source_Capacite LIKE N'Derivee%';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{C2600EED-1BC3-4830-9B2D-6B5071865F09}"
+      DTS:From="Package\DFT_Dim_Barrage"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\SQL_Capacite_Provisoire" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{D49941BB-17E5-46CD-BD7B-EB9416F19F55}"
+      DTS:From="Package\SQL_Capacite_Provisoire"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\DFT_Dim_Source" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{066D9B00-9699-474F-A730-3B7B2FCF03B0}"
+      DTS:From="Package\DFT_Dim_Source"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\DFT_Dim_Pole" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="164,41.6"
+          Id="Package\DFT_Dim_Barrage"
+          TopLeft="110.000000234161,59.6470587712465" />
+        <NodeLayout
+          Size="194.4,41.6"
+          Id="Package\SQL_Capacite_Provisoire"
+          TopLeft="211.428571878647,136.117646939511" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="192.000000234161,101.247058771246">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="116.628571644486,34.8705881682647"
+              Start="0,0"
+              End="116.628571644486,27.3705881682647">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.4352940841324" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.4352940841324"
+                    Point2="0,17.4352940841324"
+                    Point3="4,17.4352940841324" />
+                  <mssgle:LineSegment
+                    End="112.628571644486,17.4352940841324" />
+                  <mssgle:CubicBezierSegment
+                    Point1="112.628571644486,17.4352940841324"
+                    Point2="116.628571644486,17.4352940841324"
+                    Point3="116.628571644486,21.4352940841324" />
+                  <mssgle:LineSegment
+                    End="116.628571644486,27.3705881682647" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="160,41.6"
+          Id="Package\DFT_Dim_Source"
+          TopLeft="97.1428573496488,194.999999829075" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="211.428571878647,156.917646939511">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-34.2857145289986,38.0823528895637"
+              Start="0,0"
+              End="-34.2857145289986,30.5823528895637">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-30.2857145289986,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-30.2857145289986,0"
+                    Point2="-34.2857145289986,0"
+                    Point3="-34.2857145289986,4" />
+                  <mssgle:LineSegment
+                    End="-34.2857145289986,30.5823528895637" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="147.2,41.6"
+          Id="Package\DFT_Dim_Pole"
+          TopLeft="207.14285758381,285.235293867627" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="177.142857349649,236.599999829075">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="103.600000234161,48.6352940385524"
+              Start="0,0"
+              End="103.600000234161,41.1352940385524">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.3176470192762" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.3176470192762"
+                    Point2="0,24.3176470192762"
+                    Point3="4,24.3176470192762" />
+                  <mssgle:LineSegment
+                    End="99.6000002341612,24.3176470192762" />
+                  <mssgle:CubicBezierSegment
+                    Point1="99.6000002341612,24.3176470192762"
+                    Point2="103.600000234161,24.3176470192762"
+                    Point3="103.600000234161,28.3176470192762" />
+                  <mssgle:LineSegment
+                    End="103.600000234161,41.1352940385524" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_Dim_Barrage">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\DFT_Dim_Barrage\Source OLE DB"
+          TopLeft="126.428571697705,60.4117646529291" />
+        <NodeLayout
+          Size="127.2,41.6"
+          Id="Package\DFT_Dim_Barrage\Recherche"
+          TopLeft="240.000000510897,116.235294015762" />
+        <EdgeLayout
+          Id="Package\DFT_Dim_Barrage.Paths[Sortie de source OLE DB]"
+          TopLeft="276.028571697705,81.2117646529291">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="27.5714288131924,35.0235293628332"
+              Start="0,0"
+              End="27.5714288131924,27.5235293628332">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="23.5714288131924,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="23.5714288131924,0"
+                    Point2="27.5714288131924,0"
+                    Point3="27.5714288131924,4" />
+                  <mssgle:LineSegment
+                    End="27.5714288131924,27.5235293628332" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT_Dim_Barrage\Destination OLE DB"
+          TopLeft="375.000000798277,178.176470432057" />
+        <EdgeLayout
+          Id="Package\DFT_Dim_Barrage.Paths[Sortie de recherche sans correspondance]"
+          TopLeft="367.200000510897,137.035294015762">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="93.0000002873796,41.1411764162945"
+              Start="0,0"
+              End="93.0000002873796,33.6411764162945">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="89.0000002873796,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="89.0000002873796,0"
+                    Point2="93.0000002873796,0"
+                    Point3="93.0000002873796,4" />
+                  <mssgle:LineSegment
+                    End="93.0000002873796,33.6411764162945" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="1.49798856862957,-17.609375,183.0040234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Dim_Barrage\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Dim_Barrage\Recherche">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Dim_Barrage\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT_Dim_Source">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\DFT_Dim_Source\Source OLE DB"
+          TopLeft="71.9999989271164,39.9999994039536" />
+        <NodeLayout
+          Size="127.2,41.6"
+          Id="Package\DFT_Dim_Source\Recherche"
+          TopLeft="170.999997451901,112.999998316169" />
+        <EdgeLayout
+          Id="Package\DFT_Dim_Source.Paths[Sortie de source OLE DB]"
+          TopLeft="146.799998927116,81.5999994039536">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="87.799998524785,31.3999989122153"
+              Start="0,0"
+              End="87.799998524785,23.8999989122153">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.6999994561076" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.6999994561076"
+                    Point2="0,15.6999994561076"
+                    Point3="4,15.6999994561076" />
+                  <mssgle:LineSegment
+                    End="83.799998524785,15.6999994561076" />
+                  <mssgle:CubicBezierSegment
+                    Point1="83.799998524785,15.6999994561076"
+                    Point2="87.799998524785,15.6999994561076"
+                    Point3="87.799998524785,19.6999994561076" />
+                  <mssgle:LineSegment
+                    End="87.799998524785,23.8999989122153" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT_Dim_Source\Destination OLE DB"
+          TopLeft="157.999997645617,190.999997153878" />
+        <EdgeLayout
+          Id="Package\DFT_Dim_Source.Paths[Sortie de recherche sans correspondance]"
+          TopLeft="234.599997451901,154.599998316169">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8.60000019371509,36.3999988377094"
+              Start="0,0"
+              End="8.60000019371509,28.8999988377094">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.1999994188547" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.1999994188547"
+                    Point2="0,18.1999994188547"
+                    Point3="4,18.1999994188547" />
+                  <mssgle:LineSegment
+                    End="4.60000019371509,18.1999994188547" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4.60000019371509,18.1999994188547"
+                    Point2="8.60000019371509,18.1999994188547"
+                    Point3="8.60000019371509,22.1999994188547" />
+                  <mssgle:LineSegment
+                    End="8.60000019371509,28.8999988377094" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-87.2020116218925,23.1999994188547,183.0040234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Dim_Source\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Dim_Source\Recherche">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Dim_Source\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT_Dim_Pole">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\DFT_Dim_Pole\Source OLE DB"
+          TopLeft="129.999998062849,19.9999997019768" />
+        <NodeLayout
+          Size="127.2,41.6"
+          Id="Package\DFT_Dim_Pole\Recherche"
+          TopLeft="274.999995902181,103.999998450279" />
+        <EdgeLayout
+          Id="Package\DFT_Dim_Pole.Paths[Sortie de source OLE DB]"
+          TopLeft="204.799998062849,61.5999997019768">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="133.799997839332,42.3999987483025"
+              Start="0,0"
+              End="133.799997839332,34.8999987483025">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.1999993741512" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.1999993741512"
+                    Point2="0,21.1999993741512"
+                    Point3="4,21.1999993741512" />
+                  <mssgle:LineSegment
+                    End="129.799997839332,21.1999993741512" />
+                  <mssgle:CubicBezierSegment
+                    Point1="129.799997839332,21.1999993741512"
+                    Point2="133.799997839332,21.1999993741512"
+                    Point3="133.799997839332,25.1999993741512" />
+                  <mssgle:LineSegment
+                    End="133.799997839332,34.8999987483025" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT_Dim_Pole\Destination OLE DB"
+          TopLeft="341.999994903803,223.99999666214" />
+        <EdgeLayout
+          Id="Package\DFT_Dim_Pole.Paths[Sortie de recherche sans correspondance]"
+          TopLeft="338.599995902181,145.599998450279">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="88.5999990016222,78.3999982118607"
+              Start="0,0"
+              End="88.5999990016222,70.8999982118607">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.1999991059303" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,35.1999991059303"
+                    Point2="0,39.1999991059303"
+                    Point3="4,39.1999991059303" />
+                  <mssgle:LineSegment
+                    End="84.5999990016222,39.1999991059303" />
+                  <mssgle:CubicBezierSegment
+                    Point1="84.5999990016222,39.1999991059303"
+                    Point2="88.5999990016222,39.1999991059303"
+                    Point3="88.5999990016222,43.1999991059303" />
+                  <mssgle:LineSegment
+                    End="88.5999990016222,70.8999982118607" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-47.2020122179389,44.1999991059303,183.0040234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Dim_Pole\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Dim_Pole\Recherche">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Dim_Pole\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
