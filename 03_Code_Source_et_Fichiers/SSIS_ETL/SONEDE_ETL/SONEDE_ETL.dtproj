@@ -26,12 +26,13 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">HELLO-KITTY-S-L</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAbQYwpRHJTkufDkHbUEd8SgAAAAACAAAAAAAQZgAAAAEAACAAAABzaxcB3CkF37e/Ow+2V0txEdkjS092tp32Zlp9qU7gHgAAAAAOgAAAAAIAACAAAABpYEq1mQVZMnD6wLaoNWksjag/3oBZYezJ+uT+LUI5c5AAAAD4I5e5IF95az1+smF4LMpr7Ny0qIwVoxh6aZVybkAwnX6lZQpbJGmumL+HyC1d5ns/P2+Y4aMsqgmr7Ln3BRUw3U1bQmZZFBjWus4yXePx51AvmnnpDFbwMdphvJPysVTu8kotE2Z7gDT/R5wSUUQruPpnBEUbTL5NDL9jqalngCVcHFZLQugDEtW0zDYkpqVAAAAAHZBTssKplBXuxoJFZq1Cd2CJ9Q/SkDpf1LDcZRZZffYghqnx2OpEmlxbUn0Zgq0RgtWIxAU5wnUtmjZPg0QflA==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAbQYwpRHJTkufDkHbUEd8SgAAAAACAAAAAAAQZgAAAAEAACAAAAASYjbOE9My6YWBlerMhN7gZoDobQOCTpSlfb/CqK+gGAAAAAAOgAAAAAIAACAAAADLQ27wJeXxRiFW/kE455yiDoT1gxWIFKDvhnWSI/HoV5AAAADFoaawhrMibHUMIqcnr14DOdAo4Aa+2k6DMTR+X6HVOyKBbRNS8hTZ7JfymIw/Gvo3x5gLKpKJNsKxKXcvz5uYZ3ulfvj5StHxVLVMeFyf082jE3GCWVA23b4LXFqTz/e1brSklK91GpbCNPqqA7GXjmszmjJWOIeAorOjihkUgCui0c1tsBnUZk1Gjk6PjBVAAAAAO8T+IeqRiYAxbI+WGr1Uy20ackNfmYlGxD3LPo9O8r41b6x4wWZ/8w3PbC2dKATtPUbBFpAwz5lCfNGv+eSSXQ==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
           <SSIS:Package SSIS:Name="02_Charger_DW.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="01_Charger_Staging.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="00_Master.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="localhost.SA_SONEDE.conmgr" />
@@ -216,7 +217,7 @@
                 <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Users\BEN SAID\Desktop\EMY\TB et scoring\SONEDE-BI\03_Code_Source_et_Fichiers\Data_Sources\evolution-du-volume-produit-selon-la-source-en-million-de-metre-cube.xlsx;Extended Properties="Excel 12.0 XML;HDR=YES";</SSIS:Property>
+                <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Users\BEN SAID\Desktop\EMY\TB et scoring\SONEDE-BI\03_Code_Source_et_Fichiers\Data_Sources\evolution-du-volume-produit-selon-la-source-en-million-de-metre-cube.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
                 <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
               </SSIS:Properties>
             </SSIS:Parameter>
@@ -348,7 +349,7 @@
                 <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Users\BEN SAID\Desktop\EMY\TB et scoring\SONEDE-BI\03_Code_Source_et_Fichiers\Data_Sources\ventillation-de-la-production-deau-potable-par-pole-en-mm3-1.xlsx;Extended Properties="Excel 12.0 XML;HDR=YES";</SSIS:Property>
+                <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Users\BEN SAID\Desktop\EMY\TB et scoring\SONEDE-BI\03_Code_Source_et_Fichiers\Data_Sources\ventillation-de-la-production-deau-potable-par-pole-en-mm3-1.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
                 <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
               </SSIS:Properties>
             </SSIS:Parameter>
@@ -480,7 +481,7 @@
                 <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Users\BEN SAID\Desktop\EMY\TB et scoring\SONEDE-BI\03_Code_Source_et_Fichiers\Data_Sources\SituationBarrages_staging.xlsx;Extended Properties="Excel 12.0 XML;HDR=YES";</SSIS:Property>
+                <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Users\BEN SAID\Desktop\EMY\TB et scoring\SONEDE-BI\03_Code_Source_et_Fichiers\Data_Sources\SituationBarrages_staging.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=YES";</SSIS:Property>
                 <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
               </SSIS:Properties>
             </SSIS:Parameter>
@@ -742,10 +743,10 @@
                 <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">6</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">38</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{28475C27-6886-48F1-9FCC-563E7E7C5D26}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{7B8BEC9D-F6B2-4F45-9F8C-E367C5F5E3D3}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -763,6 +764,23 @@
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionGUID">{21DF1B7B-F292-4A22-A6FB-F0CAD2AEEEAA}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="00_Master.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{20857A1D-92D4-4066-B696-41A1A5BBBA89}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">00_Master</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{8D4D99FF-C0C1-4571-A775-0D45392813CA}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
