@@ -1,0 +1,179 @@
+﻿<DataSourceView xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="41dff8b2-e2fb-42e6-b825-706da47ede20" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>SONEDE_DW_DSV</ID>
+  <Name>SONEDE_DW_DSV</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:CurrentLayout</Name>
+      <Value>_ALL_TABLES_</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:SchemaRestriction</Name>
+      <Value></Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:RetrieveRelationships</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:Layouts</Name>
+      <Value>
+        <Layouts xmlns="">
+          <Diagram>
+            <Name>_ALL_TABLES_</Name>
+            <DiagramLayout />
+            <ShowRelationshipNames>False</ShowRelationshipNames>
+            <UseDiagramDefaultLayout>True</UseDiagramDefaultLayout>
+            <DiagramViewPortLeft>0</DiagramViewPortLeft>
+            <DiagramViewPortTop>0</DiagramViewPortTop>
+            <DiagramBoundingLeft>0</DiagramBoundingLeft>
+            <DiagramBoundingTop>0</DiagramBoundingTop>
+            <DiagramZoom>100</DiagramZoom>
+          </Diagram>
+        </Layouts>
+      </Value>
+    </Annotation>
+  </Annotations>
+  <DataSourceID>SONEDE_DW</DataSourceID>
+  <Schema>
+    <xs:schema id="SONEDE_DW_DSV" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+      <xs:element name="SONEDE_DW_DSV" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:design-time-name="e7fb5b6e-b3ef-4d1a-955c-27a3f3c39b91">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="dbo_Dim_Temps" msprop:DbTableName="Dim_Temps" msprop:FriendlyName="Dim_Temps" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="d7232a33-0c30-43d2-a9de-76130f696597">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Temps_Key" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="Temps_Key" msprop:DbColumnName="Temps_Key" msprop:design-time-name="a0f4201a-2d7d-430a-b0e3-4133214ed648" type="xs:int" />
+                  <xs:element name="Annee" msprop:FriendlyName="Annee" msprop:DbColumnName="Annee" msprop:design-time-name="3075c088-ab55-4712-9f60-0d80128eb0fc" type="xs:int" />
+                  <xs:element name="Mois_Num" msprop:FriendlyName="Mois_Num" msprop:DbColumnName="Mois_Num" msprop:design-time-name="a5423e3c-7859-41ff-8853-424e374bdcca" type="xs:unsignedByte" minOccurs="0" />
+                  <xs:element name="Mois_Libelle" msprop:FriendlyName="Mois_Libelle" msprop:DbColumnName="Mois_Libelle" msprop:design-time-name="e1d361c2-41e0-4a42-ba0d-c9f5eddf1908" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Reseau_Incident_Obj5" msprop:DbTableName="Dim_Reseau_Incident_Obj5" msprop:FriendlyName="Dim_Reseau_Incident_Obj5" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="85d5960f-744c-4d7f-88a2-5d0b8119fa9a">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Reseau_Incident_Key" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="Reseau_Incident_Key" msprop:DbColumnName="Reseau_Incident_Key" msprop:design-time-name="e7e52dd5-a05b-425b-a956-eea27549b989" type="xs:int" />
+                  <xs:element name="Type_Reseau" msprop:FriendlyName="Type_Reseau" msprop:DbColumnName="Type_Reseau" msprop:design-time-name="754459c1-e762-49ac-939c-41832740a41a">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Type_Incident" msprop:FriendlyName="Type_Incident" msprop:DbColumnName="Type_Incident" msprop:design-time-name="b1fe47cd-7c2e-4771-8e84-8c70856a700e">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Categorie_Casse" msprop:FriendlyName="Categorie_Casse" msprop:DbColumnName="Categorie_Casse" msprop:design-time-name="b4fc759d-1c2a-42bd-a9bf-782d5576562e" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Fact_Bilans_Eau_Obj4" msprop:DbTableName="Fact_Bilans_Eau_Obj4" msprop:FriendlyName="Fact_Bilans_Eau_Obj4" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="ed97cff0-5496-438f-b793-df249b2acb3a">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Fact_Bilan_Key" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="Fact_Bilan_Key" msprop:DbColumnName="Fact_Bilan_Key" msprop:design-time-name="ffb3a94c-ce34-4365-8cce-457394a4143d" type="xs:long" />
+                  <xs:element name="Temps_Key" msprop:FriendlyName="Temps_Key" msprop:DbColumnName="Temps_Key" msprop:design-time-name="ab19ef07-6dcb-464d-9d46-64f8f22b789c" type="xs:int" />
+                  <xs:element name="Perimetre_Key" msprop:FriendlyName="Perimetre_Key" msprop:DbColumnName="Perimetre_Key" msprop:design-time-name="99b5958f-9c7c-4400-b541-2a607f7f6d7a" type="xs:int" />
+                  <xs:element name="Volume_Produit_1000m3" msprop:FriendlyName="Volume_Produit_1000m3" msprop:DbColumnName="Volume_Produit_1000m3" msprop:design-time-name="cb8722b7-bc57-4b1a-b8fb-d783770af373" type="xs:double" minOccurs="0" />
+                  <xs:element name="Volume_Distribue_1000m3" msprop:FriendlyName="Volume_Distribue_1000m3" msprop:DbColumnName="Volume_Distribue_1000m3" msprop:design-time-name="59beb63c-6781-4e50-8f9e-75b6c17ea0c4" type="xs:double" minOccurs="0" />
+                  <xs:element name="Volume_Facture_1000m3" msprop:FriendlyName="Volume_Facture_1000m3" msprop:DbColumnName="Volume_Facture_1000m3" msprop:design-time-name="29b80169-7e92-4d6d-be88-186a2159dda5" type="xs:double" minOccurs="0" />
+                  <xs:element name="Volume_Non_Facture_1000m3" msprop:FriendlyName="Volume_Non_Facture_1000m3" msprop:DbColumnName="Volume_Non_Facture_1000m3" msprop:design-time-name="bead1955-f8a3-491d-b2b5-967022cd9a50" type="xs:double" minOccurs="0" />
+                  <xs:element name="Taux_Rendement_Pct" msprop:FriendlyName="Taux_Rendement_Pct" msprop:DbColumnName="Taux_Rendement_Pct" msprop:design-time-name="61f6fe11-5587-4014-94cb-452fce969872" type="xs:double" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Fact_Incidents_Reseau_Obj5" msprop:DbTableName="Fact_Incidents_Reseau_Obj5" msprop:FriendlyName="Fact_Incidents_Reseau_Obj5" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="f3a79d61-a266-48e2-86c0-16a513dafea1">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Fact_Incident_Key" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="Fact_Incident_Key" msprop:DbColumnName="Fact_Incident_Key" msprop:design-time-name="0e0d5698-c854-47d0-9c2c-d834d6466bab" type="xs:long" />
+                  <xs:element name="Temps_Key" msprop:FriendlyName="Temps_Key" msprop:DbColumnName="Temps_Key" msprop:design-time-name="cfe5e4d4-b324-4c66-b134-8691c4b3c5f3" type="xs:int" />
+                  <xs:element name="Reseau_Incident_Key" msprop:FriendlyName="Reseau_Incident_Key" msprop:DbColumnName="Reseau_Incident_Key" msprop:design-time-name="af3d2835-2dbf-4a76-a4a0-458f5bad28fe" type="xs:int" />
+                  <xs:element name="Nombre_Incidents" msprop:FriendlyName="Nombre_Incidents" msprop:DbColumnName="Nombre_Incidents" msprop:design-time-name="e56e2660-8d9a-42f9-8eff-8cfb0b4c3fec" type="xs:int" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Perimetre_Obj4" msprop:DbTableName="Dim_Perimetre_Obj4" msprop:FriendlyName="Dim_Perimetre_Obj4" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="515a186f-b0aa-4231-aae5-36428c8f7ad7">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Perimetre_Key" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="Perimetre_Key" msprop:DbColumnName="Perimetre_Key" msprop:design-time-name="b332e560-7228-497f-8069-57fcbacd8c79" type="xs:int" />
+                  <xs:element name="Type_Entite" msprop:FriendlyName="Type_Entite" msprop:DbColumnName="Type_Entite" msprop:design-time-name="d08a0519-a80e-4bf2-905a-346db596bdf9">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Libelle" msprop:FriendlyName="Libelle" msprop:DbColumnName="Libelle" msprop:design-time-name="3f8e76a4-ac60-404f-ac25-28db53fd722a">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="150" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:choice>
+        </xs:complexType>
+        <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Temps" />
+          <xs:field xpath="Temps_Key" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Reseau_Incident_Obj5_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Reseau_Incident_Obj5" />
+          <xs:field xpath="Reseau_Incident_Key" />
+        </xs:unique>
+        <xs:unique name="dbo_Fact_Bilans_Eau_Obj4_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Fact_Bilans_Eau_Obj4" />
+          <xs:field xpath="Fact_Bilan_Key" />
+        </xs:unique>
+        <xs:unique name="dbo_Fact_Incidents_Reseau_Obj5_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Fact_Incidents_Reseau_Obj5" />
+          <xs:field xpath="Fact_Incident_Key" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Perimetre_Obj4_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Perimetre_Obj4" />
+          <xs:field xpath="Perimetre_Key" />
+        </xs:unique>
+        <xs:keyref name="FK__Fact_Inci__Resea__37703C52" refer="dbo_Dim_Reseau_Incident_Obj5_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Incidents_Reseau_Obj5" />
+          <xs:field xpath="Reseau_Incident_Key" />
+        </xs:keyref>
+        <xs:keyref name="FK__Fact_Inci__Temps__367C1819" refer="Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Incidents_Reseau_Obj5" />
+          <xs:field xpath="Temps_Key" />
+        </xs:keyref>
+        <xs:keyref name="FK__Fact_Bila__Perim__339FAB6E" refer="dbo_Dim_Perimetre_Obj4_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Bilans_Eau_Obj4" />
+          <xs:field xpath="Perimetre_Key" />
+        </xs:keyref>
+        <xs:keyref name="FK__Fact_Bila__Temps__32AB8735" refer="Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Bilans_Eau_Obj4" />
+          <xs:field xpath="Temps_Key" />
+        </xs:keyref>
+      </xs:element>
+    </xs:schema>
+    <SONEDE_DW_DSV xmlns="" />
+  </Schema>
+</DataSourceView>
