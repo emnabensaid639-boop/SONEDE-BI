@@ -54,3 +54,4 @@ ORDER BY s.Nom_Source, t.Annee;
 SELECT Nom_Barrage, Region, Capacite_Nominale_Mm3, Source_Capacite
 FROM   dbo.Dim_Barrage
 WHERE  Capacite_Nominale_Mm3 IS NULL;
+

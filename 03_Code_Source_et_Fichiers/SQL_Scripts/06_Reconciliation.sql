@@ -1,4 +1,4 @@
-/* =====================================================================
+²/* =====================================================================
    06_Reconciliation.sql  -  Phase F : controle staging -> entrepot (SONEDE_DW)
    A executer EN UNE FOIS (F5, sans rien selectionner), apres un chargement complet.
    Resultat : UN tableau Controle / Attendu / Obtenu / Statut  (a joindre au rapport).
