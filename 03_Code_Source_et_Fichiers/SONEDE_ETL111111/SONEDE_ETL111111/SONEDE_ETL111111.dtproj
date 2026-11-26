@@ -26,11 +26,12 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">DESKTOP-6KS88BH</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA/qE0B0HsfEq7sePPGsMQugAAAAACAAAAAAAQZgAAAAEAACAAAABtgNThv6ajcpmHdQ5bxeDw5Qol8RDDgniSJ3auP1SS2QAAAAAOgAAAAAIAACAAAABwWwH2D38vDmNXrF2Aeuw3aM5/E3euEOeKAnF3MOvJqJAAAAA0p8FFi4onj/LgALfMsmmjiMPu0ITkBD4yevRyHILQtUZ9Y+EFzkG1PIFhvMtUDauvJ/FJhi1euuIrWZCW3mIav9N7UuyqR3fgkEtuDq2kVcGk8h5aNTQDLZwRHGhqV/ivic/HaEriKINm0pORlEHBHBuU3lzZe+R/V/zbFCqo5YZbJOMXTjg7M09xRH0TkwNAAAAAUf0TDrhuqgTYd+o8CXJm7BSNCk12LxOJ/nlfa8PZmXQeu4FJzVXDda4FySPINPwvRb6KmTSnJNKG7NeENKsGug==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA/qE0B0HsfEq7sePPGsMQugAAAAACAAAAAAAQZgAAAAEAACAAAABstnNsRJ6AxpKjuR5LlMB4yyMVKnamJ5zvFsBxwsT5pgAAAAAOgAAAAAIAACAAAAAmkAJTzJPEADPttKsudgOYKtAH30WazAQvpRW9hluV55AAAAAXpBSh4vaz6Ycw+gn6HNDTM8+MaCjJ8czRZ0I6y4t8D+/+J8B/DSaj5LOHQ5IKq2M2BHYPPnmf/GzUsfExZ9KRZuI1vCWj59olrgSH4llkWMtbTwzl/PMifldSrsvyDDKuxgWzrTSvXeYA48LkM9nPl8CPar+PJf+pyPd72eCozqVcakQNFjrFz79LF943AQ1AAAAAtqkfrUTWkgdmVsjbjK8DovXnoMDnyqvlmhGCFTaCFcdwq3NH3LTNx98w5hksbgMxjndi7DWAgNoz1J2+fYp3Lw==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
           <SSIS:Package SSIS:Name="PKG_01_Staging_Qualite.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="PKG_02_Load_DW_Qualite.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers />
         <SSIS:DeploymentInfo>
@@ -333,6 +334,23 @@
                   </SSIS:Properties>
                 </SSIS:Parameter>
               </SSIS:Parameters>
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="PKG_02_Load_DW_Qualite.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{E04952F4-7D1D-4ADF-ACA1-E0E620146589}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">PKG_02_Load_DW_Qualite</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{44766DD3-8746-48B2-8E6F-A842C1E92EC0}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
             </SSIS:PackageMetaData>
           </SSIS:PackageInfo>
         </SSIS:DeploymentInfo>
