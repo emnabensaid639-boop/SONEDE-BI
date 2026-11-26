@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="PKG_02_Load_DW_Qualite"
   DTS:PackageType="5"
-  DTS:VersionBuild="11"
-  DTS:VersionGUID="{1AC925B2-E9B6-4875-8A2F-44344C73CB12}">
+  DTS:VersionBuild="18"
+  DTS:VersionGUID="{A8FCF1AF-5111-4D86-B6B9-A889B5546C8F}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -393,6 +393,80 @@ WHERE Annee NOT IN (SELECT Annee FROM SONEDE_DW.dbo.Dim_Temps);</property>
               </outputs>
             </component>
             <component
+              refId="Package\Charger Fact_Qualite\Colonne dérivée 1"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="Colonne dérivée 1"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Charger Fact_Qualite\Colonne dérivée 1.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Charger Fact_Qualite\Colonne dérivée 1.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\Charger Fact_Qualite\Colonne dérivée 1.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Charger Fact_Qualite\Colonne dérivée 1.Outputs[Sortie de colonne dérivée].Columns[Motif]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="26"
+                      lineageId="Package\Charger Fact_Qualite\Colonne dérivée 1.Outputs[Sortie de colonne dérivée].Columns[Motif]"
+                      name="Motif"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">"Annee absente de Dim_Temps"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"Annee absente de Dim_Temps"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Charger Fact_Qualite\Colonne dérivée 1.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\Charger Fact_Qualite\Colonne dérivée 1.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Charger Fact_Qualite\Colonne dérivée 1.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Charger Fact_Qualite\Colonne dérivée 1.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Charger Fact_Qualite\Colonne dérivée 1.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Charger Fact_Qualite\Colonne dérivée 1.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
               refId="Package\Charger Fact_Qualite\Destination OLE DB"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
@@ -540,6 +614,159 @@ WHERE Annee NOT IN (SELECT Annee FROM SONEDE_DW.dbo.Dim_Temps);</property>
               </outputs>
             </component>
             <component
+              refId="Package\Charger Fact_Qualite\Destination OLE DB 1"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB 1"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Err_Fact_Qualite]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Charger Fact_Qualite\Destination OLE DB 1.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[.\SQLBI.SONEDE_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[.\SQLBI.SONEDE_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Charger Fact_Qualite\Destination OLE DB 1.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Charger Fact_Qualite\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].Columns[Annee]"
+                      cachedDataType="i4"
+                      cachedName="Annee"
+                      externalMetadataColumnId="Package\Charger Fact_Qualite\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\Charger Fact_Qualite\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Annee]" />
+                    <inputColumn
+                      refId="Package\Charger Fact_Qualite\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].Columns[Nb_Prelevements]"
+                      cachedDataType="i4"
+                      cachedName="Nb_Prelevements"
+                      externalMetadataColumnId="Package\Charger Fact_Qualite\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Prelevements]"
+                      lineageId="Package\Charger Fact_Qualite\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nb_Prelevements]" />
+                    <inputColumn
+                      refId="Package\Charger Fact_Qualite\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].Columns[Nb_Impropres]"
+                      cachedDataType="i4"
+                      cachedName="Nb_Impropres"
+                      externalMetadataColumnId="Package\Charger Fact_Qualite\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Impropres]"
+                      lineageId="Package\Charger Fact_Qualite\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nb_Impropres]" />
+                    <inputColumn
+                      refId="Package\Charger Fact_Qualite\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].Columns[Motif]"
+                      cachedDataType="wstr"
+                      cachedLength="26"
+                      cachedName="Motif"
+                      externalMetadataColumnId="Package\Charger Fact_Qualite\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Motif]"
+                      lineageId="Package\Charger Fact_Qualite\Colonne dérivée 1.Outputs[Sortie de colonne dérivée].Columns[Motif]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Charger Fact_Qualite\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_Err]"
+                      dataType="i4"
+                      name="ID_Err" />
+                    <externalMetadataColumn
+                      refId="Package\Charger Fact_Qualite\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      dataType="i4"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\Charger Fact_Qualite\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Prelevements]"
+                      dataType="i4"
+                      name="Nb_Prelevements" />
+                    <externalMetadataColumn
+                      refId="Package\Charger Fact_Qualite\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Impropres]"
+                      dataType="i4"
+                      name="Nb_Impropres" />
+                    <externalMetadataColumn
+                      refId="Package\Charger Fact_Qualite\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Motif]"
+                      dataType="wstr"
+                      length="200"
+                      name="Motif" />
+                    <externalMetadataColumn
+                      refId="Package\Charger Fact_Qualite\Destination OLE DB 1.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Erreur]"
+                      dataType="dbTimeStamp"
+                      name="Date_Erreur" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Charger Fact_Qualite\Destination OLE DB 1.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Charger Fact_Qualite\Destination OLE DB 1.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Charger Fact_Qualite\Destination OLE DB 1.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Charger Fact_Qualite\Destination OLE DB 1.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Charger Fact_Qualite\Destination OLE DB 1.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Charger Fact_Qualite\Destination OLE DB 1.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
               refId="Package\Charger Fact_Qualite\Recherche"
               componentClassID="Microsoft.Lookup"
               contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
@@ -575,7 +802,7 @@ where [refTable].[Annee] = ?</property>
                   dataType="System.Int32"
                   description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
                   name="NoMatchBehavior"
-                  typeConverter="LookupNoMatchBehavior">0</property>
+                  typeConverter="LookupNoMatchBehavior">1</property>
                 <property
                   dataType="System.Int32"
                   description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
@@ -643,7 +870,6 @@ where [refTable].[Annee] = ?</property>
                 <output
                   refId="Package\Charger Fact_Qualite\Recherche.Outputs[Sortie de recherche avec correspondance]"
                   errorOrTruncationOperation="Recherche"
-                  errorRowDisposition="FailComponent"
                   exclusionGroup="1"
                   name="Sortie de recherche avec correspondance"
                   synchronousInputId="Package\Charger Fact_Qualite\Recherche.Inputs[Entrée de recherche]">
@@ -848,10 +1074,20 @@ FROM dbo.SA_Analyses_Bacterio;</property>
               name="Sortie de colonne dérivée"
               startId="Package\Charger Fact_Qualite\Colonne dérivée.Outputs[Sortie de colonne dérivée]" />
             <path
+              refId="Package\Charger Fact_Qualite.Paths[Sortie de colonne dérivée1]"
+              endId="Package\Charger Fact_Qualite\Destination OLE DB 1.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de colonne dérivée"
+              startId="Package\Charger Fact_Qualite\Colonne dérivée 1.Outputs[Sortie de colonne dérivée]" />
+            <path
               refId="Package\Charger Fact_Qualite.Paths[Sortie de recherche avec correspondance]"
               endId="Package\Charger Fact_Qualite\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
               name="Sortie de recherche avec correspondance"
               startId="Package\Charger Fact_Qualite\Recherche.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\Charger Fact_Qualite.Paths[Sortie de recherche sans correspondance]"
+              endId="Package\Charger Fact_Qualite\Colonne dérivée 1.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de recherche sans correspondance"
+              startId="Package\Charger Fact_Qualite\Recherche.Outputs[Sortie de recherche sans correspondance]" />
             <path
               refId="Package\Charger Fact_Qualite.Paths[Sortie de source OLE DB]"
               endId="Package\Charger Fact_Qualite\Recherche.Inputs[Entrée de recherche]"
@@ -1116,15 +1352,15 @@ FROM dbo.SA_Analyses_Bacterio;</property>
     design-time-name="Package\Charger Dim_Temps">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="150,42"
-          Id="Package\Charger Dim_Temps\Source OLE DB"
-          TopLeft="67,37" />
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="171,42"
           Id="Package\Charger Dim_Temps\Destination OLE DB"
           TopLeft="108,115" />
+        <NodeLayout
+          Size="150,42"
+          Id="Package\Charger Dim_Temps\Source OLE DB"
+          TopLeft="67,37" />
         <EdgeLayout
           Id="Package\Charger Dim_Temps.Paths[Sortie de source OLE DB]"
           TopLeft="142,79">
@@ -1156,7 +1392,9 @@ FROM dbo.SA_Analyses_Bacterio;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -1187,7 +1425,7 @@ FROM dbo.SA_Analyses_Bacterio;</property>
     design-time-name="Package\Charger Fact_Qualite">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="150,42"
           Id="Package\Charger Fact_Qualite\Source OLE DB"
@@ -1308,6 +1546,72 @@ FROM dbo.SA_Analyses_Bacterio;</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <NodeLayout
+          Size="164,42"
+          Id="Package\Charger Fact_Qualite\Colonne dérivée 1"
+          TopLeft="428,74" />
+        <EdgeLayout
+          Id="Package\Charger Fact_Qualite.Paths[Sortie de recherche sans correspondance]"
+          TopLeft="234,121">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="194,-26"
+              Start="0,0"
+              End="186.5,-26">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="93,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="93,0"
+                    Point2="97,0"
+                    Point3="97,-4" />
+                  <mssgle:LineSegment
+                    End="97,-22" />
+                  <mssgle:CubicBezierSegment
+                    Point1="97,-22"
+                    Point2="97,-26"
+                    Point3="101,-26" />
+                  <mssgle:LineSegment
+                    End="186.5,-26" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="5.49798828124999,1,183.0040234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="176,42"
+          Id="Package\Charger Fact_Qualite\Destination OLE DB 1"
+          TopLeft="421,157" />
+        <EdgeLayout
+          Id="Package\Charger Fact_Qualite.Paths[Sortie de colonne dérivée1]"
+          TopLeft="509.5,116">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,41"
+              Start="0,0"
+              End="0,33.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
@@ -1317,7 +1621,7 @@ FROM dbo.SA_Analyses_Bacterio;</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:string">false</Value>
+          type="q2:boolean">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -1344,6 +1648,19 @@ FROM dbo.SA_Analyses_Bacterio;</property>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Charger Fact_Qualite\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Charger Fact_Qualite\Destination OLE DB 1">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
