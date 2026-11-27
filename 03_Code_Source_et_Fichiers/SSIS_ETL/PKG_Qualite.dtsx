@@ -1,0 +1,644 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/27/2026 7:25:48 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="BOCHRASARRA"
+  DTS:CreatorName="BOCHRASARRA\Bochr"
+  DTS:DTSID="{5FF9A075-0CC7-4AE9-B064-276AA937BE8E}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{A4F4F9F6-9AC8-45EF-A012-D8095983DC16}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{36F59671-E709-49D1-AA28-2D2AFE661BCC}"
+      DTS:ObjectName="Excel Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\Bochr\Documents\9raya\3bi sem 1\scorlling tp\DS1_TB_DOC\variation-des-resultats-des-analyses-bacteriologiques-de-l-eau-potable-a-l-echelle-globale-du-p.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{1915B087-1131-4454-96CA-E0DE7942A01F}"
+      DTS:ObjectName="localhost\SQLEXPRESS.SA_SONEDE">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\SQLEXPRESS;Initial Catalog=SA_SONEDE;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Trust Server Certificate=True;Application Name=SSIS-Package1-{1915B087-1131-4454-96CA-E0DE7942A01F}localhost\SQLEXPRESS.SA_SONEDE;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_STG_Qualite"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{B80BE117-E3EE-4A71-B082-AF3E809EDB78}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_STG_Qualite"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_STG_Qualite\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_STG_Qualite\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_STG_Qualite\Data Conversion.Inputs[Data Conversion Input].Columns[Désignation]"
+                      cachedDataType="r8"
+                      cachedName="Désignation"
+                      lineageId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].Columns[Désignation]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Qualite\Data Conversion.Inputs[Data Conversion Input].Columns[Nombre-de-prélèvements]"
+                      cachedDataType="r8"
+                      cachedName="Nombre-de-prélèvements"
+                      lineageId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].Columns[Nombre-de-prélèvements]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Qualite\Data Conversion.Inputs[Data Conversion Input].Columns[Nombre-de-cas-impropres]"
+                      cachedDataType="r8"
+                      cachedName="Nombre-de-cas-impropres"
+                      lineageId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].Columns[Nombre-de-cas-impropres]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Qualite\Data Conversion.Inputs[Data Conversion Input].Columns[%-de-cas-impropres]"
+                      cachedDataType="r8"
+                      cachedName="%-de-cas-impropres"
+                      lineageId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].Columns[%-de-cas-impropres]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_STG_Qualite\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\DFT_STG_Qualite\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_STG_Qualite\Data Conversion.Outputs[Data Conversion Output].Columns[Annee_conv]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_STG_Qualite\Data Conversion.Outputs[Data Conversion Output].Columns[Annee_conv]"
+                      name="Annee_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].Columns[Désignation]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_STG_Qualite\Data Conversion.Outputs[Data Conversion Output].Columns[Nombre_Prelevements_conv]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_STG_Qualite\Data Conversion.Outputs[Data Conversion Output].Columns[Nombre_Prelevements_conv]"
+                      name="Nombre_Prelevements_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].Columns[Nombre-de-prélèvements]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_STG_Qualite\Data Conversion.Outputs[Data Conversion Output].Columns[Nombre_Cas_Impropres_conv]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_STG_Qualite\Data Conversion.Outputs[Data Conversion Output].Columns[Nombre_Cas_Impropres_conv]"
+                      name="Nombre_Cas_Impropres_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].Columns[Nombre-de-cas-impropres]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_STG_Qualite\Data Conversion.Outputs[Data Conversion Output].Columns[Pourcentage_Cas_Impropres_conv]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_STG_Qualite\Data Conversion.Outputs[Data Conversion Output].Columns[Pourcentage_Cas_Impropres_conv]"
+                      name="Pourcentage_Cas_Impropres_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].Columns[%-de-cas-impropres]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_STG_Qualite\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\DFT_STG_Qualite\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_STG_Qualite\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_STG_Qualite\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Qualite\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_STG_Qualite\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_STG_Qualite\Excel Source"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Excel Source"
+              name="Excel Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">Feuil1$</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mapping from parameters in the SQL command to variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_STG_Qualite\Excel Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output]"
+                  name="Excel Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].Columns[Désignation]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].ExternalColumns[Désignation]"
+                      lineageId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].Columns[Désignation]"
+                      name="Désignation"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].Columns[Nombre-de-prélèvements]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].ExternalColumns[Nombre-de-prélèvements]"
+                      lineageId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].Columns[Nombre-de-prélèvements]"
+                      name="Nombre-de-prélèvements"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].Columns[Nombre-de-cas-impropres]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].ExternalColumns[Nombre-de-cas-impropres]"
+                      lineageId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].Columns[Nombre-de-cas-impropres]"
+                      name="Nombre-de-cas-impropres"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].Columns[%-de-cas-impropres]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].ExternalColumns[%-de-cas-impropres]"
+                      lineageId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].Columns[%-de-cas-impropres]"
+                      name="%-de-cas-impropres"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].ExternalColumns[Désignation]"
+                      dataType="r8"
+                      name="Désignation" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].ExternalColumns[Nombre-de-prélèvements]"
+                      dataType="r8"
+                      name="Nombre-de-prélèvements" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].ExternalColumns[Nombre-de-cas-impropres]"
+                      dataType="r8"
+                      name="Nombre-de-cas-impropres" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output].ExternalColumns[%-de-cas-impropres]"
+                      dataType="r8"
+                      name="%-de-cas-impropres" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Error Output].Columns[Désignation]"
+                      dataType="r8"
+                      lineageId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Error Output].Columns[Désignation]"
+                      name="Désignation" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Error Output].Columns[Nombre-de-prélèvements]"
+                      dataType="r8"
+                      lineageId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Error Output].Columns[Nombre-de-prélèvements]"
+                      name="Nombre-de-prélèvements" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Error Output].Columns[Nombre-de-cas-impropres]"
+                      dataType="r8"
+                      lineageId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Error Output].Columns[Nombre-de-cas-impropres]"
+                      name="Nombre-de-cas-impropres" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Error Output].Columns[%-de-cas-impropres]"
+                      dataType="r8"
+                      lineageId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Error Output].Columns[%-de-cas-impropres]"
+                      name="%-de-cas-impropres" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_STG_Qualite\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[STG_Qualite]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_STG_Qualite\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_STG_Qualite\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_STG_Qualite\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Annee_conv]"
+                      cachedDataType="i4"
+                      cachedName="Annee_conv"
+                      externalMetadataColumnId="Package\DFT_STG_Qualite\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Annee]"
+                      lineageId="Package\DFT_STG_Qualite\Data Conversion.Outputs[Data Conversion Output].Columns[Annee_conv]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Qualite\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nombre_Prelevements_conv]"
+                      cachedDataType="i4"
+                      cachedName="Nombre_Prelevements_conv"
+                      externalMetadataColumnId="Package\DFT_STG_Qualite\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre_Prelevements]"
+                      lineageId="Package\DFT_STG_Qualite\Data Conversion.Outputs[Data Conversion Output].Columns[Nombre_Prelevements_conv]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Qualite\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nombre_Cas_Impropres_conv]"
+                      cachedDataType="i4"
+                      cachedName="Nombre_Cas_Impropres_conv"
+                      externalMetadataColumnId="Package\DFT_STG_Qualite\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre_Cas_Impropres]"
+                      lineageId="Package\DFT_STG_Qualite\Data Conversion.Outputs[Data Conversion Output].Columns[Nombre_Cas_Impropres_conv]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Qualite\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Pourcentage_Cas_Impropres_conv]"
+                      cachedDataType="r8"
+                      cachedName="Pourcentage_Cas_Impropres_conv"
+                      externalMetadataColumnId="Package\DFT_STG_Qualite\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Pourcentage_Cas_Impropres]"
+                      lineageId="Package\DFT_STG_Qualite\Data Conversion.Outputs[Data Conversion Output].Columns[Pourcentage_Cas_Impropres_conv]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Qualite\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Annee]"
+                      dataType="i4"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Qualite\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre_Prelevements]"
+                      dataType="i4"
+                      name="Nombre_Prelevements" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Qualite\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre_Cas_Impropres]"
+                      dataType="i4"
+                      name="Nombre_Cas_Impropres" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Qualite\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Pourcentage_Cas_Impropres]"
+                      dataType="r8"
+                      name="Pourcentage_Cas_Impropres" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_STG_Qualite\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_STG_Qualite\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_STG_Qualite\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_STG_Qualite\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Qualite\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_STG_Qualite\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_STG_Qualite.Paths[Data Conversion Output]"
+              endId="Package\DFT_STG_Qualite\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\DFT_STG_Qualite\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\DFT_STG_Qualite.Paths[Excel Source Output]"
+              endId="Package\DFT_STG_Qualite\Data Conversion.Inputs[Data Conversion Input]"
+              name="Excel Source Output"
+              startId="Package\DFT_STG_Qualite\Excel Source.Outputs[Excel Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="161.6,41.6"
+          Id="Package\DFT_STG_Qualite"
+          TopLeft="118.571428823836,113.941176370714" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_STG_Qualite">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="155.2,41.6"
+          Id="Package\DFT_STG_Qualite\Data Conversion"
+          TopLeft="172.85714322511,231.705882149842" />
+        <NodeLayout
+          Size="138.4,41.6"
+          Id="Package\DFT_STG_Qualite\Excel Source"
+          TopLeft="185.000000393816,120.058823424176" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT_STG_Qualite\OLE DB Destination"
+          TopLeft="191.428571836073,307.411764436424" />
+        <EdgeLayout
+          Id="Package\DFT_STG_Qualite.Paths[Excel Source Output]"
+          TopLeft="252.328571809463,161.658823424176">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,70.0470587256664"
+              Start="0,0"
+              End="0,62.5470587256664">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,62.5470587256664" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_STG_Qualite.Paths[Data Conversion Output]"
+          TopLeft="250.45714322511,273.305882149842">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="26.1714286109623,34.105882286582"
+              Start="0,0"
+              End="26.1714286109623,26.605882286582">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.052941143291" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.052941143291"
+                    Point2="0,17.052941143291"
+                    Point3="4,17.052941143291" />
+                  <mssgle:LineSegment
+                    End="22.1714286109623,17.052941143291" />
+                  <mssgle:CubicBezierSegment
+                    Point1="22.1714286109623,17.052941143291"
+                    Point2="26.1714286109623,17.052941143291"
+                    Point3="26.1714286109623,21.052941143291" />
+                  <mssgle:LineSegment
+                    End="26.1714286109623,26.605882286582" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_STG_Qualite\Excel Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_STG_Qualite\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
