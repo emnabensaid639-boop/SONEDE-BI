@@ -1,0 +1,1225 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/28/2026 6:38:28 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DALI"
+  DTS:CreatorName="DALI\medal"
+  DTS:DTSID="{FAC5AD6E-4056-4A63-8F2B-89F7667EEE28}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="13"
+  DTS:VersionGUID="{99275C18-E8FE-433B-88F1-352F348C25A7}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DALI.SONEDE_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{51AEA54D-2A1D-4272-B947-A6CBC79FD860}"
+      DTS:ObjectName="DALI.SONEDE_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DALI;Initial Catalog=SONEDE_DW;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Package-{51AEA54D-2A1D-4272-B947-A6CBC79FD860}DALI.SONEDE_DW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Gestionnaire de connexions Excel]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{A54FE62C-4C9D-45D6-9CF9-E5FEFAAE9B2D}"
+      DTS:ObjectName="Gestionnaire de connexions Excel">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\medal\SONEDE-BI\03_Code_Source_et_Fichiers\Data_Sources\variation-des-resultats-des-analyses-bacteriologiques-de-l-eau-potable-a-l-echelle-globale-du-p.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DW_Analyses_Bacterio"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{EBCAB949-E262-4A90-928A-862CB4A52F2C}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW_Analyses_Bacterio"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DW_Analyses_Bacterio\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[DW].[Fact_Analyses_Bacteriologiques]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW_Analyses_Bacterio\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DALI.SONEDE_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[DALI.SONEDE_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DW_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DW_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Annee]"
+                      cachedDataType="i4"
+                      cachedName="Annee"
+                      externalMetadataColumnId="Package\DW_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Annee]" />
+                    <inputColumn
+                      refId="Package\DW_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Nombre_Prelevements]"
+                      cachedDataType="i4"
+                      cachedName="Nombre_Prelevements"
+                      externalMetadataColumnId="Package\DW_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nombre_Prelevements]"
+                      lineageId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nombre_Prelevements]" />
+                    <inputColumn
+                      refId="Package\DW_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Nombre_Cas_Impropres]"
+                      cachedDataType="i4"
+                      cachedName="Nombre_Cas_Impropres"
+                      externalMetadataColumnId="Package\DW_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nombre_Cas_Impropres]"
+                      lineageId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nombre_Cas_Impropres]" />
+                    <inputColumn
+                      refId="Package\DW_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Taux_Cas_Impropres]"
+                      cachedDataType="numeric"
+                      cachedName="Taux_Cas_Impropres"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DW_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Taux_Cas_Impropres]"
+                      lineageId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Taux_Cas_Impropres]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      dataType="i4"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nombre_Prelevements]"
+                      dataType="i4"
+                      name="Nombre_Prelevements" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nombre_Cas_Impropres]"
+                      dataType="i4"
+                      name="Nombre_Cas_Impropres" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Taux_Cas_Impropres]"
+                      dataType="numeric"
+                      name="Taux_Cas_Impropres"
+                      precision="5"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DW_Analyses_Bacterio\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DW_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW_Analyses_Bacterio\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW_Analyses_Bacterio\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW_Analyses_Bacterio\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW_Analyses_Bacterio\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DW_Analyses_Bacterio\Source OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Source OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[SA_SONEDE].[Stg_Analyses_Bacteriologiques]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW_Analyses_Bacterio\Source OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DALI.SONEDE_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[DALI.SONEDE_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Annee]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Annee]"
+                      name="Annee"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nombre_Prelevements]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nombre_Prelevements]"
+                      lineageId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nombre_Prelevements]"
+                      name="Nombre_Prelevements"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nombre_Cas_Impropres]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nombre_Cas_Impropres]"
+                      lineageId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nombre_Cas_Impropres]"
+                      name="Nombre_Cas_Impropres"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Taux_Cas_Impropres]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Taux_Cas_Impropres]"
+                      lineageId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Taux_Cas_Impropres]"
+                      name="Taux_Cas_Impropres"
+                      precision="5"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Annee]"
+                      dataType="i4"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nombre_Prelevements]"
+                      dataType="i4"
+                      name="Nombre_Prelevements" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nombre_Cas_Impropres]"
+                      dataType="i4"
+                      name="Nombre_Cas_Impropres" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Taux_Cas_Impropres]"
+                      dataType="numeric"
+                      name="Taux_Cas_Impropres"
+                      precision="5"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Annee]"
+                      dataType="i4"
+                      lineageId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Annee]"
+                      name="Annee" />
+                    <outputColumn
+                      refId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nombre_Prelevements]"
+                      dataType="i4"
+                      lineageId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nombre_Prelevements]"
+                      name="Nombre_Prelevements" />
+                    <outputColumn
+                      refId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nombre_Cas_Impropres]"
+                      dataType="i4"
+                      lineageId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nombre_Cas_Impropres]"
+                      name="Nombre_Cas_Impropres" />
+                    <outputColumn
+                      refId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Taux_Cas_Impropres]"
+                      dataType="numeric"
+                      lineageId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Taux_Cas_Impropres]"
+                      name="Taux_Cas_Impropres"
+                      precision="5"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DW_Analyses_Bacterio.Paths[Sortie de source OLE DB]"
+              endId="Package\DW_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source OLE DB"
+              startId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SA_Analyses_Bacterio"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{5A4B0A7E-A780-4901-82C1-AC4E0A96FF25}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SA_Analyses_Bacterio"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\SA_Analyses_Bacterio\Colonne dérivée"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="Colonne dérivée"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\SA_Analyses_Bacterio\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\SA_Analyses_Bacterio\Colonne dérivée.Inputs[Entrée de colonne dérivée].Columns[Taux_Cas_Impropres]"
+                      cachedDataType="r8"
+                      cachedName="Taux_Cas_Impropres"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie de conversion de données].Columns[Taux_Cas_Impropres]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">#{Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie de conversion de données].Columns[Taux_Cas_Impropres]} * 100</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">Taux_Cas_Impropres * 100</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SA_Analyses_Bacterio\Colonne dérivée.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\SA_Analyses_Bacterio\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\SA_Analyses_Bacterio\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\SA_Analyses_Bacterio\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SA_Analyses_Bacterio\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SA_Analyses_Bacterio\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SA_Analyses_Bacterio\Conversion de données"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Conversion de données;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Conversion de données"
+              name="Conversion de données"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\SA_Analyses_Bacterio\Conversion de données.Inputs[Entrée de conversion de données]"
+                  name="Entrée de conversion de données">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\SA_Analyses_Bacterio\Conversion de données.Inputs[Entrée de conversion de données].Columns[Désignation]"
+                      cachedDataType="r8"
+                      cachedName="Désignation"
+                      lineageId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].Columns[Désignation]" />
+                    <inputColumn
+                      refId="Package\SA_Analyses_Bacterio\Conversion de données.Inputs[Entrée de conversion de données].Columns[Nombre-de-prélèvements]"
+                      cachedDataType="r8"
+                      cachedName="Nombre-de-prélèvements"
+                      lineageId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].Columns[Nombre-de-prélèvements]" />
+                    <inputColumn
+                      refId="Package\SA_Analyses_Bacterio\Conversion de données.Inputs[Entrée de conversion de données].Columns[Nombre-de-cas-impropres]"
+                      cachedDataType="r8"
+                      cachedName="Nombre-de-cas-impropres"
+                      lineageId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].Columns[Nombre-de-cas-impropres]" />
+                    <inputColumn
+                      refId="Package\SA_Analyses_Bacterio\Conversion de données.Inputs[Entrée de conversion de données].Columns[%-de-cas-impropres]"
+                      cachedDataType="r8"
+                      cachedName="%-de-cas-impropres"
+                      lineageId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].Columns[%-de-cas-impropres]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie de conversion de données]"
+                  exclusionGroup="1"
+                  name="Sortie de conversion de données"
+                  synchronousInputId="Package\SA_Analyses_Bacterio\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie de conversion de données].Columns[Annee]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie de conversion de données].Columns[Annee]"
+                      name="Annee"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].Columns[Désignation]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie de conversion de données].Columns[Nombre_Prelevements]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie de conversion de données].Columns[Nombre_Prelevements]"
+                      name="Nombre_Prelevements"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].Columns[Nombre-de-prélèvements]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie de conversion de données].Columns[Nombre_Cas_Impropres]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie de conversion de données].Columns[Nombre_Cas_Impropres]"
+                      name="Nombre_Cas_Impropres"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].Columns[Nombre-de-cas-impropres]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie de conversion de données].Columns[Taux_Cas_Impropres]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie de conversion de données].Columns[Taux_Cas_Impropres]"
+                      name="Taux_Cas_Impropres"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].Columns[%-de-cas-impropres]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie d'erreur de conversion de données]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de conversion de données"
+                  synchronousInputId="Package\SA_Analyses_Bacterio\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SA_Analyses_Bacterio\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[SA_SONEDE].[Stg_Analyses_Bacteriologiques]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\SA_Analyses_Bacterio\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DALI.SONEDE_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[DALI.SONEDE_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\SA_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\SA_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Annee]"
+                      cachedDataType="i4"
+                      cachedName="Annee"
+                      externalMetadataColumnId="Package\SA_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie de conversion de données].Columns[Annee]" />
+                    <inputColumn
+                      refId="Package\SA_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Nombre_Prelevements]"
+                      cachedDataType="i4"
+                      cachedName="Nombre_Prelevements"
+                      externalMetadataColumnId="Package\SA_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nombre_Prelevements]"
+                      lineageId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie de conversion de données].Columns[Nombre_Prelevements]" />
+                    <inputColumn
+                      refId="Package\SA_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Nombre_Cas_Impropres]"
+                      cachedDataType="i4"
+                      cachedName="Nombre_Cas_Impropres"
+                      externalMetadataColumnId="Package\SA_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nombre_Cas_Impropres]"
+                      lineageId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie de conversion de données].Columns[Nombre_Cas_Impropres]" />
+                    <inputColumn
+                      refId="Package\SA_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Taux_Cas_Impropres]"
+                      cachedDataType="r8"
+                      cachedName="Taux_Cas_Impropres"
+                      externalMetadataColumnId="Package\SA_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Taux_Cas_Impropres]"
+                      lineageId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie de conversion de données].Columns[Taux_Cas_Impropres]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\SA_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      dataType="i4"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\SA_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nombre_Prelevements]"
+                      dataType="i4"
+                      name="Nombre_Prelevements" />
+                    <externalMetadataColumn
+                      refId="Package\SA_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nombre_Cas_Impropres]"
+                      dataType="i4"
+                      name="Nombre_Cas_Impropres" />
+                    <externalMetadataColumn
+                      refId="Package\SA_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Taux_Cas_Impropres]"
+                      dataType="numeric"
+                      name="Taux_Cas_Impropres"
+                      precision="5"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SA_Analyses_Bacterio\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\SA_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SA_Analyses_Bacterio\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SA_Analyses_Bacterio\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SA_Analyses_Bacterio\Source Excel"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Source Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source Excel"
+              name="Source Excel"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">Feuil1$</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappage des paramètres de la commande SQL en variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\SA_Analyses_Bacterio\Source Excel.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Gestionnaire de connexions Excel]"
+                  connectionManagerRefId="Package.ConnectionManagers[Gestionnaire de connexions Excel]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel]"
+                  name="Sortie de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].Columns[Désignation]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Désignation]"
+                      lineageId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].Columns[Désignation]"
+                      name="Désignation"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].Columns[Nombre-de-prélèvements]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Nombre-de-prélèvements]"
+                      lineageId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].Columns[Nombre-de-prélèvements]"
+                      name="Nombre-de-prélèvements"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].Columns[Nombre-de-cas-impropres]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Nombre-de-cas-impropres]"
+                      lineageId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].Columns[Nombre-de-cas-impropres]"
+                      name="Nombre-de-cas-impropres"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].Columns[%-de-cas-impropres]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[%-de-cas-impropres]"
+                      lineageId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].Columns[%-de-cas-impropres]"
+                      name="%-de-cas-impropres"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Désignation]"
+                      dataType="r8"
+                      name="Désignation" />
+                    <externalMetadataColumn
+                      refId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Nombre-de-prélèvements]"
+                      dataType="r8"
+                      name="Nombre-de-prélèvements" />
+                    <externalMetadataColumn
+                      refId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Nombre-de-cas-impropres]"
+                      dataType="r8"
+                      name="Nombre-de-cas-impropres" />
+                    <externalMetadataColumn
+                      refId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[%-de-cas-impropres]"
+                      dataType="r8"
+                      name="%-de-cas-impropres" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie d'erreur de source Excel]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Désignation]"
+                      dataType="r8"
+                      lineageId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Désignation]"
+                      name="Désignation" />
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Nombre-de-prélèvements]"
+                      dataType="r8"
+                      lineageId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Nombre-de-prélèvements]"
+                      name="Nombre-de-prélèvements" />
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Nombre-de-cas-impropres]"
+                      dataType="r8"
+                      lineageId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Nombre-de-cas-impropres]"
+                      name="Nombre-de-cas-impropres" />
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[%-de-cas-impropres]"
+                      dataType="r8"
+                      lineageId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[%-de-cas-impropres]"
+                      name="%-de-cas-impropres" />
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\SA_Analyses_Bacterio.Paths[Sortie de colonne dérivée]"
+              endId="Package\SA_Analyses_Bacterio\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de colonne dérivée"
+              startId="Package\SA_Analyses_Bacterio\Colonne dérivée.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\SA_Analyses_Bacterio.Paths[Sortie de conversion de données]"
+              endId="Package\SA_Analyses_Bacterio\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de conversion de données"
+              startId="Package\SA_Analyses_Bacterio\Conversion de données.Outputs[Sortie de conversion de données]" />
+            <path
+              refId="Package\SA_Analyses_Bacterio.Paths[Sortie de source Excel]"
+              endId="Package\SA_Analyses_Bacterio\Conversion de données.Inputs[Entrée de conversion de données]"
+              name="Sortie de source Excel"
+              startId="Package\SA_Analyses_Bacterio\Source Excel.Outputs[Sortie de source Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{AAFC63B7-050E-43E5-B519-6300A56DA87A}"
+      DTS:From="Package\SA_Analyses_Bacterio"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\DW_Analyses_Bacterio" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="181.6,41.6"
+          Id="Package\SA_Analyses_Bacterio"
+          TopLeft="161.42857177221,56.5882352445159" />
+        <NodeLayout
+          Size="185.6,41.6"
+          Id="Package\DW_Analyses_Bacterio"
+          TopLeft="235.71428621606,217.941176279554" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="252.228571772211,98.1882352445159">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="76.2857144438491,119.752941035039"
+              Start="0,0"
+              End="76.2857144438491,112.252941035039">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,55.8764705175193" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,55.8764705175193"
+                    Point2="0,59.8764705175193"
+                    Point3="4,59.8764705175193" />
+                  <mssgle:LineSegment
+                    End="72.2857144438491,59.8764705175193" />
+                  <mssgle:CubicBezierSegment
+                    Point1="72.2857144438491,59.8764705175193"
+                    Point2="76.2857144438491,59.8764705175193"
+                    Point3="76.2857144438491,63.8764705175193" />
+                  <mssgle:LineSegment
+                    End="76.2857144438491,112.252941035039" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\SA_Analyses_Bacterio">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="138.4,41.6"
+          Id="Package\SA_Analyses_Bacterio\Source Excel"
+          TopLeft="195.000000415104,35.9411764390844" />
+        <NodeLayout
+          Size="188,41.6"
+          Id="Package\SA_Analyses_Bacterio\Conversion de données"
+          TopLeft="250.000000532184,126.941176359319" />
+        <EdgeLayout
+          Id="Package\SA_Analyses_Bacterio.Paths[Sortie de source Excel]"
+          TopLeft="264.200000415104,77.5411764390844">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="79.8000001170805,49.399999920235"
+              Start="0,0"
+              End="79.8000001170805,41.899999920235">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.6999999601175" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.6999999601175"
+                    Point2="0,24.6999999601175"
+                    Point3="4,24.6999999601175" />
+                  <mssgle:LineSegment
+                    End="75.8000001170805,24.6999999601175" />
+                  <mssgle:CubicBezierSegment
+                    Point1="75.8000001170805,24.6999999601175"
+                    Point2="79.8000001170805,24.6999999601175"
+                    Point3="79.8000001170805,28.6999999601175" />
+                  <mssgle:LineSegment
+                    End="79.8000001170805,41.899999920235" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\SA_Analyses_Bacterio\Destination OLE DB"
+          TopLeft="238.571429079285,327.294117360173" />
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\SA_Analyses_Bacterio\Colonne dérivée"
+          TopLeft="250.000000532184,225.188235119171" />
+        <EdgeLayout
+          Id="Package\SA_Analyses_Bacterio.Paths[Sortie de conversion de données]"
+          TopLeft="344.000000532184,168.541176359319">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-16.8,56.6470587598514"
+              Start="0,0"
+              End="-16.8,49.1470587598514">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.3235293799257" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.3235293799257"
+                    Point2="0,28.3235293799257"
+                    Point3="-4,28.3235293799257" />
+                  <mssgle:LineSegment
+                    End="-12.8,28.3235293799257" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-12.8,28.3235293799257"
+                    Point2="-16.8,28.3235293799257"
+                    Point3="-16.8,32.3235293799257" />
+                  <mssgle:LineSegment
+                    End="-16.8,49.1470587598514" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SA_Analyses_Bacterio.Paths[Sortie de colonne dérivée]"
+          TopLeft="325.485714805734,266.788235119171">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.5058822410021"
+              Start="0,0"
+              End="0,53.0058822410021">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,53.0058822410021" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\SA_Analyses_Bacterio\Source Excel">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\SA_Analyses_Bacterio\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DW_Analyses_Bacterio">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\DW_Analyses_Bacterio\Source OLE DB"
+          TopLeft="255.999996185303,64.9999990314245" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DW_Analyses_Bacterio\Destination OLE DB"
+          TopLeft="277.999995857477,214.99999679625" />
+        <EdgeLayout
+          Id="Package\DW_Analyses_Bacterio.Paths[Sortie de source OLE DB]"
+          TopLeft="330.799996185303,106.599999031425">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="32.3999996721745,108.399997764826"
+              Start="0,0"
+              End="32.3999996721745,100.899997764826">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50.1999988824129" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,50.1999988824129"
+                    Point2="0,54.1999988824129"
+                    Point3="4,54.1999988824129" />
+                  <mssgle:LineSegment
+                    End="28.3999996721745,54.1999988824129" />
+                  <mssgle:CubicBezierSegment
+                    Point1="28.3999996721745,54.1999988824129"
+                    Point2="32.3999996721745,54.1999988824129"
+                    Point3="32.3999996721745,58.1999988824129" />
+                  <mssgle:LineSegment
+                    End="32.3999996721745,100.899997764826" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW_Analyses_Bacterio\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW_Analyses_Bacterio\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

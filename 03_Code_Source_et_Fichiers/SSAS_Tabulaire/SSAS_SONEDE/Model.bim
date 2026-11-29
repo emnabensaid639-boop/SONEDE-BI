@@ -1,0 +1,84 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1500,
+  "model": {
+    "culture": "fr-FR",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/localhost;SONEDE_DW",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "localhost",
+            "database": "SONEDE_DW"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "ServiceAccount",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "DW Fact_Analyses_Bacteriologiques",
+        "columns": [
+          {
+            "name": "Annee",
+            "dataType": "int64",
+            "sourceColumn": "Annee",
+            "formatString": "0"
+          },
+          {
+            "name": "Nombre_Prelevements",
+            "dataType": "int64",
+            "sourceColumn": "Nombre_Prelevements"
+          },
+          {
+            "name": "Nombre_Cas_Impropres",
+            "dataType": "int64",
+            "sourceColumn": "Nombre_Cas_Impropres"
+          },
+          {
+            "name": "Taux_Cas_Impropres",
+            "dataType": "double",
+            "sourceColumn": "Taux_Cas_Impropres"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;SONEDE_DW\",",
+                "    DW_Fact_Analyses_Bacteriologiques = Source{[Schema=\"DW\",Item=\"Fact_Analyses_Bacteriologiques\"]}[Data]",
+                "in",
+                "    DW_Fact_Analyses_Bacteriologiques"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Taux Cas Improrpe",
+            "expression": " DIVIDE(SUM('DW Fact_Analyses_Bacteriologiques'[Nombre_Cas_Impropres]), SUM('DW Fact_Analyses_Bacteriologiques'[Nombre_Prelevements]), 0)*100",
+            "formatString": "0.000"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "600"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}

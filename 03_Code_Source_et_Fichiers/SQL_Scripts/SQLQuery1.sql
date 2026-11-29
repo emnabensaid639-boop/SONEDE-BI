@@ -1,0 +1,4 @@
+-- creation DW
+
+CREATE DATABASE SONEDE_DW;
+GO
