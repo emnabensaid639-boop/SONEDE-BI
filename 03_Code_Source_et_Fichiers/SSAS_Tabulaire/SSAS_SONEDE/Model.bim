@@ -69,6 +69,81 @@
             "name": "Taux Cas Improrpe",
             "expression": " DIVIDE(SUM('DW Fact_Analyses_Bacteriologiques'[Nombre_Cas_Impropres]), SUM('DW Fact_Analyses_Bacteriologiques'[Nombre_Prelevements]), 0)*100",
             "formatString": "0.000"
+          },
+          {
+            "name": "Nombre Total De Cas Impropre",
+            "expression": " SUM('DW Fact_Analyses_Bacteriologiques'[Nombre_Cas_Impropres])",
+            "formatString": "0"
+          },
+          {
+            "name": "Nombre Total De Cas Prelevements",
+            "expression": [
+              "",
+              "SUM('DW Fact_Analyses_Bacteriologiques'[Nombre_Prelevements])"
+            ]
+          },
+          {
+            "name": "Taux Moyenne Evolution Cas Impropre (%)",
+            "expression": [
+              "",
+              "AVERAGEX(",
+              "    FILTER(",
+              "        VALUES('DW Fact_Analyses_Bacteriologiques'[Annee]),",
+              "        'DW Fact_Analyses_Bacteriologiques'[Annee] > 2007",
+              "    ),",
+              "    VAR AnneeActuelle =",
+              "        'DW Fact_Analyses_Bacteriologiques'[Annee]",
+              "    VAR CasActuels =",
+              "        CALCULATE(",
+              "            SUM('DW Fact_Analyses_Bacteriologiques'[Nombre_Cas_Impropres])",
+              "        )",
+              "    VAR CasPrecedents =",
+              "        CALCULATE(",
+              "            SUM('DW Fact_Analyses_Bacteriologiques'[Nombre_Cas_Impropres]),",
+              "            FILTER(",
+              "                ALL('DW Fact_Analyses_Bacteriologiques'[Annee]),",
+              "                'DW Fact_Analyses_Bacteriologiques'[Annee] = AnneeActuelle - 1",
+              "            )",
+              "        )",
+              "    RETURN",
+              "        DIVIDE(",
+              "            CasActuels - CasPrecedents,",
+              "            CasPrecedents",
+              "        ) * 100",
+              ")",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "formatString": "0.00"
+          },
+          {
+            "name": "Evolution Cas Impropre (%)",
+            "expression": [
+              "",
+              "VAR AnneeActuelle =",
+              "    MAX('DW Fact_Analyses_Bacteriologiques'[Annee])",
+              "VAR CasActuels =",
+              "    [Nombre Total De Cas Impropre]",
+              "VAR CasPrecedents =",
+              "    CALCULATE(",
+              "        [Nombre Total De Cas Impropre],",
+              "        FILTER(",
+              "            ALL('DW Fact_Analyses_Bacteriologiques'[Annee]),",
+              "             'DW Fact_Analyses_Bacteriologiques'[Annee] = AnneeActuelle - 1",
+              "        )",
+              "    )",
+              "RETURN",
+              "    IF(",
+              "        ISBLANK(CasPrecedents),",
+              "        BLANK(),",
+              "        DIVIDE(",
+              "            CasActuels - CasPrecedents,",
+              "            CasPrecedents",
+              "        ) * 100",
+              "    )"
+            ]
           }
         ]
       }
