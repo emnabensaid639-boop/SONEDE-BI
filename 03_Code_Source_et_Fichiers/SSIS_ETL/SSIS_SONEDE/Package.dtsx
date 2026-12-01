@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="16"
-  DTS:VersionGUID="{0F7E6714-4DB9-4990-9087-621104304499}">
+  DTS:VersionBuild="19"
+  DTS:VersionGUID="{F71B3CCF-A114-4245-A155-622855AC6CBF}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -49,7 +49,7 @@
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="0"
           DTS:ConnectRetryInterval="0"
-          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\medal\SONEDE-BI\03_Code_Source_et_Fichiers\Data_Sources\consommation-de-leau-potable-du-secteur-domestique-en-m3-par-an-par-abonne.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\medal\SONEDE-BI\03_Code_Source_et_Fichiers\Data_Sources\consommation-de-leau-potable-du-secteur-domestique-en-m3-par-an-par-abonne.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
@@ -391,6 +391,40 @@
               startId="Package\DW_Analyses_Bacterio\Source OLE DB.Outputs[Sortie de source OLE DB]" />
           </paths>
         </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Initialisation Log ETL"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{D065047D-BA02-4064-8B6C-74CC2D4E7D2E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Initialisation Log ETL"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{51AEA54D-2A1D-4272-B947-A6CBC79FD860}"
+          SQLTask:SqlStatementSource="INSERT INTO DW.Log_ETL_Execution&#xA;(&#xA;    Package_Name,&#xA;    Start_DateTime,&#xA;    Status&#xA;)&#xA;VALUES&#xA;(&#xA;    'SSIS_SONEDE_Objectif_A',&#xA;    SYSDATETIME(),&#xA;    'Running'&#xA;);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Mise à jour Log ETL"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{63A9E9C8-06D7-4638-AF65-2C91A23CCE68}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Mise à jour Log ETL"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{51AEA54D-2A1D-4272-B947-A6CBC79FD860}"
+          SQLTask:SqlStatementSource="UPDATE TOP (1) DW.Log_ETL_Execution&#xA;SET&#xA;    End_DateTime = SYSDATETIME(),&#xA;    Status = 'Success',&#xA;    Rows_Staging = (&#xA;        SELECT COUNT(*)&#xA;        FROM SA_SONEDE.Stg_Analyses_Bacteriologiques&#xA;    ),&#xA;    Rows_DW = (&#xA;        SELECT COUNT(*)&#xA;        FROM DW.Fact_Analyses_Bacteriologiques&#xA;    )&#xA;WHERE Package_Name = 'SSIS_SONEDE_Objectif_A'&#xA;  AND Status = 'Running';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -1553,6 +1587,22 @@
       DTS:LogicalAnd="True"
       DTS:ObjectName="Contrainte"
       DTS:To="Package\DW_Analyses_Bacterio" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{929F0126-FD93-43A4-86B2-8AB7899B2DD6}"
+      DTS:From="Package\Initialisation Log ETL"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\SA_Analyses_Bacterio" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{E3575D50-59A0-46B6-8EAE-827C5E8965F4}"
+      DTS:From="Package\DW_Analyses_Bacterio"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\Mise à jour Log ETL" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
@@ -1565,7 +1615,7 @@
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="185.6,41.6"
           Id="Package\DW_Analyses_Bacterio"
@@ -1573,33 +1623,37 @@
         <NodeLayout
           Size="181.6,41.6"
           Id="Package\SA_Analyses_Bacterio"
-          TopLeft="161.42857177221,56.5882352445159" />
+          TopLeft="167.14285749866,103.235294027157" />
+        <NodeLayout
+          Size="200,41.6"
+          Id="Package\Tâche de flux de données"
+          TopLeft="431.42857234697,74.9411764048994" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte]"
-          TopLeft="252.228571772211,98.1882352445159">
+          TopLeft="257.94285749866,144.835294027157">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="76.2857144438491,119.752941035039"
+              EndConnector="70.5714287174001,73.1058822523966"
               Start="0,0"
-              End="76.2857144438491,112.252941035039">
+              End="70.5714287174001,65.6058822523966">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,55.8764705175193" />
+                    End="0,32.5529411261983" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,55.8764705175193"
-                    Point2="0,59.8764705175193"
-                    Point3="4,59.8764705175193" />
+                    Point1="0,32.5529411261983"
+                    Point2="0,36.5529411261983"
+                    Point3="4,36.5529411261983" />
                   <mssgle:LineSegment
-                    End="72.2857144438491,59.8764705175193" />
+                    End="66.5714287174001,36.5529411261983" />
                   <mssgle:CubicBezierSegment
-                    Point1="72.2857144438491,59.8764705175193"
-                    Point2="76.2857144438491,59.8764705175193"
-                    Point3="76.2857144438491,63.8764705175193" />
+                    Point1="66.5714287174001,36.5529411261983"
+                    Point2="70.5714287174001,36.5529411261983"
+                    Point3="70.5714287174001,40.5529411261983" />
                   <mssgle:LineSegment
-                    End="76.2857144438491,112.252941035039" />
+                    End="70.5714287174001,65.6058822523966" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1609,9 +1663,81 @@
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
-          Size="200,41.6"
-          Id="Package\Tâche de flux de données"
-          TopLeft="431.42857234697,74.9411764048994" />
+          Size="176.8,41.6"
+          Id="Package\Initialisation Log ETL"
+          TopLeft="55.0000001170806,12.2352941069223" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\Mise à jour Log ETL"
+          TopLeft="399.285715135689,294.411764447819" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="143.400000117081,53.8352941069223">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="114.542857381579,49.399999920235"
+              Start="0,0"
+              End="114.542857381579,41.899999920235">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.6999999601175" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.6999999601175"
+                    Point2="0,24.6999999601175"
+                    Point3="4,24.6999999601175" />
+                  <mssgle:LineSegment
+                    End="110.542857381579,24.6999999601175" />
+                  <mssgle:CubicBezierSegment
+                    Point1="110.542857381579,24.6999999601175"
+                    Point2="114.542857381579,24.6999999601175"
+                    Point3="114.542857381579,28.6999999601175" />
+                  <mssgle:LineSegment
+                    End="114.542857381579,41.899999920235" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="328.51428621606,259.541176279554">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="156.371428919629,34.870588168265"
+              Start="0,0"
+              End="156.371428919629,27.370588168265">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.4352940841325" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.4352940841325"
+                    Point2="0,17.4352940841325"
+                    Point3="4,17.4352940841325" />
+                  <mssgle:LineSegment
+                    End="152.371428919629,17.4352940841325" />
+                  <mssgle:CubicBezierSegment
+                    Point1="152.371428919629,17.4352940841325"
+                    Point2="156.371428919629,17.4352940841325"
+                    Point3="156.371428919629,21.4352940841325" />
+                  <mssgle:LineSegment
+                    End="156.371428919629,27.370588168265" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </Package>
@@ -1697,13 +1823,43 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="138.4,41.6"
-          Id="Package\SA_Analyses_Bacterio\Source Excel"
-          TopLeft="195.000000415104,35.9411764390844" />
+          Size="170.4,41.6"
+          Id="Package\SA_Analyses_Bacterio\Destination OLE DB"
+          TopLeft="238.571429079285,327.294117360173" />
         <NodeLayout
           Size="188,41.6"
           Id="Package\SA_Analyses_Bacterio\Conversion de données"
           TopLeft="250.000000532184,126.941176359319" />
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\SA_Analyses_Bacterio\Colonne dérivée"
+          TopLeft="250.000000532184,225.188235119171" />
+        <NodeLayout
+          Size="138.4,41.6"
+          Id="Package\SA_Analyses_Bacterio\Source Excel"
+          TopLeft="195.000000415104,35.9411764390844" />
+        <EdgeLayout
+          Id="Package\SA_Analyses_Bacterio.Paths[Sortie de colonne dérivée]"
+          TopLeft="325.485714805734,266.788235119171">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.5058822410021"
+              Start="0,0"
+              End="0,53.0058822410021">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,53.0058822410021" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\SA_Analyses_Bacterio.Paths[Sortie de source Excel]"
           TopLeft="264.200000415104,77.5411764390844">
@@ -1738,14 +1894,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="170.4,41.6"
-          Id="Package\SA_Analyses_Bacterio\Destination OLE DB"
-          TopLeft="238.571429079285,327.294117360173" />
-        <NodeLayout
-          Size="154.4,41.6"
-          Id="Package\SA_Analyses_Bacterio\Colonne dérivée"
-          TopLeft="250.000000532184,225.188235119171" />
         <EdgeLayout
           Id="Package\SA_Analyses_Bacterio.Paths[Sortie de conversion de données]"
           TopLeft="344.000000532184,168.541176359319">
@@ -1772,28 +1920,6 @@
                     Point3="-16.8,32.3235293799257" />
                   <mssgle:LineSegment
                     End="-16.8,49.1470587598514" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\SA_Analyses_Bacterio.Paths[Sortie de colonne dérivée]"
-          TopLeft="325.485714805734,266.788235119171">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,60.5058822410021"
-              Start="0,0"
-              End="0,53.0058822410021">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,53.0058822410021" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1844,6 +1970,10 @@
           Size="212,41.6"
           Id="Package\Tâche de flux de données\Fractionnement conditionnel"
           TopLeft="259.285714837666,152.176470454847" />
+        <NodeLayout
+          Size="220.8,41.6"
+          Id="Package\Tâche de flux de données\Fractionnement conditionnel 1"
+          TopLeft="350.000000745058,261.529411535465" />
         <EdgeLayout
           Id="Package\Tâche de flux de données.Paths[Sortie de source Excel]"
           TopLeft="267.771428994135,104.305882297977">
@@ -1878,10 +2008,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="220.8,41.6"
-          Id="Package\Tâche de flux de données\Fractionnement conditionnel 1"
-          TopLeft="350.000000745058,261.529411535465" />
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
