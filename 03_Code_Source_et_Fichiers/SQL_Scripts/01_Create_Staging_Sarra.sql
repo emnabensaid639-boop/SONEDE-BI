@@ -1,5 +1,5 @@
 /* ============================================================
-   Projet SONEDE BI - Zone de staging (SA_SONEDE) - Etudiant 2
+   Projet SONEDE BI - Zone de staging (SA_SONEDE) - Sarra
    Objectifs 3 (distribution) et 9 (couverture territoriale)
    Regle : toutes les colonnes en NVARCHAR(255). SSIS convertira
    les types ensuite (Data Conversion). Noms alignes sur le
