@@ -2,7 +2,7 @@
    Projet SONEDE BI - Donnees de reference - Sarra
    1) Dim_Temps (SONEDE_DW) : calendrier mensuel 2000-01 a 2024-12
    2) Tables de correspondance dans SA_SONEDE :
-      SA_Ref_Gouvernorat (gouvernorat -> zone)
+      SA_Ref_Gouvernorat (gouvernorat -> district INS, colonne Zone)
       SA_Ref_District    (district SONEDE -> gouvernorat)
    Dim_Territoire et Dim_District seront alimentees par SSIS
    a partir de ces deux tables (etape suivante).
@@ -32,20 +32,21 @@ GO
 USE SA_SONEDE;
 GO
 
--- Gouvernorat -> zone (7 regions de developpement). A valider avec une source officielle.
+-- Gouvernorat -> district administratif INS (1 a 5), source : INS, RGPH 2024 - Bilan demographique.
+-- La colonne Zone contient 'District INS n'. Ne pas confondre avec les districts SONEDE (Grand Sfax, Jerba...).
 IF OBJECT_ID('dbo.SA_Ref_Gouvernorat','U') IS NOT NULL DROP TABLE dbo.SA_Ref_Gouvernorat;
 CREATE TABLE dbo.SA_Ref_Gouvernorat (
     Gouvernorat NVARCHAR(255),
     Zone        NVARCHAR(255)
 );
 INSERT INTO dbo.SA_Ref_Gouvernorat (Gouvernorat, Zone) VALUES
- ('Tunis','Grand Tunis'), ('Ariana','Grand Tunis'), ('Ben Arous','Grand Tunis'), ('Manouba','Grand Tunis'),
- ('Nabeul','Nord-Est'), ('Zaghouan','Nord-Est'), ('Bizerte','Nord-Est'),
- ('Beja','Nord-Ouest'), ('Jendouba','Nord-Ouest'), ('Le Kef','Nord-Ouest'), ('Siliana','Nord-Ouest'),
- ('Sousse','Centre-Est'), ('Monastir','Centre-Est'), ('Mahdia','Centre-Est'), ('Sfax','Centre-Est'),
- ('Kairouan','Centre-Ouest'), ('Kasserine','Centre-Ouest'), ('Sidi Bouzid','Centre-Ouest'),
- ('Gabes','Sud-Est'), ('Medenine','Sud-Est'), ('Tataouine','Sud-Est'),
- ('Gafsa','Sud-Ouest'), ('Tozeur','Sud-Ouest'), ('Kebili','Sud-Ouest');
+ ('Bizerte','District INS 1'), ('Beja','District INS 1'), ('Jendouba','District INS 1'), ('Le Kef','District INS 1'),
+ ('Tunis','District INS 2'), ('Ariana','District INS 2'), ('Ben Arous','District INS 2'), ('Manouba','District INS 2'),
+ ('Nabeul','District INS 2'), ('Zaghouan','District INS 2'),
+ ('Sousse','District INS 3'), ('Monastir','District INS 3'), ('Mahdia','District INS 3'), ('Kasserine','District INS 3'),
+ ('Kairouan','District INS 3'), ('Siliana','District INS 3'),
+ ('Sfax','District INS 4'), ('Gafsa','District INS 4'), ('Sidi Bouzid','District INS 4'), ('Tozeur','District INS 4'),
+ ('Gabes','District INS 5'), ('Medenine','District INS 5'), ('Tataouine','District INS 5'), ('Kebili','District INS 5');
 
 -- District SONEDE (fichier "distribue par gouvernorat") -> gouvernorat
 IF OBJECT_ID('dbo.SA_Ref_District','U') IS NOT NULL DROP TABLE dbo.SA_Ref_District;
