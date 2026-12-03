@@ -1,4 +1,4 @@
-
+--creation Log_ETL_Execution
 
 USE SONEDE_DW;
 GO

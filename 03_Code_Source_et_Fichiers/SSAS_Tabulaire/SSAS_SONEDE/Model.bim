@@ -20,11 +20,28 @@
           "AuthenticationKind": "ServiceAccount",
           "EncryptConnection": false
         }
+      },
+      {
+        "type": "structured",
+        "name": "SQL/dali;SONEDE_DW",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "dali",
+            "database": "SONEDE_DW"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "ServiceAccount",
+          "EncryptConnection": false
+        }
       }
     ],
     "tables": [
       {
-        "name": "DW Fact_Analyses_Bacteriologiques",
+        "name": "DW Fact_Analyses_Bacteriologiques0",
         "columns": [
           {
             "name": "Annee",
@@ -46,6 +63,11 @@
             "name": "Taux_Cas_Impropres",
             "dataType": "double",
             "sourceColumn": "Taux_Cas_Impropres"
+          },
+          {
+            "name": "Temps_Key",
+            "dataType": "int64",
+            "sourceColumn": "Temps_Key"
           }
         ],
         "partitions": [
@@ -67,54 +89,115 @@
         "measures": [
           {
             "name": "Taux Cas Improrpe",
-            "expression": " DIVIDE(SUM('DW Fact_Analyses_Bacteriologiques'[Nombre_Cas_Impropres]), SUM('DW Fact_Analyses_Bacteriologiques'[Nombre_Prelevements]), 0)*100",
+            "expression": " DIVIDE(SUM('DW Fact_Analyses_Bacteriologiques0'[Nombre_Cas_Impropres]), SUM('DW Fact_Analyses_Bacteriologiques0'[Nombre_Prelevements]), 0)*100",
             "formatString": "0.000"
+          }
+        ]
+      },
+      {
+        "name": "DW Dim_Temps",
+        "columns": [
+          {
+            "name": "Temps_Key",
+            "dataType": "int64",
+            "sourceColumn": "Temps_Key"
           },
           {
-            "name": "Nombre Total De Cas Impropre",
-            "expression": " SUM('DW Fact_Analyses_Bacteriologiques'[Nombre_Cas_Impropres])",
-            "formatString": "0"
+            "name": "Annee",
+            "dataType": "int64",
+            "sourceColumn": "Annee"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/dali;SONEDE_DW\",",
+                "    DW_Dim_Temps = Source{[Schema=\"DW\",Item=\"Dim_Temps\"]}[Data]",
+                "in",
+                "    DW_Dim_Temps"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DW Fact_Analyses_Bacteriologiques",
+        "columns": [
+          {
+            "name": "Annee",
+            "dataType": "int64",
+            "sourceColumn": "Annee"
           },
           {
-            "name": "Nombre Total De Cas Prelevements",
+            "name": "Nombre_Prelevements",
+            "dataType": "int64",
+            "sourceColumn": "Nombre_Prelevements"
+          },
+          {
+            "name": "Nombre_Cas_Impropres",
+            "dataType": "int64",
+            "sourceColumn": "Nombre_Cas_Impropres"
+          },
+          {
+            "name": "Taux_Cas_Impropres",
+            "dataType": "double",
+            "sourceColumn": "Taux_Cas_Impropres"
+          },
+          {
+            "name": "Temps_Key",
+            "dataType": "int64",
+            "sourceColumn": "Temps_Key"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/dali;SONEDE_DW\",",
+                "    DW_Fact_Analyses_Bacteriologiques = Source{[Schema=\"DW\",Item=\"Fact_Analyses_Bacteriologiques\"]}[Data]",
+                "in",
+                "    DW_Fact_Analyses_Bacteriologiques"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Nombre Cas Impropre",
             "expression": [
               "",
-              "SUM('DW Fact_Analyses_Bacteriologiques'[Nombre_Prelevements])"
+              "SUM(",
+              "    'DW Fact_Analyses_Bacteriologiques'[Nombre_Cas_Impropres]",
+              ")"
             ]
           },
           {
-            "name": "Taux Moyenne Evolution Cas Impropre (%)",
+            "name": "Nombre Prelevements",
             "expression": [
               "",
-              "AVERAGEX(",
-              "    FILTER(",
-              "        VALUES('DW Fact_Analyses_Bacteriologiques'[Annee]),",
-              "        'DW Fact_Analyses_Bacteriologiques'[Annee] > 2007",
-              "    ),",
-              "    VAR AnneeActuelle =",
-              "        'DW Fact_Analyses_Bacteriologiques'[Annee]",
-              "    VAR CasActuels =",
-              "        CALCULATE(",
-              "            SUM('DW Fact_Analyses_Bacteriologiques'[Nombre_Cas_Impropres])",
-              "        )",
-              "    VAR CasPrecedents =",
-              "        CALCULATE(",
-              "            SUM('DW Fact_Analyses_Bacteriologiques'[Nombre_Cas_Impropres]),",
-              "            FILTER(",
-              "                ALL('DW Fact_Analyses_Bacteriologiques'[Annee]),",
-              "                'DW Fact_Analyses_Bacteriologiques'[Annee] = AnneeActuelle - 1",
-              "            )",
-              "        )",
-              "    RETURN",
-              "        DIVIDE(",
-              "            CasActuels - CasPrecedents,",
-              "            CasPrecedents",
-              "        ) * 100",
-              ")",
+              "SUM(",
+              "    'DW Fact_Analyses_Bacteriologiques'[Nombre_Prelevements]",
+              ")"
+            ]
+          },
+          {
+            "name": "Taux Cas Impropre",
+            "expression": [
               "",
-              "",
-              "",
-              ""
+              "DIVIDE(",
+              "    [Nombre Cas Impropre],",
+              "    [Nombre Prelevements],",
+              "    0",
+              ") * 100"
             ],
             "formatString": "0.00"
           },
@@ -125,13 +208,13 @@
               "VAR AnneeActuelle =",
               "    MAX('DW Fact_Analyses_Bacteriologiques'[Annee])",
               "VAR CasActuels =",
-              "    [Nombre Total De Cas Impropre]",
+              "    [Nombre Cas Impropre]",
               "VAR CasPrecedents =",
               "    CALCULATE(",
-              "        [Nombre Total De Cas Impropre],",
+              "        [Nombre Cas Impropre],",
               "        FILTER(",
               "            ALL('DW Fact_Analyses_Bacteriologiques'[Annee]),",
-              "             'DW Fact_Analyses_Bacteriologiques'[Annee] = AnneeActuelle - 1",
+              "            'DW Fact_Analyses_Bacteriologiques'[Annee] = AnneeActuelle - 1",
               "        )",
               "    )",
               "RETURN",
@@ -143,9 +226,33 @@
               "            CasPrecedents",
               "        ) * 100",
               "    )"
-            ]
+            ],
+            "formatString": "0.00"
+          },
+          {
+            "name": "Taux Moyen Evolution Annuelle (%)",
+            "expression": [
+              "",
+              "AVERAGEX(",
+              "    FILTER(",
+              "        VALUES('DW Fact_Analyses_Bacteriologiques'[Annee]),",
+              "        'DW Fact_Analyses_Bacteriologiques'[Annee] > 2007",
+              "    ),",
+              "    [Evolution Cas Impropre (%)]",
+              ")"
+            ],
+            "formatString": "0.00"
           }
         ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "814adf4c-a705-4396-9ab6-58fc6c522f98",
+        "fromTable": "DW Fact_Analyses_Bacteriologiques",
+        "fromColumn": "Temps_Key",
+        "toTable": "DW Dim_Temps",
+        "toColumn": "Temps_Key"
       }
     ],
     "annotations": [

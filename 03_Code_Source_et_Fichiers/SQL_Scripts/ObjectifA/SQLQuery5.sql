@@ -1,3 +1,4 @@
+-- affichage de donnees de tableau Stg_Analyses_Bacteriologiques;
 USE SONEDE_DW;
 Go
 

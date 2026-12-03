@@ -1,4 +1,4 @@
-
+-- vider les tableau pour eviter occurence de donnees
 USE SONEDE_DW;
 GO
 
