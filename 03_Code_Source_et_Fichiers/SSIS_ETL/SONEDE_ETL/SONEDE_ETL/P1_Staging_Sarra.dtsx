@@ -11,11 +11,23 @@
   DTS:LocaleID="8192"
   DTS:ObjectName="P1_Staging_Sarra"
   DTS:PackageType="5"
-  DTS:VersionBuild="7"
-  DTS:VersionGUID="{B64CA8F6-8F3B-4926-8F28-E682FD05A776}">
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{57EBDD55-B689-4855-9143-01C5403CFEC1}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Gestionnaire de connexions Excel]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{F96364C2-C974-4751-9EC1-AAF2456CCEEB}"
+      DTS:ObjectName="Gestionnaire de connexions Excel">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\HP\OneDrive\Bureau\projet TB\SONEDE-BI\03_Code_Source_et_Fichiers\Data_Sources\volume-deau-distribue-par-la-sonede-1000-m3-ensemble-tunisie-3.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
     <DTS:ConnectionManager
       DTS:refId="Package.ConnectionManagers[localhost.SA_SONEDE]"
       DTS:CreationName="OLEDB"
@@ -43,6 +55,718 @@
   </DTS:ConnectionManagers>
   <DTS:Variables />
   <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Charger_Distribution_Nat"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{0E758F57-4119-48C6-936A-3C255C42D97D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Charger_Distribution_Nat"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Charger_Distribution_Nat\Conversion de données"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Conversion de données;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Conversion de données"
+              name="Conversion de données"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Charger_Distribution_Nat\Conversion de données.Inputs[Entrée de conversion de données]"
+                  name="Entrée de conversion de données">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Charger_Distribution_Nat\Conversion de données.Inputs[Entrée de conversion de données].Columns[ANNEE]"
+                      cachedDataType="r8"
+                      cachedName="ANNEE"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[ANNEE]" />
+                    <inputColumn
+                      refId="Package\Charger_Distribution_Nat\Conversion de données.Inputs[Entrée de conversion de données].Columns[Mois]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Mois"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[Mois]" />
+                    <inputColumn
+                      refId="Package\Charger_Distribution_Nat\Conversion de données.Inputs[Entrée de conversion de données].Columns[Volume_d'eau_distribué_par_SONEDE_1000m3]"
+                      cachedDataType="r8"
+                      cachedName="Volume_d'eau_distribué_par_SONEDE_1000m3"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[Volume_d'eau_distribué_par_SONEDE_1000m3]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Charger_Distribution_Nat\Conversion de données.Outputs[Sortie de conversion de données]"
+                  exclusionGroup="1"
+                  name="Sortie de conversion de données"
+                  synchronousInputId="Package\Charger_Distribution_Nat\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of ANNEE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of ANNEE]"
+                      name="Copy of ANNEE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[ANNEE]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of Mois]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of Mois]"
+                      name="Copy of Mois"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[Mois]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of Volume_d'eau_distribué_par_SONEDE_1000m3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of Volume_d'eau_distribué_par_SONEDE_1000m3]"
+                      name="Copy of Volume_d'eau_distribué_par_SONEDE_1000m3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[Volume_d'eau_distribué_par_SONEDE_1000m3]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Charger_Distribution_Nat\Conversion de données.Outputs[Sortie d'erreur de conversion de données]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de conversion de données"
+                  synchronousInputId="Package\Charger_Distribution_Nat\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Charger_Distribution_Nat\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Charger_Distribution_Nat\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Charger_Distribution_Nat\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[SA_Distribution_Nat]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Charger_Distribution_Nat\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.SA_SONEDE]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.SA_SONEDE]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Charger_Distribution_Nat\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Charger_Distribution_Nat\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Copy of ANNEE]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Copy of ANNEE"
+                      externalMetadataColumnId="Package\Charger_Distribution_Nat\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\Charger_Distribution_Nat\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of ANNEE]" />
+                    <inputColumn
+                      refId="Package\Charger_Distribution_Nat\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Copy of Mois]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Copy of Mois"
+                      externalMetadataColumnId="Package\Charger_Distribution_Nat\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Mois]"
+                      lineageId="Package\Charger_Distribution_Nat\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of Mois]" />
+                    <inputColumn
+                      refId="Package\Charger_Distribution_Nat\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Copy of Volume_d'eau_distribué_par_SONEDE_1000m3]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Copy of Volume_d'eau_distribué_par_SONEDE_1000m3"
+                      externalMetadataColumnId="Package\Charger_Distribution_Nat\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_1000m3]"
+                      lineageId="Package\Charger_Distribution_Nat\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of Volume_d'eau_distribué_par_SONEDE_1000m3]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      dataType="wstr"
+                      length="255"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Chargement]"
+                      dataType="dbTimeStamp"
+                      name="Date_Chargement" />
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Mois]"
+                      dataType="wstr"
+                      length="255"
+                      name="Mois" />
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Volume_1000m3]"
+                      dataType="wstr"
+                      length="255"
+                      name="Volume_1000m3" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Charger_Distribution_Nat\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Charger_Distribution_Nat\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Charger_Distribution_Nat\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Charger_Distribution_Nat\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Charger_Distribution_Nat\Source Excel"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Source Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source Excel"
+              name="Source Excel"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">Feuil1$</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappage des paramètres de la commande SQL en variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Charger_Distribution_Nat\Source Excel.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Gestionnaire de connexions Excel]"
+                  connectionManagerRefId="Package.ConnectionManagers[Gestionnaire de connexions Excel]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel]"
+                  name="Sortie de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[ANNEE]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[ANNEE]"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[ANNEE]"
+                      name="ANNEE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[Mois]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Mois]"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[Mois]"
+                      name="Mois"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[Volume_d'eau_distribué_par_SONEDE_1000m3]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Volume_d'eau_distribué_par_SONEDE_1000m3]"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[Volume_d'eau_distribué_par_SONEDE_1000m3]"
+                      name="Volume_d'eau_distribué_par_SONEDE_1000m3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F4]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F4]"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F4]"
+                      name="F4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F5]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F5]"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F5]"
+                      name="F5"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F6]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F6]"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F6]"
+                      name="F6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F7]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F7]"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F7]"
+                      name="F7"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F8]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F8]"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F8]"
+                      name="F8"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F9]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F9]"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F9]"
+                      name="F9"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F10]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F10]"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F10]"
+                      name="F10"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F11]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F11]"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F11]"
+                      name="F11"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F12]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F12]"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F12]"
+                      name="F12"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F13]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F13]"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F13]"
+                      name="F13"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F14]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F14]"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F14]"
+                      name="F14"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F15]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F15]"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F15]"
+                      name="F15"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F16]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F16]"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].Columns[F16]"
+                      name="F16"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[ANNEE]"
+                      dataType="r8"
+                      name="ANNEE" />
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Mois]"
+                      dataType="wstr"
+                      length="255"
+                      name="Mois" />
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Volume_d'eau_distribué_par_SONEDE_1000m3]"
+                      dataType="r8"
+                      name="Volume_d'eau_distribué_par_SONEDE_1000m3" />
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F4]"
+                      dataType="wstr"
+                      length="255"
+                      name="F4" />
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F5]"
+                      dataType="wstr"
+                      length="255"
+                      name="F5" />
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F6]"
+                      dataType="wstr"
+                      length="255"
+                      name="F6" />
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F7]"
+                      dataType="wstr"
+                      length="255"
+                      name="F7" />
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F8]"
+                      dataType="wstr"
+                      length="255"
+                      name="F8" />
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F9]"
+                      dataType="wstr"
+                      length="255"
+                      name="F9" />
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F10]"
+                      dataType="wstr"
+                      length="255"
+                      name="F10" />
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F11]"
+                      dataType="wstr"
+                      length="255"
+                      name="F11" />
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F12]"
+                      dataType="wstr"
+                      length="255"
+                      name="F12" />
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F13]"
+                      dataType="wstr"
+                      length="255"
+                      name="F13" />
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F14]"
+                      dataType="wstr"
+                      length="255"
+                      name="F14" />
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F15]"
+                      dataType="wstr"
+                      length="255"
+                      name="F15" />
+                    <externalMetadataColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[F16]"
+                      dataType="wstr"
+                      length="255"
+                      name="F16" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ANNEE]"
+                      dataType="r8"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ANNEE]"
+                      name="ANNEE" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Mois]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Mois]"
+                      name="Mois" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Volume_d'eau_distribué_par_SONEDE_1000m3]"
+                      dataType="r8"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Volume_d'eau_distribué_par_SONEDE_1000m3]"
+                      name="Volume_d'eau_distribué_par_SONEDE_1000m3" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F4]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F4]"
+                      name="F4" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F5]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F5]"
+                      name="F5" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F6]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F6]"
+                      name="F6" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F7]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F7]"
+                      name="F7" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F8]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F8]"
+                      name="F8" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F9]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F9]"
+                      name="F9" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F10]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F10]"
+                      name="F10" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F11]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F11]"
+                      name="F11" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F12]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F12]"
+                      name="F12" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F13]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F13]"
+                      name="F13" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F14]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F14]"
+                      name="F14" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F15]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F15]"
+                      name="F15" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F16]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[F16]"
+                      name="F16" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Charger_Distribution_Nat.Paths[Sortie de conversion de données]"
+              endId="Package\Charger_Distribution_Nat\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de conversion de données"
+              startId="Package\Charger_Distribution_Nat\Conversion de données.Outputs[Sortie de conversion de données]" />
+            <path
+              refId="Package\Charger_Distribution_Nat.Paths[Sortie de source Excel]"
+              endId="Package\Charger_Distribution_Nat\Conversion de données.Inputs[Entrée de conversion de données]"
+              name="Sortie de source Excel"
+              startId="Package\Charger_Distribution_Nat\Source Excel.Outputs[Sortie de source Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\Log_Debut"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
@@ -87,6 +811,14 @@
       DTS:LogicalAnd="True"
       DTS:ObjectName="Contrainte"
       DTS:To="Package\Vider_Staging" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{5259D18D-CB2F-4219-A6AE-ECAC8241D910}"
+      DTS:From="Package\Vider_Staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\Charger_Distribution_Nat" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
@@ -99,7 +831,7 @@
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="130,42"
           Id="Package\Log_Debut"
@@ -142,8 +874,160 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <NodeLayout
+          Size="198,42"
+          Id="Package\Charger_Distribution_Nat"
+          TopLeft="278.5,222.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="362,177">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="15.5,45.5"
+              Start="0,0"
+              End="15.5,38">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18.75"
+                    Point2="0,22.75"
+                    Point3="4,22.75" />
+                  <mssgle:LineSegment
+                    End="11.5,22.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="11.5,22.75"
+                    Point2="15.5,22.75"
+                    Point3="15.5,26.75" />
+                  <mssgle:LineSegment
+                    End="15.5,38" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </Package>
+  <TaskHost
+    design-time-name="Package\Charger_Distribution_Nat">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="139,42"
+          Id="Package\Charger_Distribution_Nat\Source Excel"
+          TopLeft="62,85" />
+        <NodeLayout
+          Size="189,42"
+          Id="Package\Charger_Distribution_Nat\Conversion de données"
+          TopLeft="78,171" />
+        <EdgeLayout
+          Id="Package\Charger_Distribution_Nat.Paths[Sortie de source Excel]"
+          TopLeft="131.5,127">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="41,44"
+              Start="0,0"
+              End="41,36.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18"
+                    Point2="0,22"
+                    Point3="4,22" />
+                  <mssgle:LineSegment
+                    End="37,22" />
+                  <mssgle:CubicBezierSegment
+                    Point1="37,22"
+                    Point2="41,22"
+                    Point3="41,26" />
+                  <mssgle:LineSegment
+                    End="41,36.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Charger_Distribution_Nat\Destination OLE DB"
+          TopLeft="227,247" />
+        <EdgeLayout
+          Id="Package\Charger_Distribution_Nat.Paths[Sortie de conversion de données]"
+          TopLeft="172.5,213">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="140,34"
+              Start="0,0"
+              End="140,26.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13"
+                    Point2="0,17"
+                    Point3="4,17" />
+                  <mssgle:LineSegment
+                    End="136,17" />
+                  <mssgle:CubicBezierSegment
+                    Point1="136,17"
+                    Point2="140,17"
+                    Point3="140,21" />
+                  <mssgle:LineSegment
+                    End="140,26.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Charger_Distribution_Nat\Source Excel">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Charger_Distribution_Nat\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
 </Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
