@@ -1,0 +1,12 @@
+USE SONEDE_DW;
+GO
+
+INSERT INTO DW.Dim_Temps (Annee)
+SELECT Annee
+FROM (VALUES (2021), (2022), (2023)) AS T(Annee)
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM DW.Dim_Temps D
+    WHERE D.Annee = T.Annee
+);
+GO
