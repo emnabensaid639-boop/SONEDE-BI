@@ -1,0 +1,6 @@
+EVALUATE
+ROW (
+    "Reserve 1-9-2024", CALCULATE ( [Réserve Mm3], Dim_Temps[Date_Complete] = DATE ( 2024, 9, 1 ) ),
+    "Production 2017",  CALCULATE ( [Volume Produit Mm3], Dim_Temps[Annee] = 2017 ),
+    "Barrages",         [Nb Barrages]
+)
