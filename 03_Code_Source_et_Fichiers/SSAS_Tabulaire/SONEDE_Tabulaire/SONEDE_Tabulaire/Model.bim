@@ -1,0 +1,158 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "fr-FR",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/ \\SQLBI;SONEDE_DW",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": ".\\SQLBI",
+            "database": "SONEDE_DW"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "ServiceAccount",
+          "kind": "SQL",
+          "path": ".\\sqlbi;SONEDE_DW",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "Dim_Temps",
+        "columns": [
+          {
+            "name": "ID_Temps",
+            "dataType": "int64",
+            "sourceColumn": "ID_Temps"
+          },
+          {
+            "name": "Annee",
+            "dataType": "int64",
+            "sourceColumn": "Annee"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/ \\SQLBI;SONEDE_DW\",",
+                "    dbo_Dim_Temps = Source{[Schema=\"dbo\",Item=\"Dim_Temps\"]}[Data]",
+                "in",
+                "    dbo_Dim_Temps"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Fact_Qualite_Eau",
+        "columns": [
+          {
+            "name": "ID_Fait",
+            "dataType": "int64",
+            "sourceColumn": "ID_Fait"
+          },
+          {
+            "name": "ID_Temps",
+            "dataType": "int64",
+            "sourceColumn": "ID_Temps"
+          },
+          {
+            "name": "Nb_Prelevements",
+            "dataType": "int64",
+            "sourceColumn": "Nb_Prelevements"
+          },
+          {
+            "name": "Nb_Impropres",
+            "dataType": "int64",
+            "sourceColumn": "Nb_Impropres"
+          },
+          {
+            "name": "Nb_Conformes",
+            "dataType": "int64",
+            "sourceColumn": "Nb_Conformes"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/ \\SQLBI;SONEDE_DW\",",
+                "    dbo_Fact_Qualite_Eau = Source{[Schema=\"dbo\",Item=\"Fact_Qualite_Eau\"]}[Data]",
+                "in",
+                "    dbo_Fact_Qualite_Eau"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Prelevements",
+            "expression": "SUM(Fact_Qualite_Eau[Nb_Prelevements])"
+          },
+          {
+            "name": "Total Impropres",
+            "expression": "SUM(Fact_Qualite_Eau[Nb_Impropres])"
+          },
+          {
+            "name": "Total Conformes",
+            "expression": "SUM(Fact_Qualite_Eau[Nb_Conformes])"
+          },
+          {
+            "name": "Taux Conformite",
+            "expression": "DIVIDE([Total Conformes], [Total Prelevements]) * 100"
+          },
+          {
+            "name": "Taux Impropres",
+            "expression": "DIVIDE([Total Impropres], [Total Prelevements]) * 100"
+          },
+          {
+            "name": "Taux Conformite N-1",
+            "expression": [
+              "",
+              "VAR AnneeCourante = MAX(Dim_Temps[Annee])",
+              "RETURN",
+              "CALCULATE([Taux Conformite], Dim_Temps[Annee] = AnneeCourante - 1)"
+            ]
+          },
+          {
+            "name": "Variation Taux Conformite",
+            "expression": "[Taux Conformite] - [Taux Conformite N-1]"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "933748c3-c38c-493d-973f-7aa48bd6f18b",
+        "fromTable": "Fact_Qualite_Eau",
+        "fromColumn": "ID_Temps",
+        "toTable": "Dim_Temps",
+        "toColumn": "ID_Temps"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "700"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}
