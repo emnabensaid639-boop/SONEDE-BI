@@ -1,7 +1,0 @@
-
-USE SONEDE_DW;
-GO
-
-SELECT *
-FROM DW.Log_ETL_Execution
-ORDER BY Log_ID DESC;
