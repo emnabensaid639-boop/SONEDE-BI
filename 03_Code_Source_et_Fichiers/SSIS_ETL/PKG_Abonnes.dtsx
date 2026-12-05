@@ -1,0 +1,928 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/27/2026 6:40:39 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="BOCHRASARRA"
+  DTS:CreatorName="BOCHRASARRA\Bochr"
+  DTS:DTSID="{ECFBC3C2-8FA3-4C7F-9488-BFD0FFF0BD49}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{E4FABB46-25C1-4F4D-8722-2F6450F24685}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{81C1D703-8FB8-4E57-8431-84D066FC2171}"
+      DTS:ObjectName="Excel Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\Bochr\Documents\9raya\3bi sem 1\scorlling tp\DS1_TB_DOC\evolution-du-nombre-global-d-abonnes-par-usage.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{ADE7CC71-B86A-4F42-8EF3-A44FE7F21231}"
+      DTS:ObjectName="localhost\SQLEXPRESS.SA_SONEDE">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\SQLEXPRESS;Initial Catalog=SA_SONEDE;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Trust Server Certificate=True;Application Name=SSIS-Package1-{ADE7CC71-B86A-4F42-8EF3-A44FE7F21231}localhost\SQLEXPRESS.SA_SONEDE;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_STG_Abonnes"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{DC6E86AF-D986-4B89-BAFA-C1F3AB6C49C7}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_STG_Abonnes"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_STG_Abonnes\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_STG_Abonnes\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Inputs[Data Conversion Input].Columns[Année_trimestre]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Année_trimestre"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Année_trimestre]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Inputs[Data Conversion Input].Columns[Domestique_branché]"
+                      cachedDataType="r8"
+                      cachedName="Domestique_branché"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Domestique_branché]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Inputs[Data Conversion Input].Columns[Domestique_non_branché]"
+                      cachedDataType="r8"
+                      cachedName="Domestique_non_branché"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Domestique_non_branché]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Inputs[Data Conversion Input].Columns[Commerce]"
+                      cachedDataType="r8"
+                      cachedName="Commerce"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Commerce]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Inputs[Data Conversion Input].Columns[Administration]"
+                      cachedDataType="r8"
+                      cachedName="Administration"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Administration]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Inputs[Data Conversion Input].Columns[Municipal]"
+                      cachedDataType="r8"
+                      cachedName="Municipal"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Municipal]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Inputs[Data Conversion Input].Columns[Industrie]"
+                      cachedDataType="r8"
+                      cachedName="Industrie"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Industrie]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Inputs[Data Conversion Input].Columns[Tourisme]"
+                      cachedDataType="r8"
+                      cachedName="Tourisme"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Tourisme]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Inputs[Data Conversion Input].Columns[Divers]"
+                      cachedDataType="r8"
+                      cachedName="Divers"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Divers]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\DFT_STG_Abonnes\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Annee_Trimestre_conv]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Annee_Trimestre_conv]"
+                      name="Annee_Trimestre_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Année_trimestre]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Domestique_Branche_conv]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Domestique_Branche_conv]"
+                      name="Domestique_Branche_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Domestique_branché]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Domestique_Non_Branche_conv]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Domestique_Non_Branche_conv]"
+                      name="Domestique_Non_Branche_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Domestique_non_branché]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Commerce_conv]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Commerce_conv]"
+                      name="Commerce_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Commerce]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Administration_conv]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Administration_conv]"
+                      name="Administration_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Administration]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Municipal_conv]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Municipal_conv]"
+                      name="Municipal_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Municipal]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Industrie_conv]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Industrie_conv]"
+                      name="Industrie_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Industrie]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Tourisme_conv]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Tourisme_conv]"
+                      name="Tourisme_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Tourisme]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Divers_conv]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Divers_conv]"
+                      name="Divers_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Divers]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\DFT_STG_Abonnes\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_STG_Abonnes\Excel Source"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Excel Source"
+              name="Excel Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">Feuil1$</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mapping from parameters in the SQL command to variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_STG_Abonnes\Excel Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output]"
+                  name="Excel Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Année_trimestre]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].ExternalColumns[Année_trimestre]"
+                      length="255"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Année_trimestre]"
+                      name="Année_trimestre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Domestique_branché]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].ExternalColumns[Domestique_branché]"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Domestique_branché]"
+                      name="Domestique_branché"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Domestique_non_branché]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].ExternalColumns[Domestique_non_branché]"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Domestique_non_branché]"
+                      name="Domestique_non_branché"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Commerce]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].ExternalColumns[Commerce]"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Commerce]"
+                      name="Commerce"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Administration]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].ExternalColumns[Administration]"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Administration]"
+                      name="Administration"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Municipal]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].ExternalColumns[Municipal]"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Municipal]"
+                      name="Municipal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Industrie]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].ExternalColumns[Industrie]"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Industrie]"
+                      name="Industrie"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Tourisme]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].ExternalColumns[Tourisme]"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Tourisme]"
+                      name="Tourisme"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Divers]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].ExternalColumns[Divers]"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].Columns[Divers]"
+                      name="Divers"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].ExternalColumns[Année_trimestre]"
+                      dataType="wstr"
+                      length="255"
+                      name="Année_trimestre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].ExternalColumns[Domestique_branché]"
+                      dataType="r8"
+                      name="Domestique_branché" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].ExternalColumns[Domestique_non_branché]"
+                      dataType="r8"
+                      name="Domestique_non_branché" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].ExternalColumns[Commerce]"
+                      dataType="r8"
+                      name="Commerce" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].ExternalColumns[Administration]"
+                      dataType="r8"
+                      name="Administration" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].ExternalColumns[Municipal]"
+                      dataType="r8"
+                      name="Municipal" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].ExternalColumns[Industrie]"
+                      dataType="r8"
+                      name="Industrie" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].ExternalColumns[Tourisme]"
+                      dataType="r8"
+                      name="Tourisme" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output].ExternalColumns[Divers]"
+                      dataType="r8"
+                      name="Divers" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[Année_trimestre]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[Année_trimestre]"
+                      name="Année_trimestre" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[Domestique_branché]"
+                      dataType="r8"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[Domestique_branché]"
+                      name="Domestique_branché" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[Domestique_non_branché]"
+                      dataType="r8"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[Domestique_non_branché]"
+                      name="Domestique_non_branché" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[Commerce]"
+                      dataType="r8"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[Commerce]"
+                      name="Commerce" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[Administration]"
+                      dataType="r8"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[Administration]"
+                      name="Administration" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[Municipal]"
+                      dataType="r8"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[Municipal]"
+                      name="Municipal" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[Industrie]"
+                      dataType="r8"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[Industrie]"
+                      name="Industrie" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[Tourisme]"
+                      dataType="r8"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[Tourisme]"
+                      name="Tourisme" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[Divers]"
+                      dataType="r8"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[Divers]"
+                      name="Divers" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_STG_Abonnes\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[STG_Abonnes]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_STG_Abonnes\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Domestique_Branche_conv]"
+                      cachedDataType="r8"
+                      cachedName="Domestique_Branche_conv"
+                      externalMetadataColumnId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Domestique_Branche]"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Domestique_Branche_conv]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Domestique_Non_Branche_conv]"
+                      cachedDataType="r8"
+                      cachedName="Domestique_Non_Branche_conv"
+                      externalMetadataColumnId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Domestique_Non_Branche]"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Domestique_Non_Branche_conv]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Commerce_conv]"
+                      cachedDataType="r8"
+                      cachedName="Commerce_conv"
+                      externalMetadataColumnId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Commerce]"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Commerce_conv]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Administration_conv]"
+                      cachedDataType="r8"
+                      cachedName="Administration_conv"
+                      externalMetadataColumnId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Administration]"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Administration_conv]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Municipal_conv]"
+                      cachedDataType="r8"
+                      cachedName="Municipal_conv"
+                      externalMetadataColumnId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Municipal]"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Municipal_conv]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Industrie_conv]"
+                      cachedDataType="r8"
+                      cachedName="Industrie_conv"
+                      externalMetadataColumnId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Industrie]"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Industrie_conv]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Annee_Trimestre_conv]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Annee_Trimestre_conv"
+                      externalMetadataColumnId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Annee_Trimestre]"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Annee_Trimestre_conv]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Tourisme_conv]"
+                      cachedDataType="r8"
+                      cachedName="Tourisme_conv"
+                      externalMetadataColumnId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Tourisme]"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Tourisme_conv]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Divers_conv]"
+                      cachedDataType="r8"
+                      cachedName="Divers_conv"
+                      externalMetadataColumnId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Divers]"
+                      lineageId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output].Columns[Divers_conv]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Annee_Trimestre]"
+                      dataType="wstr"
+                      length="20"
+                      name="Annee_Trimestre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Domestique_Branche]"
+                      dataType="i4"
+                      name="Domestique_Branche" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Domestique_Non_Branche]"
+                      dataType="i4"
+                      name="Domestique_Non_Branche" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Commerce]"
+                      dataType="i4"
+                      name="Commerce" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Administration]"
+                      dataType="i4"
+                      name="Administration" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Municipal]"
+                      dataType="i4"
+                      name="Municipal" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Industrie]"
+                      dataType="i4"
+                      name="Industrie" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Tourisme]"
+                      dataType="i4"
+                      name="Tourisme" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Divers]"
+                      dataType="i4"
+                      name="Divers" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_STG_Abonnes\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_STG_Abonnes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Abonnes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_STG_Abonnes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_STG_Abonnes.Paths[Data Conversion Output]"
+              endId="Package\DFT_STG_Abonnes\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\DFT_STG_Abonnes\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\DFT_STG_Abonnes.Paths[Excel Source Output]"
+              endId="Package\DFT_STG_Abonnes\Data Conversion.Inputs[Data Conversion Input]"
+              name="Excel Source Output"
+              startId="Package\DFT_STG_Abonnes\Excel Source.Outputs[Excel Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="168.8,41.6"
+          Id="Package\DFT_STG_Abonnes"
+          TopLeft="66.4285715699804,76.4705881682647" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_STG_Abonnes">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="138.4,41.6"
+          Id="Package\DFT_STG_Abonnes\Excel Source"
+          TopLeft="117.85714310803,174.352941023643" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT_STG_Abonnes\OLE DB Destination"
+          TopLeft="187.857143257041,338.764705585413" />
+        <NodeLayout
+          Size="155.2,41.6"
+          Id="Package\DFT_STG_Abonnes\Data Conversion"
+          TopLeft="180.000000383173,252.235293924602" />
+        <EdgeLayout
+          Id="Package\DFT_STG_Abonnes.Paths[Excel Source Output]"
+          TopLeft="187.05714310803,215.952941023643">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="70.542857275143,36.2823529009588"
+              Start="0,0"
+              End="70.542857275143,28.7823529009588">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.1411764504794" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.1411764504794"
+                    Point2="0,18.1411764504794"
+                    Point3="4,18.1411764504794" />
+                  <mssgle:LineSegment
+                    End="66.542857275143,18.1411764504794" />
+                  <mssgle:CubicBezierSegment
+                    Point1="66.542857275143,18.1411764504794"
+                    Point2="70.542857275143,18.1411764504794"
+                    Point3="70.542857275143,22.1411764504794" />
+                  <mssgle:LineSegment
+                    End="70.542857275143,28.7823529009588" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_STG_Abonnes.Paths[Data Conversion Output]"
+          TopLeft="257.600000383173,293.835293924602">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="15.4571428738687,44.9294116608103"
+              Start="0,0"
+              End="15.4571428738687,37.4294116608103">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.4647058304051" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18.4647058304051"
+                    Point2="0,22.4647058304051"
+                    Point3="4,22.4647058304051" />
+                  <mssgle:LineSegment
+                    End="11.4571428738687,22.4647058304051" />
+                  <mssgle:CubicBezierSegment
+                    Point1="11.4571428738687,22.4647058304051"
+                    Point2="15.4571428738687,22.4647058304051"
+                    Point3="15.4571428738687,26.4647058304051" />
+                  <mssgle:LineSegment
+                    End="15.4571428738687,37.4294116608103" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_STG_Abonnes\Excel Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_STG_Abonnes\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

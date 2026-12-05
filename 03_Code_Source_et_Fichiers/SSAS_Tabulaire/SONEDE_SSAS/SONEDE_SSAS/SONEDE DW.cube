@@ -1,0 +1,685 @@
+﻿<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="8c0ada76-9d93-4bdd-98b4-357fa9884eed" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>SONEDE DW</ID>
+  <Name>SONEDE DW</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>100</Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Dimensions>
+    <Dimension dwd:design-time-name="bf5a78fd-e94e-4f84-af18-2f65b1a61a50">
+      <ID>Dim Source</ID>
+      <Name>Dim Source</Name>
+      <DimensionID>Dim Source</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="2a57f8a6-746c-4344-a6d8-bc4985b6eba2">
+          <AttributeID>Source Key</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension dwd:design-time-name="9cb39f9b-62da-40f8-8a02-1dd5dafb85ce">
+      <ID>Dim Temps</ID>
+      <Name>Dim Temps</Name>
+      <DimensionID>Dim Temps</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="c47bcc6f-0297-49f8-a5bf-d713fba543bb">
+          <AttributeID>Temps Key</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension dwd:design-time-name="4a36ced1-924d-4e4e-b7ca-bec1eac7a7a3">
+      <ID>Dim Region</ID>
+      <Name>Dim Region</Name>
+      <DimensionID>Dim Region</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="d1fa75d2-7d33-4823-9433-ff6502b58c53">
+          <AttributeID>Region Key</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+  </Dimensions>
+  <MeasureGroups>
+    <MeasureGroup dwd:design-time-name="92a65b08-e750-43da-9d8d-60192b526aaf">
+      <ID>Fact Production</ID>
+      <Name>Fact Production</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="f523dc8b-43bf-4f0d-a707-e700a943de67">
+          <ID>Volume Produit Mm3</ID>
+          <Name>Volume Produit Mm3</Name>
+          <Source dwd:design-time-name="a711a506-c005-4531-899e-2329d7c3b3c4">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="0cc344e8-39f6-446d-8e1b-a154b1b7a3ec">
+              <TableID>dbo_Fact_Production</TableID>
+              <ColumnID>Volume_Produit_Mm3</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="f27dced1-528f-46e6-81ca-802411183a24">
+          <ID>Volume Produit 1000m3</ID>
+          <Name>Volume Produit 1000m3</Name>
+          <Source dwd:design-time-name="4d6af034-65f2-44fd-b95b-0aea3c315889">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="70f65fd4-1290-431c-8bf0-4b77eb99aa8c">
+              <TableID>dbo_Fact_Production</TableID>
+              <ColumnID>Volume_Produit_1000m3</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="9bef6aed-0b88-4f67-89ee-1d6b985e8a51">
+          <ID>Fact Production Count</ID>
+          <Name>Fact Production Count</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <Source dwd:design-time-name="39f01393-b883-4a17-873d-8cea6b61761e">
+            <DataType>Integer</DataType>
+            <DataSize>4</DataSize>
+            <Source xsi:type="RowBinding" dwd:design-time-name="beb6669a-53c9-4203-8704-19f6542342ac">
+              <TableID>dbo_Fact_Production</TableID>
+            </Source>
+          </Source>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="9be500ff-ebd4-48b0-9786-f93fd440d706">
+          <CubeDimensionID>Dim Source</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="d610fe8c-302a-4a71-9a4f-6ea8de47c39d">
+              <AttributeID>Source Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="181a32f3-1d27-4409-923e-1cd3db051a51">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="4fd5c793-40f1-4a7c-8bd9-92768f9ee46d">
+                    <TableID>dbo_Fact_Production</TableID>
+                    <ColumnID>Source_Key</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="ccfeea50-bbd3-4c3f-80d3-659dc6df66c8">
+          <CubeDimensionID>Dim Temps</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="5416b86e-1659-4804-a89c-06114d364c22">
+              <AttributeID>Temps Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="a127513d-ce1e-4af0-ab2f-5b09362813c8">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="1ad3a134-1dfd-47fd-8968-97c4d130b3af">
+                    <TableID>dbo_Fact_Production</TableID>
+                    <ColumnID>Temps_Key</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions />
+    </MeasureGroup>
+    <MeasureGroup dwd:design-time-name="831d6ed4-65e1-44e3-bd19-91dd5d53e59c">
+      <ID>Fact Distribution</ID>
+      <Name>Fact Distribution</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="d0b3b319-5646-41e7-af6d-4c4c924f1cff">
+          <ID>Volume Distribue 1000m3</ID>
+          <Name>Volume Distribue 1000m3</Name>
+          <Source dwd:design-time-name="95d09a1f-a739-441b-a906-28c5272f8192">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="14b1f114-99d5-4024-b28c-356a66970e00">
+              <TableID>dbo_Fact_Distribution</TableID>
+              <ColumnID>Volume_Distribue_1000m3</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="fe585e56-9d92-4fde-926d-70cb361fd880">
+          <ID>Fact Distribution Count</ID>
+          <Name>Fact Distribution Count</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <Source dwd:design-time-name="1a6029ea-ae9c-4214-ad23-66faf9ccc945">
+            <DataType>Integer</DataType>
+            <DataSize>4</DataSize>
+            <Source xsi:type="RowBinding" dwd:design-time-name="34215fe8-883f-4111-b8e1-200f73fae215">
+              <TableID>dbo_Fact_Distribution</TableID>
+            </Source>
+          </Source>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="8195c69c-d6a9-45e0-a4b7-c44b00e9fd50">
+          <CubeDimensionID>Dim Temps</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="e3ddf151-59f1-415b-8ee9-7080ddf3b751">
+              <AttributeID>Temps Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="dd9df78a-358b-4aff-897c-62d5478553a0">
+                  <DataType>Integer</DataType>
+                  <NullProcessing>UnknownMember</NullProcessing>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="b72e3b52-daf1-4b58-a947-848fd419d370">
+                    <TableID>dbo_Fact_Distribution</TableID>
+                    <ColumnID>Temps_Key</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions />
+    </MeasureGroup>
+    <MeasureGroup dwd:design-time-name="ac28f7cc-1c07-4e25-9015-3fc1f24e46bf">
+      <ID>Fact Fuites</ID>
+      <Name>Fact Fuites</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="eb17d66b-9f1a-4c87-9a23-7a124323c281">
+          <ID>Adduction</ID>
+          <Name>Adduction</Name>
+          <Source dwd:design-time-name="a4c6841e-d1dd-4f6e-9bce-3095497a798e">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="b23b6ac8-17f6-4479-8308-08e9fa632ab1">
+              <TableID>dbo_Fact_Fuites</TableID>
+              <ColumnID>Adduction</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="7a25d1dd-1b0a-4e7d-9a3c-290ec3b5e675">
+          <ID>Distribution</ID>
+          <Name>Distribution</Name>
+          <Source dwd:design-time-name="c3775c50-cbbe-497a-a6fd-05157bc7ba0d">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="06821eca-daa3-4140-9883-2657ac1fe5de">
+              <TableID>dbo_Fact_Fuites</TableID>
+              <ColumnID>Distribution</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="7990d5e5-bfb5-4fdf-85e6-61a6abf2c49f">
+          <ID>Branchement</ID>
+          <Name>Branchement</Name>
+          <Source dwd:design-time-name="6fdc0042-8d23-46eb-bfd0-b24ecffc7e7d">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="9d7516cc-5f3a-4291-a25d-43231baa01cd">
+              <TableID>dbo_Fact_Fuites</TableID>
+              <ColumnID>Branchement</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="d3f3e155-0ae4-4bc1-9cda-28d8db95a399">
+          <ID>Fact Fuites Count</ID>
+          <Name>Fact Fuites Count</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <Source dwd:design-time-name="36cab30c-7761-422a-b990-3195be79648b">
+            <DataType>Integer</DataType>
+            <DataSize>4</DataSize>
+            <Source xsi:type="RowBinding" dwd:design-time-name="8e217cdd-b170-4e24-b52b-4cac50b04e1f">
+              <TableID>dbo_Fact_Fuites</TableID>
+            </Source>
+          </Source>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="8c02a072-8bd5-4346-9bb1-8b60f6dcf43c">
+          <CubeDimensionID>Dim Temps</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="9cff7366-27d4-4f50-8b27-745b04f19c89">
+              <AttributeID>Temps Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="6b33b51b-611e-4783-ae56-c13cf63eed03">
+                  <DataType>Integer</DataType>
+                  <NullProcessing>UnknownMember</NullProcessing>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="ef625938-18e0-4633-ba9a-6d4e9ffe99f4">
+                    <TableID>dbo_Fact_Fuites</TableID>
+                    <ColumnID>Temps_Key</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions />
+    </MeasureGroup>
+    <MeasureGroup dwd:design-time-name="64720dd5-d5a8-4cbb-8610-0988f3bf382e">
+      <ID>Fact Casses</ID>
+      <Name>Fact Casses</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="501d9647-ea49-41bd-998b-f30fc9ae16aa">
+          <ID>Adduction Casses Spontanees</ID>
+          <Name>Adduction Casses Spontanees</Name>
+          <Source dwd:design-time-name="173c331d-54c1-46f0-835d-34c3cb65dff3">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="6b1777b3-a178-4825-8010-e9169024d172">
+              <TableID>dbo_Fact_Casses</TableID>
+              <ColumnID>Adduction_Casses_Spontanees</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="907ab274-f808-4d27-8d36-1c1ffc03cbde">
+          <ID>Adduction Casses Provoquees</ID>
+          <Name>Adduction Casses Provoquees</Name>
+          <Source dwd:design-time-name="ff5e74dd-11fe-4a82-8f6f-de44bd6da0d3">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="587bcd1c-de8f-44f9-835a-ab07521f89d0">
+              <TableID>dbo_Fact_Casses</TableID>
+              <ColumnID>Adduction_Casses_Provoquees</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="c3b78fff-8641-47df-aaca-4216561a6867">
+          <ID>Distribution Casses Spontanees</ID>
+          <Name>Distribution Casses Spontanees</Name>
+          <Source dwd:design-time-name="78fde435-4464-47bc-86f5-cbdefb1fd5fa">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="8bfa3088-ab86-4665-910b-a6920e58fad4">
+              <TableID>dbo_Fact_Casses</TableID>
+              <ColumnID>Distribution_Casses_Spontanees</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="baf6cc72-d80d-45dd-94be-4aec38c1abdc">
+          <ID>Distribution Casses Provoquees</ID>
+          <Name>Distribution Casses Provoquees</Name>
+          <Source dwd:design-time-name="194872ae-972b-414a-bbfe-ff3e28c2be3c">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="9595b8b3-3291-482c-9ad9-3af6d46c2fc1">
+              <TableID>dbo_Fact_Casses</TableID>
+              <ColumnID>Distribution_Casses_Provoquees</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="5283d2ef-ee4c-46a9-98f0-367cfc3deeeb">
+          <ID>Fact Casses Count</ID>
+          <Name>Fact Casses Count</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <Source dwd:design-time-name="1d03353b-ebb6-4242-b2ae-e0200ab40d97">
+            <DataType>Integer</DataType>
+            <DataSize>4</DataSize>
+            <Source xsi:type="RowBinding" dwd:design-time-name="c8a03f9d-89c4-4d33-9bef-1cdb4a0ca367">
+              <TableID>dbo_Fact_Casses</TableID>
+            </Source>
+          </Source>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="d39b0dcc-eb67-4d6a-9d86-8fbe0b325a33">
+          <CubeDimensionID>Dim Temps</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="663e44e3-e899-4ef5-b858-f7af955756c3">
+              <AttributeID>Temps Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="6519e8f0-967d-4e28-a2e3-689f12322e28">
+                  <DataType>Integer</DataType>
+                  <NullProcessing>UnknownMember</NullProcessing>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="ced7f64d-4cab-4e19-8bdf-898c40bf2923">
+                    <TableID>dbo_Fact_Casses</TableID>
+                    <ColumnID>Temps_Key</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions />
+    </MeasureGroup>
+    <MeasureGroup dwd:design-time-name="cad91ef9-3d9a-4e6e-a109-a77346aa7ad0">
+      <ID>Fact Abonnes</ID>
+      <Name>Fact Abonnes</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="06d8afb1-2a7d-4823-8459-740ef69ed95e">
+          <ID>Domestique Branche</ID>
+          <Name>Domestique Branche</Name>
+          <Source dwd:design-time-name="0fd79933-6fed-4472-926a-870a5364ac6b">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="9291f678-b7ee-4177-8ecd-e55a60885c19">
+              <TableID>dbo_Fact_Abonnes</TableID>
+              <ColumnID>Domestique_Branche</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="840c9c50-bc49-4a0a-bb5c-1d67cc94c1c2">
+          <ID>Domestique Non Branche</ID>
+          <Name>Domestique Non Branche</Name>
+          <Source dwd:design-time-name="7cbdad35-e070-436a-b143-124d78dbfb79">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="02371132-fad5-4ced-971c-b774041f253a">
+              <TableID>dbo_Fact_Abonnes</TableID>
+              <ColumnID>Domestique_Non_Branche</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="8832ae15-0dd5-45a5-990b-e087124f4a47">
+          <ID>Commerce</ID>
+          <Name>Commerce</Name>
+          <Source dwd:design-time-name="b5a71b16-863e-4d9d-8ed4-8c012311936c">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="4a08bbd1-ffc1-485f-97ce-a311b8f321b1">
+              <TableID>dbo_Fact_Abonnes</TableID>
+              <ColumnID>Commerce</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="63486d4e-ae0f-4d5a-8adf-7435620406f6">
+          <ID>Administration</ID>
+          <Name>Administration</Name>
+          <Source dwd:design-time-name="3f1b7170-4ef9-4650-ac7c-05274a89c13d">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="0939cd31-a5c3-49cd-8957-5376f2fd61cf">
+              <TableID>dbo_Fact_Abonnes</TableID>
+              <ColumnID>Administration</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="2abcb10d-10d7-4520-b24e-8d051cdd2a7b">
+          <ID>Municipal</ID>
+          <Name>Municipal</Name>
+          <Source dwd:design-time-name="e4a4186b-b33a-4568-9b03-6beb9642732e">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="b299030c-66ef-4bd9-8216-4b060afe7230">
+              <TableID>dbo_Fact_Abonnes</TableID>
+              <ColumnID>Municipal</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="55173239-824b-4813-99b4-b765bde55a9c">
+          <ID>Industrie</ID>
+          <Name>Industrie</Name>
+          <Source dwd:design-time-name="388534ad-f9a0-440e-ab7a-c240faf355cb">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="1a3827d3-695a-454f-9c7f-05608c47088d">
+              <TableID>dbo_Fact_Abonnes</TableID>
+              <ColumnID>Industrie</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="dec4fefc-3ae1-47aa-a996-766082beb759">
+          <ID>Tourisme</ID>
+          <Name>Tourisme</Name>
+          <Source dwd:design-time-name="6a0f9542-aea9-4187-a74c-9751cc4cc431">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="77431f00-306a-4826-aca8-459fea5c68d1">
+              <TableID>dbo_Fact_Abonnes</TableID>
+              <ColumnID>Tourisme</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="7e6ab628-53ec-4c9e-8a77-f20bdb18754e">
+          <ID>Divers</ID>
+          <Name>Divers</Name>
+          <Source dwd:design-time-name="44534079-2a6c-4ff7-bca5-843d642dfb03">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="4c0d4aff-9773-4652-b8d8-7afc3b9dd532">
+              <TableID>dbo_Fact_Abonnes</TableID>
+              <ColumnID>Divers</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="594a22bb-cdfd-46e3-8567-3c01dda5157c">
+          <ID>Fact Abonnes Count</ID>
+          <Name>Fact Abonnes Count</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <Source dwd:design-time-name="49feb7f2-6716-4de9-8681-14ac7905486e">
+            <DataType>Integer</DataType>
+            <DataSize>4</DataSize>
+            <Source xsi:type="RowBinding" dwd:design-time-name="9d4eb066-8634-4f44-8b95-ea814721c638">
+              <TableID>dbo_Fact_Abonnes</TableID>
+            </Source>
+          </Source>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="0e0b79a0-252c-4b9f-adb5-f04613d3422c">
+          <CubeDimensionID>Dim Temps</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="4a88753f-419b-4ff4-890e-50856833b896">
+              <AttributeID>Temps Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="462c8b15-8f76-415c-8b71-b406329280b1">
+                  <DataType>Integer</DataType>
+                  <NullProcessing>UnknownMember</NullProcessing>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="d2ae9fd9-4966-41a4-978b-d0c37b25254f">
+                    <TableID>dbo_Fact_Abonnes</TableID>
+                    <ColumnID>Temps_Key</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions />
+    </MeasureGroup>
+    <MeasureGroup dwd:design-time-name="8dab171f-7662-4914-a3ad-5682bb3189f9">
+      <ID>Fact Branchements</ID>
+      <Name>Fact Branchements</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="4f90f004-38e2-4ccb-ba03-55884ccd3b6f">
+          <ID>Entreprise</ID>
+          <Name>Entreprise</Name>
+          <Source dwd:design-time-name="ef646ac2-1b6b-4355-8f00-afd18539a37e">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="18b86dcb-41c4-4e9b-b3a7-850b1556eb5a">
+              <TableID>dbo_Fact_Branchements</TableID>
+              <ColumnID>Entreprise</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="7e6c2759-4c9b-4911-8e81-fee542677d5b">
+          <ID>SONEDE</ID>
+          <Name>SONEDE</Name>
+          <Source dwd:design-time-name="249af5f3-6572-47de-8b00-4b18a0365825">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="aa0c3619-4e06-4ea4-b91c-5797d8c9441f">
+              <TableID>dbo_Fact_Branchements</TableID>
+              <ColumnID>SONEDE</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="ec3af815-c29f-4854-961c-6edc9f79419a">
+          <ID>Total Branchements</ID>
+          <Name>Total Branchements</Name>
+          <Source dwd:design-time-name="32215d53-c6db-4ab3-ac59-780bb982ba22">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="5643d876-1fa7-464c-8b3d-634af6f9839f">
+              <TableID>dbo_Fact_Branchements</TableID>
+              <ColumnID>Total_Branchements</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="c16867ab-5a1b-4b84-9ef4-fbc8f4fe5d0c">
+          <ID>Fact Branchements Count</ID>
+          <Name>Fact Branchements Count</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <Source dwd:design-time-name="03c416db-842e-423d-99e9-a1863efd1974">
+            <DataType>Integer</DataType>
+            <DataSize>4</DataSize>
+            <Source xsi:type="RowBinding" dwd:design-time-name="2231e020-0939-42f5-871d-42af4b65d894">
+              <TableID>dbo_Fact_Branchements</TableID>
+            </Source>
+          </Source>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="8e50ed6c-c90a-4d20-a602-88b8af9c9c3f">
+          <CubeDimensionID>Dim Region</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="c8afe092-d163-415e-b468-aa85465e9dba">
+              <AttributeID>Region Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="c2437100-bf5a-44bc-877c-c33050f3d9b9">
+                  <DataType>Integer</DataType>
+                  <NullProcessing>UnknownMember</NullProcessing>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="7df19fc2-ed0b-4f03-8879-3899a2b7fc3f">
+                    <TableID>dbo_Fact_Branchements</TableID>
+                    <ColumnID>Region_Key</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions />
+    </MeasureGroup>
+    <MeasureGroup dwd:design-time-name="ac9d78b9-9c13-4ea8-8177-e4bdc39a8a5f">
+      <ID>Fact Qualite</ID>
+      <Name>Fact Qualite</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="abac864e-ce79-453c-9768-7c5ccd4c2148">
+          <ID>Nombre Prelevements</ID>
+          <Name>Nombre Prelevements</Name>
+          <Source dwd:design-time-name="ee0e088b-dddc-42dc-9176-d3c0c71961e7">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="c72144c9-5edd-439b-8b05-36fa17ac7104">
+              <TableID>dbo_Fact_Qualite</TableID>
+              <ColumnID>Nombre_Prelevements</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="546d8b78-68db-4ecb-a2ef-11b6e34e8428">
+          <ID>Nombre Cas Impropres</ID>
+          <Name>Nombre Cas Impropres</Name>
+          <Source dwd:design-time-name="da08e8fc-bc9f-488b-a19c-a641c49d9ea3">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="682ca86c-a4a6-4a36-8ece-79e42c1fa2ea">
+              <TableID>dbo_Fact_Qualite</TableID>
+              <ColumnID>Nombre_Cas_Impropres</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="dd50c232-660b-4b5e-99b2-2c3d5f697790">
+          <ID>Pourcentage Cas Impropres</ID>
+          <Name>Pourcentage Cas Impropres</Name>
+          <Source dwd:design-time-name="a256a471-82ed-4a9b-95ef-104ab0cca930">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="305036e4-cb0a-4455-a549-6f7251ec248f">
+              <TableID>dbo_Fact_Qualite</TableID>
+              <ColumnID>Pourcentage_Cas_Impropres</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="beed597c-e05d-45f1-be7d-28f83578224e">
+          <ID>Fact Qualite Count</ID>
+          <Name>Fact Qualite Count</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <Source dwd:design-time-name="fd89863d-db49-442a-9f0f-76a93f2e5c0f">
+            <DataType>Integer</DataType>
+            <DataSize>4</DataSize>
+            <Source xsi:type="RowBinding" dwd:design-time-name="cdfea44e-230f-4436-bd00-53a0e8dae635">
+              <TableID>dbo_Fact_Qualite</TableID>
+            </Source>
+          </Source>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="5ea6e655-5aa1-4957-83e1-18f6e99b01bb">
+          <CubeDimensionID>Dim Temps</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="15c40f04-1cfc-4d02-8be0-728d66ebbf4a">
+              <AttributeID>Temps Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="185efe3f-f2fd-4833-8761-6ba18bf0d180">
+                  <DataType>Integer</DataType>
+                  <NullProcessing>UnknownMember</NullProcessing>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="757df06b-9e7d-49d5-ac63-5978b3c4ae26">
+                    <TableID>dbo_Fact_Qualite</TableID>
+                    <ColumnID>Temps_Key</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions />
+    </MeasureGroup>
+  </MeasureGroups>
+  <Source dwd:design-time-name="ff46847f-0460-47f6-9302-8e3235e227a8">
+    <DataSourceViewID>SONEDE DW</DataSourceViewID>
+  </Source>
+</Cube>
