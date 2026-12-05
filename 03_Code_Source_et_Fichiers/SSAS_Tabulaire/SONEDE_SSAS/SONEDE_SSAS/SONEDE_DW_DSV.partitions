@@ -1,0 +1,45 @@
+﻿<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="5a3d1ac3-a871-44b3-8710-04f82cb57c25" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>SONEDE_DW_DSV</ID>
+  <MeasureGroups>
+    <MeasureGroup>
+      <ID>Fact Bilans Eau Obj4</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="a96c00d0-90b2-465f-8320-ebba86386f97">
+          <ID>Fact Bilans Eau Obj4</ID>
+          <Name>Fact Bilans Eau Obj4</Name>
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="90ad3087-0705-4c8f-b7f4-b199fd6be7c2">
+            <DataSourceViewID>SONEDE_DW_DSV</DataSourceViewID>
+            <TableID>dbo_Fact_Bilans_Eau_Obj4</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Fact Incidents Reseau Obj5</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="555a2a6b-3c67-4542-b065-a6c4f3eed415">
+          <ID>Fact Incidents Reseau Obj5</ID>
+          <Name>Fact Incidents Reseau Obj5</Name>
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="675c0f82-466e-4043-9eb6-215e3cc89d72">
+            <DataSourceViewID>SONEDE_DW_DSV</DataSourceViewID>
+            <TableID>dbo_Fact_Incidents_Reseau_Obj5</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+  </MeasureGroups>
+</Cube>

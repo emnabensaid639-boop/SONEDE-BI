@@ -1,0 +1,298 @@
+﻿<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="4cd05eb1-c858-4c9b-9342-5ecb76f52a49" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>SONEDE_DW_DSV</ID>
+  <Name>SONEDE_DW_DSV</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>100</Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Dimensions>
+    <Dimension dwd:design-time-name="dc872069-432c-488d-aa1f-3e80e95f3c24">
+      <ID>Dim Temps</ID>
+      <Name>Dim Temps</Name>
+      <DimensionID>Dim Temps</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="1e42e0a7-0a14-460e-82a7-25778cd4e524">
+          <AttributeID>Temps Key</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="8590cda7-fdae-4afd-b3b7-2042b7392a1b">
+          <AttributeID>Annee</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="162c5ad7-4160-4f16-9c0a-5d1505e16506">
+          <AttributeID>Mois Num</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="5e19c3ca-f245-47fe-b142-7b38b76bea40">
+          <AttributeID>Mois Libelle</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension dwd:design-time-name="e2d2e538-5f09-4654-9fcc-18b44462a9ee">
+      <ID>Dim Perimetre Obj4</ID>
+      <Name>Dim Perimetre Obj4</Name>
+      <DimensionID>Dim Perimetre Obj4</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="805fb0b1-9e4c-4b14-8dae-7e4d075655ad">
+          <AttributeID>Perimetre Key</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="da281fbf-4e9a-4d85-be73-fdd274c5dd15">
+          <AttributeID>Type Entite</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="489b0545-c477-4e2c-9832-1763ff0870b7">
+          <AttributeID>Libelle</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension dwd:design-time-name="4344f911-03c9-4d89-8365-4f1efda7d529">
+      <ID>Dim Reseau Incident Obj5</ID>
+      <Name>Dim Reseau Incident Obj5</Name>
+      <DimensionID>Dim Reseau Incident Obj5</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="1276de62-9110-4078-9d83-ac6e5c1acbeb">
+          <AttributeID>Reseau Incident Key</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="23df8921-93bb-470f-b4e9-78722b14cccc">
+          <AttributeID>Type Reseau</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="c788d70d-7ace-4352-9d1b-7bcd6e8bbd46">
+          <AttributeID>Type Incident</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="7c271e73-a4da-48fa-bc94-6193bba2eaec">
+          <AttributeID>Categorie Casse</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+  </Dimensions>
+  <MeasureGroups>
+    <MeasureGroup dwd:design-time-name="adfa2e2e-9dca-458f-9556-bbee7fe80873">
+      <ID>Fact Bilans Eau Obj4</ID>
+      <Name>Fact Bilans Eau Obj4</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="b4b668cc-c9af-4b90-b616-88e86ec6e13f">
+          <ID>Volume Produit 1000m3</ID>
+          <Name>Volume Produit 1000m3</Name>
+          <Source dwd:design-time-name="76bab609-475f-4b3d-9642-b3fb9c3b2f9e">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="6541428a-2fef-43e4-b240-4dec79225376">
+              <TableID>dbo_Fact_Bilans_Eau_Obj4</TableID>
+              <ColumnID>Volume_Produit_1000m3</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="4d3d594f-e010-4222-919e-9771671f4b3c">
+          <ID>Volume Distribue 1000m3</ID>
+          <Name>Volume Distribue 1000m3</Name>
+          <Source dwd:design-time-name="e423cfbf-4b54-43e1-b020-9473526ac457">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="2e030556-3fda-45b2-803a-59742c945221">
+              <TableID>dbo_Fact_Bilans_Eau_Obj4</TableID>
+              <ColumnID>Volume_Distribue_1000m3</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="969cc92a-6dde-4bec-a785-d83a933fa952">
+          <ID>Volume Facture 1000m3</ID>
+          <Name>Volume Facture 1000m3</Name>
+          <Source dwd:design-time-name="c723a2e2-ff6f-4681-83a6-71633c4d6e95">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="9be72c39-e89f-4985-8599-ae292f0c119f">
+              <TableID>dbo_Fact_Bilans_Eau_Obj4</TableID>
+              <ColumnID>Volume_Facture_1000m3</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="67b50066-80db-4603-8a4b-0e6778365a99">
+          <ID>Volume Non Facture 1000m3</ID>
+          <Name>Volume Non Facture 1000m3</Name>
+          <Source dwd:design-time-name="56a7d1da-d900-4b18-ae74-20012bc0b2f1">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="18758f66-91fa-4efd-a1bb-e7b2a79a0f5b">
+              <TableID>dbo_Fact_Bilans_Eau_Obj4</TableID>
+              <ColumnID>Volume_Non_Facture_1000m3</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="5e6c8fc1-6f00-43eb-a193-2622b8bdbdd1">
+          <ID>Taux Rendement Pct</ID>
+          <Name>Taux Rendement Pct</Name>
+          <Source dwd:design-time-name="b9febe2b-0f2c-4865-a7ff-17299c6c85aa">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="c81ffa1a-2026-4869-9e9b-abdbe542ad6c">
+              <TableID>dbo_Fact_Bilans_Eau_Obj4</TableID>
+              <ColumnID>Taux_Rendement_Pct</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="4908acd1-dcfc-4282-9935-738d584aeb6b">
+          <ID>Fact Bilans Eau Obj4 Nombre</ID>
+          <Name>Fact Bilans Eau Obj4 Nombre</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <Source dwd:design-time-name="eb51f7c0-19b1-46e0-9bb6-3ad11112796a">
+            <DataType>Integer</DataType>
+            <DataSize>4</DataSize>
+            <Source xsi:type="RowBinding" dwd:design-time-name="567a1dd6-ee95-42f3-a325-58fb9712091b">
+              <TableID>dbo_Fact_Bilans_Eau_Obj4</TableID>
+            </Source>
+          </Source>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="c729bc24-fb02-4477-96ae-c2d846ec2126">
+          <CubeDimensionID>Dim Temps</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="836bf2b5-2519-4b15-8352-cd95e76789ed">
+              <AttributeID>Temps Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="56c0cd9a-e80b-48bd-805f-263004201943">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="cf00a811-8f64-4e40-b8ef-40d6a5d4c241">
+                    <TableID>dbo_Fact_Bilans_Eau_Obj4</TableID>
+                    <ColumnID>Temps_Key</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="8d728d51-962e-4397-9d62-bfe6107d0111">
+          <CubeDimensionID>Dim Perimetre Obj4</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="94c45b51-1a73-4e86-aa81-d67a8a252626">
+              <AttributeID>Perimetre Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="a38b917f-1dc1-4edb-98c8-8c43882ded32">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="ab46476a-b2bd-4be2-a082-abea0ff4aca7">
+                    <TableID>dbo_Fact_Bilans_Eau_Obj4</TableID>
+                    <ColumnID>Perimetre_Key</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions />
+    </MeasureGroup>
+    <MeasureGroup dwd:design-time-name="c4e60ab6-666d-40af-a1b5-26a2334381a0">
+      <ID>Fact Incidents Reseau Obj5</ID>
+      <Name>Fact Incidents Reseau Obj5</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="fabb9a2c-c668-4f30-ae24-afe5580802c7">
+          <ID>Nombre Incidents</ID>
+          <Name>Nombre Incidents</Name>
+          <Source dwd:design-time-name="2c4eef3f-7885-4da9-8514-af639d9bee0d">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="54ba1f08-2773-41cb-853d-18302efe9ff8">
+              <TableID>dbo_Fact_Incidents_Reseau_Obj5</TableID>
+              <ColumnID>Nombre_Incidents</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="0196bb36-b916-489e-960c-f69fbb7212c5">
+          <ID>Fact Incidents Reseau Obj5 Nombre</ID>
+          <Name>Fact Incidents Reseau Obj5 Nombre</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <Source dwd:design-time-name="49c9d51f-8566-4b73-9ac4-4b196d56ea7e">
+            <DataType>Integer</DataType>
+            <DataSize>4</DataSize>
+            <Source xsi:type="RowBinding" dwd:design-time-name="17aeabd3-7e2d-4bba-813d-7b97227584f9">
+              <TableID>dbo_Fact_Incidents_Reseau_Obj5</TableID>
+            </Source>
+          </Source>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="d4e046ca-bbf6-43a8-8250-955e00672c9f">
+          <CubeDimensionID>Dim Temps</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="70eaf9a5-13e2-4e14-9ef0-93094e5274f8">
+              <AttributeID>Temps Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="350ffe1c-9ea2-4441-aae2-652893c8335d">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="fd8e5e10-df83-435d-87d2-f0112a07df6b">
+                    <TableID>dbo_Fact_Incidents_Reseau_Obj5</TableID>
+                    <ColumnID>Temps_Key</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="f9893bc2-5595-4b7e-abd5-9d36e98e1ea7">
+          <CubeDimensionID>Dim Reseau Incident Obj5</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="1a69985f-4fbc-496b-a2d4-2d87747f32f9">
+              <AttributeID>Reseau Incident Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="b99cc0f4-94bd-483d-977e-4dc0ebeb90e5">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="f0349858-7d39-46e1-b099-bc53feb946f3">
+                    <TableID>dbo_Fact_Incidents_Reseau_Obj5</TableID>
+                    <ColumnID>Reseau_Incident_Key</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions />
+    </MeasureGroup>
+  </MeasureGroups>
+  <Source dwd:design-time-name="78a1bbf4-b009-4df3-9d04-d3242426591b">
+    <DataSourceViewID>SONEDE_DW_DSV</DataSourceViewID>
+  </Source>
+</Cube>

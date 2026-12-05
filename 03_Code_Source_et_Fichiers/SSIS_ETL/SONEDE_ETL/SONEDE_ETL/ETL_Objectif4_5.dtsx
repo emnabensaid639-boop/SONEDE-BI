@@ -1,0 +1,365 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/24/2026 1:59:39 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-M1ORRLV"
+  DTS:CreatorName="DESKTOP-M1ORRLV\user"
+  DTS:DTSID="{1D0C9CBC-5897-44BB-B6E1-D72BF6797AC4}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="ETL_Objectif4_5"
+  DTS:PackageType="5"
+  DTS:VersionBuild="9"
+  DTS:VersionGUID="{AA338DA9-2F7D-43D1-BDC9-3A886937D19E}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.SA_SONEDE]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{17CAD0A3-C393-416D-9E1D-CEAE5D4DBB6C}"
+      DTS:ObjectName="localhost.SA_SONEDE">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=SA_SONEDE;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{17CAD0A3-C393-416D-9E1D-CEAE5D4DBB6C}localhost.SA_SONEDE;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.SONEDE_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{6339B184-7438-4F41-A299-2A555FB5E45F}"
+      DTS:ObjectName="localhost.SONEDE_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=SONEDE_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{6339B184-7438-4F41-A299-2A555FB5E45F}localhost.SONEDE_DW;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Chargement Dim_Perimetre_Obj4"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{2DBA616C-21CA-4F18-AB08-C0019A2E5EC6}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Chargement Dim_Perimetre_Obj4"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{6339B184-7438-4F41-A299-2A555FB5E45F}"
+          SQLTask:SqlStatementSource="INSERT INTO dbo.Dim_Perimetre_Obj4 (Type_Entite, Libelle)&#xA;VALUES&#xA;    ('National', 'Ensemble Tunisie'),&#xA;    ('Source_Prod', 'Toutes Sources Production');&#xA;&#xA;INSERT INTO dbo.Dim_Perimetre_Obj4 (Type_Entite, Libelle)&#xA;SELECT DISTINCT&#xA;    'Gouvernorat',&#xA;    LTRIM(RTRIM(Gouvernorat))&#xA;FROM SA_SONEDE.dbo.stg_dist_gouvernorat&#xA;WHERE Gouvernorat IS NOT NULL AND LTRIM(RTRIM(Gouvernorat)) &lt;&gt; '';&#xA;&#xA;INSERT INTO dbo.Dim_Perimetre_Obj4 (Type_Entite, Libelle)&#xA;SELECT DISTINCT&#xA;    'Secteur',&#xA;    LTRIM(RTRIM(Secteur))&#xA;FROM SA_SONEDE.dbo.stg_conso_facturee&#xA;WHERE Secteur IS NOT NULL AND LTRIM(RTRIM(Secteur)) &lt;&gt; '';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Chargement Dim_Reseau_Incident_Obj5"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{1C0A813A-AF31-4396-99DE-D8B42F855D03}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Chargement Dim_Reseau_Incident_Obj5"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{6339B184-7438-4F41-A299-2A555FB5E45F}"
+          SQLTask:SqlStatementSource="INSERT INTO dbo.Dim_Reseau_Incident_Obj5 (Type_Reseau, Type_Incident, Categorie_Casse)&#xA;VALUES&#xA;    ('Adduction', 'Casse', 'Spontanee'),&#xA;    ('Adduction', 'Casse', 'Travaux_Tiers'),&#xA;    ('Distribution', 'Casse', 'Spontanee'),&#xA;    ('Distribution', 'Casse', 'Travaux_Tiers'),&#xA;    ('Adduction', 'Fuite', NULL),&#xA;    ('Distribution', 'Fuite', NULL),&#xA;    ('Branchements', 'Fuite', NULL);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Chargement Dim_Temps"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{9377D854-27F1-4F7A-9AFA-5CEDD1632BFA}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Chargement Dim_Temps"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{6339B184-7438-4F41-A299-2A555FB5E45F}"
+          SQLTask:SqlStatementSource="INSERT INTO dbo.Dim_Temps (Annee, Mois_Num, Mois_Libelle)&#xA;SELECT DISTINCT&#xA;    Annee,&#xA;    NULL AS Mois_Num,&#xA;    NULL AS Mois_Libelle&#xA;FROM (&#xA;    SELECT Annee FROM SA_SONEDE.dbo.stg_prod_source WHERE Annee IS NOT NULL&#xA;    UNION&#xA;    SELECT Annee FROM SA_SONEDE.dbo.stg_dist_tunisie WHERE Annee IS NOT NULL&#xA;    UNION&#xA;    SELECT Annee FROM SA_SONEDE.dbo.stg_dist_gouvernorat WHERE Annee IS NOT NULL&#xA;    UNION&#xA;    SELECT Annee FROM SA_SONEDE.dbo.stg_conso_facturee WHERE Annee IS NOT NULL&#xA;    UNION&#xA;    SELECT annee AS Annee FROM SA_SONEDE.dbo.stg_casses_reparees WHERE annee IS NOT NULL&#xA;    UNION&#xA;    SELECT Annee FROM SA_SONEDE.dbo.stg_fuites_reparees WHERE Annee IS NOT NULL&#xA;) AS AllYears&#xA;ORDER BY Annee;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Chargement Fact_Bilans_Eau_Obj4"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{915EF29F-A0EA-4C0D-B9F2-FE4B2822D572}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Chargement Fact_Bilans_Eau_Obj4"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{6339B184-7438-4F41-A299-2A555FB5E45F}"
+          SQLTask:SqlStatementSource="WITH Prod_Annuel AS (&#xA;    SELECT&#xA;        Annee,&#xA;        SUM(ISNULL(Volume_produit_million_m3, 0)) * 1000.0 AS Prod_1000m3&#xA;    FROM SA_SONEDE.dbo.stg_prod_source&#xA;    GROUP BY Annee&#xA;),&#xA;Dist_Annuel AS (&#xA;    SELECT&#xA;        Annee,&#xA;        SUM(ISNULL(Volume_distribue_1000m3, 0)) AS Dist_1000m3&#xA;    FROM SA_SONEDE.dbo.stg_dist_tunisie&#xA;    GROUP BY Annee&#xA;),&#xA;Conso_Annuel AS (&#xA;    SELECT&#xA;        Annee,&#xA;        SUM(ISNULL(TRY_CAST(Conso_facturee_1000m3 AS FLOAT), 0)) AS Fact_1000m3&#xA;    FROM SA_SONEDE.dbo.stg_conso_facturee&#xA;    GROUP BY Annee&#xA;),&#xA;Annees_Communes AS (&#xA;    SELECT Annee FROM Prod_Annuel&#xA;    UNION&#xA;    SELECT Annee FROM Dist_Annuel&#xA;    UNION&#xA;    SELECT Annee FROM Conso_Annuel&#xA;)&#xA;INSERT INTO dbo.Fact_Bilans_Eau_Obj4 (&#xA;    Temps_Key,&#xA;    Perimetre_Key,&#xA;    Volume_Produit_1000m3,&#xA;    Volume_Distribue_1000m3,&#xA;    Volume_Facture_1000m3,&#xA;    Volume_Non_Facture_1000m3,&#xA;    Taux_Rendement_Pct&#xA;)&#xA;SELECT&#xA;    dt.Temps_Key,&#xA;    dp.Perimetre_Key,&#xA;    pa.Prod_1000m3,&#xA;    da.Dist_1000m3,&#xA;    ca.Fact_1000m3,&#xA;    CASE&#xA;        WHEN da.Dist_1000m3 IS NOT NULL AND ca.Fact_1000m3 IS NOT NULL&#xA;        THEN da.Dist_1000m3 - ca.Fact_1000m3&#xA;        ELSE NULL&#xA;    END AS Volume_Non_Facture_1000m3,&#xA;    CASE&#xA;        WHEN da.Dist_1000m3 IS NOT NULL AND da.Dist_1000m3 &lt;&gt; 0 AND ca.Fact_1000m3 IS NOT NULL&#xA;        THEN (ca.Fact_1000m3 / da.Dist_1000m3) * 100.0&#xA;        ELSE NULL&#xA;    END AS Taux_Rendement_Pct&#xA;FROM Annees_Communes ac&#xA;INNER JOIN dbo.Dim_Temps dt&#xA;    ON dt.Annee = ac.Annee AND dt.Mois_Num IS NULL&#xA;CROSS JOIN dbo.Dim_Perimetre_Obj4 dp&#xA;LEFT JOIN Prod_Annuel pa ON pa.Annee = ac.Annee&#xA;LEFT JOIN Dist_Annuel da ON da.Annee = ac.Annee&#xA;LEFT JOIN Conso_Annuel ca ON ca.Annee = ac.Annee&#xA;WHERE dp.Type_Entite = 'National' AND dp.Libelle = 'Ensemble Tunisie';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Chargement Fact_Incidents_Reseau_Obj5"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{08F47555-01AF-4F76-B8DF-6B7DB0E9DD2E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Chargement Fact_Incidents_Reseau_Obj5"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{6339B184-7438-4F41-A299-2A555FB5E45F}"
+          SQLTask:SqlStatementSource="INSERT INTO dbo.Fact_Incidents_Reseau_Obj5 (Temps_Key, Reseau_Incident_Key, Nombre_Incidents)&#xA;SELECT dt.Temps_Key, dr.Reseau_Incident_Key, ISNULL(TRY_CAST(c.adduction_casses_spontannees AS INT), 0)&#xA;FROM SA_SONEDE.dbo.stg_casses_reparees c&#xA;INNER JOIN dbo.Dim_Temps dt ON dt.Annee = c.annee AND dt.Mois_Num IS NULL&#xA;INNER JOIN dbo.Dim_Reseau_Incident_Obj5 dr&#xA;    ON dr.Type_Reseau = 'Adduction' AND dr.Type_Incident = 'Casse' AND dr.Categorie_Casse = 'Spontanee'&#xA;&#xA;UNION ALL&#xA;&#xA;SELECT dt.Temps_Key, dr.Reseau_Incident_Key, ISNULL(TRY_CAST(c.adduction_casses_provoquees AS INT), 0)&#xA;FROM SA_SONEDE.dbo.stg_casses_reparees c&#xA;INNER JOIN dbo.Dim_Temps dt ON dt.Annee = c.annee AND dt.Mois_Num IS NULL&#xA;INNER JOIN dbo.Dim_Reseau_Incident_Obj5 dr&#xA;    ON dr.Type_Reseau = 'Adduction' AND dr.Type_Incident = 'Casse' AND dr.Categorie_Casse = 'Travaux_Tiers'&#xA;&#xA;UNION ALL&#xA;&#xA;SELECT dt.Temps_Key, dr.Reseau_Incident_Key, ISNULL(TRY_CAST(c.distribution_casses_spontannees AS INT), 0)&#xA;FROM SA_SONEDE.dbo.stg_casses_reparees c&#xA;INNER JOIN dbo.Dim_Temps dt ON dt.Annee = c.annee AND dt.Mois_Num IS NULL&#xA;INNER JOIN dbo.Dim_Reseau_Incident_Obj5 dr&#xA;    ON dr.Type_Reseau = 'Distribution' AND dr.Type_Incident = 'Casse' AND dr.Categorie_Casse = 'Spontanee'&#xA;&#xA;UNION ALL&#xA;&#xA;SELECT dt.Temps_Key, dr.Reseau_Incident_Key, ISNULL(TRY_CAST(c.distribution_casses_provoquees AS INT), 0)&#xA;FROM SA_SONEDE.dbo.stg_casses_reparees c&#xA;INNER JOIN dbo.Dim_Temps dt ON dt.Annee = c.annee AND dt.Mois_Num IS NULL&#xA;INNER JOIN dbo.Dim_Reseau_Incident_Obj5 dr&#xA;    ON dr.Type_Reseau = 'Distribution' AND dr.Type_Incident = 'Casse' AND dr.Categorie_Casse = 'Travaux_Tiers'&#xA;&#xA;UNION ALL&#xA;&#xA;SELECT dt.Temps_Key, dr.Reseau_Incident_Key, ISNULL(TRY_CAST(f.Adduction AS INT), 0)&#xA;FROM SA_SONEDE.dbo.stg_fuites_reparees f&#xA;INNER JOIN dbo.Dim_Temps dt ON dt.Annee = f.Annee AND dt.Mois_Num IS NULL&#xA;INNER JOIN dbo.Dim_Reseau_Incident_Obj5 dr&#xA;    ON dr.Type_Reseau = 'Adduction' AND dr.Type_Incident = 'Fuite' AND dr.Categorie_Casse IS NULL&#xA;&#xA;UNION ALL&#xA;&#xA;SELECT dt.Temps_Key, dr.Reseau_Incident_Key, ISNULL(TRY_CAST(f.Distribution AS INT), 0)&#xA;FROM SA_SONEDE.dbo.stg_fuites_reparees f&#xA;INNER JOIN dbo.Dim_Temps dt ON dt.Annee = f.Annee AND dt.Mois_Num IS NULL&#xA;INNER JOIN dbo.Dim_Reseau_Incident_Obj5 dr&#xA;    ON dr.Type_Reseau = 'Distribution' AND dr.Type_Incident = 'Fuite' AND dr.Categorie_Casse IS NULL&#xA;&#xA;UNION ALL&#xA;&#xA;SELECT dt.Temps_Key, dr.Reseau_Incident_Key, ISNULL(TRY_CAST(f.Branchement AS INT), 0)&#xA;FROM SA_SONEDE.dbo.stg_fuites_reparees f&#xA;INNER JOIN dbo.Dim_Temps dt ON dt.Annee = f.Annee AND dt.Mois_Num IS NULL&#xA;INNER JOIN dbo.Dim_Reseau_Incident_Obj5 dr&#xA;    ON dr.Type_Reseau = 'Branchements' AND dr.Type_Incident = 'Fuite' AND dr.Categorie_Casse IS NULL;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Nettoyage DW"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{D42D5C49-4599-4EA0-9EB1-FBAE0FD56790}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Nettoyage DW"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{6339B184-7438-4F41-A299-2A555FB5E45F}"
+          SQLTask:SqlStatementSource="DELETE FROM dbo.Fact_Bilans_Eau_Obj4;&#xA;DELETE FROM dbo.Fact_Incidents_Reseau_Obj5;&#xA;DELETE FROM dbo.Dim_Temps;&#xA;DELETE FROM dbo.Dim_Perimetre_Obj4;&#xA;DELETE FROM dbo.Dim_Reseau_Incident_Obj5;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{38514A96-9188-4C1A-B4B6-17BCCEFCCA50}"
+      DTS:From="Package\Nettoyage DW"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\Chargement Dim_Temps" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{05767D60-2AF6-4C62-9024-EEA4E549B667}"
+      DTS:From="Package\Chargement Dim_Temps"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\Chargement Dim_Perimetre_Obj4" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{4A79CF3C-58BB-4DFA-9083-423BC1285FDE}"
+      DTS:From="Package\Chargement Dim_Perimetre_Obj4"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\Chargement Dim_Reseau_Incident_Obj5" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{7F5E99C4-CF37-43CC-87BF-2498280FF7FF}"
+      DTS:From="Package\Chargement Dim_Reseau_Incident_Obj5"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 3"
+      DTS:To="Package\Chargement Fact_Bilans_Eau_Obj4" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{F5CB0A2F-861E-4A6B-8D37-794CCF6B648B}"
+      DTS:From="Package\Chargement Fact_Bilans_Eau_Obj4"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 4"
+      DTS:To="Package\Chargement Fact_Incidents_Reseau_Obj5" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="149,42"
+          Id="Package\Nettoyage DW"
+          TopLeft="232,33" />
+        <NodeLayout
+          Size="198,42"
+          Id="Package\Chargement Dim_Temps"
+          TopLeft="208,109" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="306.75,75">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34"
+              Start="0,0"
+              End="0,26.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="240,42"
+          Id="Package\Chargement Dim_Perimetre_Obj4"
+          TopLeft="191,191" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="309,151">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40"
+              Start="0,0"
+              End="0,32.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="273,42"
+          Id="Package\Chargement Dim_Reseau_Incident_Obj5"
+          TopLeft="186,261" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="311,233">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="11.5,28"
+              Start="0,0"
+              End="11.5,20.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10"
+                    Point2="0,14"
+                    Point3="4,14" />
+                  <mssgle:LineSegment
+                    End="7.5,14" />
+                  <mssgle:CubicBezierSegment
+                    Point1="7.5,14"
+                    Point2="11.5,14"
+                    Point3="11.5,18" />
+                  <mssgle:LineSegment
+                    End="11.5,20.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="246,42"
+          Id="Package\Chargement Fact_Bilans_Eau_Obj4"
+          TopLeft="200,330" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 3]"
+          TopLeft="322.75,303">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27"
+              Start="0,0"
+              End="0,19.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="278,42"
+          Id="Package\Chargement Fact_Incidents_Reseau_Obj5"
+          TopLeft="192,402" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 4]"
+          TopLeft="323,372">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8,30"
+              Start="0,0"
+              End="8,22.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11"
+                    Point2="0,15"
+                    Point3="4,15" />
+                  <mssgle:LineSegment
+                    End="4,15" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4,15"
+                    Point2="8,15"
+                    Point3="8,19" />
+                  <mssgle:LineSegment
+                    End="8,22.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

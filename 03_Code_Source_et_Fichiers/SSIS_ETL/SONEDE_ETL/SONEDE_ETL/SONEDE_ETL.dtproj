@@ -14,13 +14,29 @@
     <Manifest>
       <SSIS:Project SSIS:ProtectionLevel="EncryptSensitiveWithUserKey" xmlns:SSIS="www.microsoft.com/SqlServer/SSIS">
         <SSIS:Properties>
+  saghairnour-objectif4-5
+          <SSIS:Property SSIS:Name="ID">{c1654aed-5e7c-4196-b415-a5b75bd30735}</SSIS:Property>
+=======
           <SSIS:Property SSIS:Name="ID">{cb739ecc-169b-4ef4-b25a-b9dba3e49898}</SSIS:Property>
+  main
           <SSIS:Property SSIS:Name="Name">SONEDE_ETL</SSIS:Property>
           <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
           <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
           <SSIS:Property SSIS:Name="VersionBuild">0</SSIS:Property>
           <SSIS:Property SSIS:Name="VersionComments">
           </SSIS:Property>
+  saghairnour-objectif4-5
+          <SSIS:Property SSIS:Name="CreationDate">2026-11-24T13:59:27.5119239+01:00</SSIS:Property>
+          <SSIS:Property SSIS:Name="CreatorName">DESKTOP-M1ORRLV\user</SSIS:Property>
+          <SSIS:Property SSIS:Name="CreatorComputerName">DESKTOP-M1ORRLV</SSIS:Property>
+          <SSIS:Property SSIS:Name="Description">
+          </SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2xmXMh+H8UuphDLjLF+HagAAAAACAAAAAAAQZgAAAAEAACAAAAANZRKUYb7EjdGhDP2BmUoQ8ghiUj6upDgPGRnM5zV5qAAAAAAOgAAAAAIAACAAAAA/Ry2Ge1mBBoDyMrgE0QRhkzjZZCFwPK23t07zEvDNK5AAAADitDhafzcLN9HhTG6WCtZNIT1UtqDnA6MHmmHDT89+ekw00yBEjQq8aIqA/DfIQ7BlZ3TM8F/0cvkC1NYmTCw7ak6YvEhcsrVosla54apuGGlQKmk2+yPBTYPiJx8PfGqmXG44GseCYsyfy5niw+qAi/DA5dLDWyZkuf7Nc2AR2BIDEx7JVOrhxrlwOqtVejRAAAAA+uEMAq7FRRRt6AZyekLU/zkE14hBQjBf4gLZbz5PaZ08P90d7kV7f5arUyV+8b5riWMYqtniP9eHs77lgHcCWQ==</SSIS:Property>
+          <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
+        </SSIS:Properties>
+        <SSIS:Packages>
+          <SSIS:Package SSIS:Name="ETL_Objectif4_5.dtsx" SSIS:EntryPoint="1" />
+=======
           <SSIS:Property SSIS:Name="CreationDate">2026-12-02T11:16:26.6877216+01:00</SSIS:Property>
           <SSIS:Property SSIS:Name="CreatorName">DESKTOP-SARRA\HP</SSIS:Property>
           <SSIS:Property SSIS:Name="CreatorComputerName">DESKTOP-SARRA</SSIS:Property>
@@ -33,11 +49,24 @@
           <SSIS:Package SSIS:Name="P1_Staging_Sarra.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="P2_Dimensions_Sarra.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="P3_Faits_Sarra.dtsx" SSIS:EntryPoint="1" />
+  main
         </SSIS:Packages>
         <SSIS:ConnectionManagers />
         <SSIS:DeploymentInfo>
           <SSIS:ProjectConnectionParameters />
           <SSIS:PackageInfo>
+  saghairnour-objectif4-5
+            <SSIS:PackageMetaData SSIS:Name="ETL_Objectif4_5.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{1D0C9CBC-5897-44BB-B6E1-D72BF6797AC4}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">ETL_Objectif4_5</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">9</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{AA338DA9-2F7D-43D1-BDC9-3A886937D19E}</SSIS:Property>
+=======
             <SSIS:PackageMetaData SSIS:Name="P1_Staging_Sarra.dtsx">
               <SSIS:Properties>
                 <SSIS:Property SSIS:Name="ID">{ABD580B9-6EF0-4B07-BB8F-17236A54EE31}</SSIS:Property>
@@ -1336,6 +1365,7 @@
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionGUID">{CCAAB6D6-C7B7-4514-AD62-364725D072E5}</SSIS:Property>
+  main
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -1368,7 +1398,11 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+  saghairnour-objectif4-5
+                    <SSIS:Property SSIS:Name="Value">Data Source=localhost;Initial Catalog=SA_SONEDE;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{17CAD0A3-C393-416D-9E1D-CEAE5D4DBB6C}localhost.SA_SONEDE;Auto Translate=False;</SSIS:Property>
+=======
                     <SSIS:Property SSIS:Name="Value">Data Source=localhost;Initial Catalog=SA_SONEDE;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-P3_Faits_Sarra-{33D857B1-9A22-4BE7-82D9-2DB613E89E81}localhost.SA_SONEDE;Trust Server Certificate=True;</SSIS:Property>
+  main
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1516,7 +1550,11 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+  saghairnour-objectif4-5
+                    <SSIS:Property SSIS:Name="Value">Data Source=localhost;Initial Catalog=SONEDE_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{6339B184-7438-4F41-A299-2A555FB5E45F}localhost.SONEDE_DW;</SSIS:Property>
+=======
                     <SSIS:Property SSIS:Name="Value">Data Source=localhost;Initial Catalog=SONEDE_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-P3_Faits_Sarra-{5F9DD60B-4808-4770-8E77-BADAD6D9391D}localhost.SONEDE_DW;Trust Server Certificate=True;</SSIS:Property>
+  main
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -1667,7 +1705,11 @@
           <ConfigurationSetting>
             <Id>LastModifiedTime</Id>
             <Name>LastModifiedTime</Name>
+  saghairnour-objectif4-5
+            <Value xsi:type="xsd:dateTime">2026-11-24T14:23:49.824826Z</Value>
+=======
             <Value xsi:type="xsd:dateTime">2026-12-02T11:09:33.6200766Z</Value>
+  main
           </ConfigurationSetting>
         </ParameterConfigurationValues>
       </Options>

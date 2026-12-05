@@ -1,0 +1,25 @@
+USE SA_SONEDE;
+GO
+ALTER TABLE dbo.stg_dist_gouvernorat
+ALTER COLUMN Gouvernorat NVARCHAR(255) NULL;
+GO
+USE SA_SONEDE;
+GO
+
+USE SA_SONEDE;
+GO
+USE SA_SONEDE;
+GO
+
+SELECT TOP 20 *
+FROM stg_prod_source  
+ORDER BY Annee;
+GO
+USE SA_SONEDE;
+GO
+
+SELECT DISTINCT Annee, COUNT(*) AS Nb_Lignes
+FROM stg_prod_source
+GROUP BY Annee
+ORDER BY Annee;
+GO

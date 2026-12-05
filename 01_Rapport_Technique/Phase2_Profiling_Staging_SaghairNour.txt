@@ -1,0 +1,29 @@
+PHASE 2 : PROFILAGE, PRÉPARATION ET STAGING DES DONNÉES — OBJECTIFS 4 ET 5
+
+1. Fichiers sources profilés
+- evolution-du-volume-produit-selon-la-source-en-million-de-metre-cube.xlsx (Feuil1, 487 lignes, 2007-2024)
+- volume-deau-distribue-par-la-sonede-1000-m3-ensemble-tunisie-3 (1).xlsx (Feuil1, 277 lignes, 2002-2024)
+- volume-mensuel-distribue-par-gouvernorat-1000m3.xlsx (Feuil1, 157 lignes, 2019-2024 ; et Feuil2 avec en-tête ligne 3)
+- evolution-de-la-consommation-facturee-globale-par-secteur-en-1000-m3.xlsx (1000m3, 185 lignes, 2002-2024)
+- evolution-du-nombre-de-casses-reparees.xlsx (Feuil1, 20 lignes, 2002-2020)
+- evolution-du-nombre-de-fuites-reparees.xlsx (Feuil1, 20 lignes, 2002-2020)
+
+2. Dictionnaire des données d'entrée (synthèse)
+- Production : Annee, Source, Volume_produit_million_m3 (unité : million de m3).
+- Distribution globale : ANNEE, Mois, Volume_d'eau_distribué_par_SONEDE_1000m3 (unité : 1000 m3).
+- Distribution par gouvernorat : Annee, Gouvernorat, Janvier..Decembre (unité : 1000 m3).
+- Consommation facturée : Année, Secteur, Consommation _facturée_globale_par secteur_1000_m3 (unité : 1000 m3).
+- Casses réparées : annee, adduction_casses_ spontannées, adduction_casses_provoquées, distribution_casses_spontannées, distribution_casses_provoquées.
+- Fuites réparées : Année, Adduction, Distribution, Branchement.
+
+3. Anomalies d'intégrité identifiées
+- Hétérogénéité des unités : production en millions de m3 vs distribution et consommation facturée en 1000 m3.
+- Périmètres temporels différents : 2002-2024 pour distribution globale et facturation, 2007-2024 pour production, 2019-2024 pour distribution par gouvernorat, et 2002-2020 pour casses et fuites.
+- Lignes non homogènes : présence de la ligne "Coefficient de pointe mensuelle" dans le fichier de distribution mensuelle par gouvernorat (valeurs de ratio, non des volumes en 1000 m3).
+- Valeurs nulles et formatage : 7 valeurs manquantes (NaN) pour "Eaux dessalées-Zarzis" (2018-2024), espaces superflus dans certains libellés (ex. " Jendouba", " Le Kef", " Eaux dessalées-Gabes"), accents/casse hétérogènes ("Fevrier", "Aout", "administration") et noms de colonnes avec espaces/fautes ("adduction_casses_ spontannées").
+
+4. Règles de nettoyage et de préparation vers Staging (SA_SONEDE)
+- Filtrage des lignes parasites : exclure les lignes "Coefficient de pointe mensuelle" et les lignes/colonnes vides avant chargement.
+- Harmonisation des chaînes et de la casse : appliquer TRIM(), uniformiser les noms de mois, de secteurs et de sources/zones, et renommer proprement les colonnes dans SA_SONEDE.
+- Traitement des valeurs manquantes : conserver les valeurs nulles explicites ou les traiter selon la règle métier (ex. NULL / 0 uniquement après validation avec l'équipe) sans fausser les agrégations.
+- Conversion des unités : convertir les volumes en millions de m3 vers 1000 m3 (x 1000) ou m3 afin de calculer de manière cohérente le rendement et l'eau non facturée.
