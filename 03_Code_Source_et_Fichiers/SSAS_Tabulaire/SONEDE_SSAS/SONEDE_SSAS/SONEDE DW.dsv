@@ -1,0 +1,597 @@
+﻿<DataSourceView xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="81fe7884-a6a7-47e2-91e9-cb91aa7dabe8" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>SONEDE DW</ID>
+  <Name>SONEDE DW</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:CurrentLayout</Name>
+      <Value>_ALL_TABLES_</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:SchemaRestriction</Name>
+      <Value></Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:RetrieveRelationships</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:Layouts</Name>
+      <Value>
+        <Layouts xmlns="">
+          <Diagram>
+            <Name>_ALL_TABLES_</Name>
+            <DiagramLayout>
+              <dds>
+                <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="22" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-1125" scrolltop="5390" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="75" x="25506" y="14944" backcolor="2039583" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+                  <font>
+                    <ddsxmlobjectstreamwrapper binary="010000009001b0300100065461686f6d61" />
+                  </font>
+                  <mouseicon>
+                    <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+                  </mouseicon>
+                </diagram>
+                <layoutmanager>
+                  <ddsxmlobj />
+                </layoutmanager>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_Temps" left="7098" top="11735" logicalid="1" controlid="1" masterid="0" hint1="0" hint2="0" width="3000" height="2307" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e0000b80b000003090000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_Dim_Temps" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_Region" left="17081" top="14014" logicalid="2" controlid="2" masterid="0" hint1="0" hint2="0" width="3000" height="1588" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e0000b80b000034060000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_Dim_Region" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_Source" left="13220" top="6668" logicalid="3" controlid="3" masterid="0" hint1="0" hint2="0" width="3000" height="1947" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e0000b80b00009b070000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_Dim_Source" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_Usage" left="-177" top="6943" logicalid="4" controlid="4" masterid="0" hint1="0" hint2="0" width="3000" height="1588" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e0000b80b000034060000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_Dim_Usage" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Fact_Production" left="12498" top="11015" logicalid="5" controlid="5" masterid="0" hint1="0" hint2="0" width="4445" height="2667" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e00005d1100006b0a0000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_Fact_Production" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Fact_Distribution" left="3559" top="21509" logicalid="6" controlid="6" masterid="0" hint1="0" hint2="0" width="4678" height="1947" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e0000461200009b070000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_Fact_Distribution" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Fact_Fuites" left="10637" top="21509" logicalid="7" controlid="7" masterid="0" hint1="0" hint2="0" width="3000" height="2667" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e0000b80b00006b0a0000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_Fact_Fuites" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Fact_Casses" left="12498" top="16082" logicalid="8" controlid="8" masterid="0" hint1="0" hint2="0" width="5503" height="3027" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e00007f150000d30b0000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_Fact_Casses" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Fact_Abonnes" left="20" top="10656" logicalid="9" controlid="9" masterid="0" hint1="0" hint2="0" width="4678" height="4466" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e00004612000072110000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_Fact_Abonnes" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Fact_Branchements" left="21284" top="10329" logicalid="10" controlid="10" masterid="0" hint1="0" hint2="0" width="3852" height="2667" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e00000c0f00006b0a0000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_Fact_Branchements" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Fact_Qualite" left="5124" top="5588" logicalid="11" controlid="11" masterid="0" hint1="0" hint2="0" width="4974" height="2667" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e00006e1300006b0a0000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_Fact_Qualite" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="14321" top="8116" logicalid="12" controlid="12" masterid="0" hint1="0" hint2="0" width="799" height="3199" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK__Fact_Prod__Sourc__73BA3083]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="3" destid="5" sourceattachpoint="5" destattachpoint="6" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="14720" y="8615" />
+                    <point x="14720" y="11015" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="9798" top="11939" logicalid="13" controlid="13" masterid="0" hint1="0" hint2="0" width="3000" height="799" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK__Fact_Prod__Temps__72C60C4A]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="1" destid="5" sourceattachpoint="11" destattachpoint="18" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="10098" y="12338" />
+                    <point x="11298" y="12338" />
+                    <point x="11298" y="12348" />
+                    <point x="12498" y="12348" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="5598" top="13543" logicalid="14" controlid="14" masterid="0" hint1="0" hint2="0" width="2300" height="8266" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK__Fact_Dist__Temps__5070F446]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="1" destid="6" sourceattachpoint="1" destattachpoint="8" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="7498" y="14042" />
+                    <point x="7498" y="17775" />
+                    <point x="5898" y="17775" />
+                    <point x="5898" y="21509" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="8749" top="13543" logicalid="15" controlid="15" masterid="0" hint1="0" hint2="0" width="3688" height="8266" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK__Fact_Fuit__Temps__534D60F1]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="1" destid="7" sourceattachpoint="7" destattachpoint="4" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="9148" y="14042" />
+                    <point x="9148" y="17775" />
+                    <point x="12137" y="17775" />
+                    <point x="12137" y="21509" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="9798" top="12489" logicalid="16" controlid="16" masterid="0" hint1="0" hint2="0" width="3000" height="5406" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK__Fact_Cass__Temps__5629CD9C]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="1" destid="8" sourceattachpoint="13" destattachpoint="22" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="10098" y="12888" />
+                    <point x="11298" y="12888" />
+                    <point x="11298" y="17595" />
+                    <point x="12498" y="17595" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="4398" top="12489" logicalid="17" controlid="17" masterid="0" hint1="0" hint2="0" width="3000" height="799" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK__Fact_Abon__Temps__59063A47]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="1" destid="9" sourceattachpoint="12" destattachpoint="25" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="7098" y="12888" />
+                    <point x="5898" y="12888" />
+                    <point x="5898" y="12889" />
+                    <point x="4698" y="12889" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="19282" top="12696" logicalid="18" controlid="18" masterid="0" hint1="0" hint2="0" width="2978" height="1818" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK__Fact_Bran__Regio__5BE2A6F2]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="2" destid="10" sourceattachpoint="8" destattachpoint="1" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="19681" y="14014" />
+                    <point x="19681" y="13275" />
+                    <point x="21960" y="13275" />
+                    <point x="21960" y="13675" />
+                    <point x="21560" y="13675" />
+                    <point x="21560" y="12996" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="7311" top="7955" logicalid="19" controlid="19" masterid="0" hint1="0" hint2="0" width="1687" height="4280" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK__Fact_Qual__Temps__5EBF139D]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="1" destid="11" sourceattachpoint="4" destattachpoint="9" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="8598" y="11735" />
+                    <point x="8598" y="9995" />
+                    <point x="7611" y="9995" />
+                    <point x="7611" y="8255" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="sysdiagrams" left="17862" top="7728" logicalid="21" controlid="21" masterid="0" hint1="0" hint2="0" width="3000" height="2568" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e0000b80b0000080a0000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_sysdiagrams" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+              </dds>
+</DiagramLayout>
+            <ShowRelationshipNames>False</ShowRelationshipNames>
+            <UseDiagramDefaultLayout>True</UseDiagramDefaultLayout>
+            <DiagramViewPortLeft>-1125</DiagramViewPortLeft>
+            <DiagramViewPortTop>5390</DiagramViewPortTop>
+            <DiagramBoundingLeft>0</DiagramBoundingLeft>
+            <DiagramBoundingTop>0</DiagramBoundingTop>
+            <DiagramZoom>75</DiagramZoom>
+          </Diagram>
+        </Layouts>
+      </Value>
+    </Annotation>
+  </Annotations>
+  <DataSourceID>SONEDE DW</DataSourceID>
+  <Schema>
+    <xs:schema id="SONEDE_x0020_DW" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+      <xs:element name="SONEDE_x0020_DW" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:design-time-name="e2f66be5-5a1c-4d82-ac6d-1505a7dfb6be">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="dbo_Dim_Temps" msprop:design-time-name="5a51a3e1-cce2-4a9f-9490-89cdc2fdaac5" msprop:FriendlyName="Dim_Temps" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_Temps">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Temps_Key" msprop:FriendlyName="Temps_Key" msprop:DbColumnName="Temps_Key" msprop:design-time-name="618471d5-fb3d-4517-b822-a7abab6dae22" type="xs:int" />
+                  <xs:element name="Annee" msprop:FriendlyName="Annee" msprop:DbColumnName="Annee" msprop:design-time-name="1fa213b4-bbd3-435e-8dbb-6881231b1274" type="xs:int" minOccurs="0" />
+                  <xs:element name="Trimestre" msprop:FriendlyName="Trimestre" msprop:DbColumnName="Trimestre" msprop:design-time-name="90bdb238-f86a-4c4d-895b-9b2b8cb37941" type="xs:int" minOccurs="0" />
+                  <xs:element name="Mois" msprop:FriendlyName="Mois" msprop:DbColumnName="Mois" msprop:design-time-name="ea3a7c46-06e4-4c14-b640-7f826c6c9e61" type="xs:int" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Region" msprop:design-time-name="073d0406-8726-4af9-81e9-b3c474cf0b21" msprop:FriendlyName="Dim_Region" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_Region">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Region_Key" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="Region_Key" msprop:DbColumnName="Region_Key" msprop:design-time-name="dd802da6-7c30-475e-83a3-4be5abea4123" type="xs:int" />
+                  <xs:element name="Nom_Region" msprop:FriendlyName="Nom_Region" msprop:DbColumnName="Nom_Region" msprop:design-time-name="0d9477c5-889b-4c76-85a2-c136107fee50" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Source" msprop:design-time-name="486525f7-eeb0-4e63-a359-3b1505fa442a" msprop:FriendlyName="Dim_Source" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_Source">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Source_Key" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="Source_Key" msprop:DbColumnName="Source_Key" msprop:design-time-name="931d9608-c3e7-48cb-8810-320691668bc8" type="xs:int" />
+                  <xs:element name="Type_Source" msprop:FriendlyName="Type_Source" msprop:DbColumnName="Type_Source" msprop:design-time-name="549d4a6d-989f-4938-90dd-37819ac4e15f">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Nom_Source" msprop:FriendlyName="Nom_Source" msprop:DbColumnName="Nom_Source" msprop:design-time-name="7a6e7bb0-7bcf-4d64-ac68-b5374a69a68f">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Usage" msprop:design-time-name="a781c3d6-2a85-4077-9a38-005d2e9bdff1" msprop:FriendlyName="Dim_Usage" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_Usage">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Usage_Key" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="Usage_Key" msprop:DbColumnName="Usage_Key" msprop:design-time-name="605c959c-9c7d-4970-bb39-50ca9d1301ca" type="xs:int" />
+                  <xs:element name="Type_Usage" msprop:FriendlyName="Type_Usage" msprop:DbColumnName="Type_Usage" msprop:design-time-name="6fa91aec-9573-436a-a768-1d79412357ec" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Fact_Production" msprop:design-time-name="4070df77-0f6e-4db0-b048-9289df62f0ad" msprop:FriendlyName="Fact_Production" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Fact_Production">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Production_Key" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="Production_Key" msprop:DbColumnName="Production_Key" msprop:design-time-name="3c6e1a2f-9679-4f71-8034-dbd386cfd069" type="xs:int" />
+                  <xs:element name="Temps_Key" msprop:FriendlyName="Temps_Key" msprop:DbColumnName="Temps_Key" msprop:design-time-name="e6bd5942-68c8-4e2f-b548-3ebcd6002d54" type="xs:int" />
+                  <xs:element name="Source_Key" msprop:FriendlyName="Source_Key" msprop:DbColumnName="Source_Key" msprop:design-time-name="b3f51748-bab4-4d44-bed0-ec270c879df7" type="xs:int" />
+                  <xs:element name="Volume_Produit_Mm3" msprop:FriendlyName="Volume_Produit_Mm3" msprop:DbColumnName="Volume_Produit_Mm3" msprop:design-time-name="eeeb42ca-74ba-4eb4-8a28-1f9ecdb947e1" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="Volume_Produit_1000m3" msprop:FriendlyName="Volume_Produit_1000m3" msprop:DbColumnName="Volume_Produit_1000m3" msprop:design-time-name="2d0fe13b-5ea3-4761-bdc1-89c7dc7dcaf9" type="xs:decimal" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Fact_Distribution" msprop:design-time-name="c52f906e-6eee-48cb-9dbe-b08c76b319e8" msprop:FriendlyName="Fact_Distribution" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Fact_Distribution">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Distribution_Key" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="Distribution_Key" msprop:DbColumnName="Distribution_Key" msprop:design-time-name="be02d170-7a18-4632-a190-195e5dc015ad" type="xs:int" />
+                  <xs:element name="Temps_Key" msprop:FriendlyName="Temps_Key" msprop:DbColumnName="Temps_Key" msprop:design-time-name="4709cad8-db89-4253-a929-61c82bb7997f" type="xs:int" minOccurs="0" />
+                  <xs:element name="Volume_Distribue_1000m3" msprop:FriendlyName="Volume_Distribue_1000m3" msprop:DbColumnName="Volume_Distribue_1000m3" msprop:design-time-name="505028b7-71fb-498f-b168-4b914d4498d0" type="xs:decimal" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Fact_Fuites" msprop:design-time-name="373a75d1-cd90-4ed2-b174-eafb5ade8de5" msprop:FriendlyName="Fact_Fuites" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Fact_Fuites">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Fuite_Key" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="Fuite_Key" msprop:DbColumnName="Fuite_Key" msprop:design-time-name="a91229f0-01ff-4ed9-b0ae-ad1790119b80" type="xs:int" />
+                  <xs:element name="Temps_Key" msprop:FriendlyName="Temps_Key" msprop:DbColumnName="Temps_Key" msprop:design-time-name="6438d3b4-9af5-4d51-965c-75e190873085" type="xs:int" minOccurs="0" />
+                  <xs:element name="Adduction" msprop:FriendlyName="Adduction" msprop:DbColumnName="Adduction" msprop:design-time-name="30bd4029-be2f-4cfd-9a1f-f82941114999" type="xs:int" minOccurs="0" />
+                  <xs:element name="Distribution" msprop:FriendlyName="Distribution" msprop:DbColumnName="Distribution" msprop:design-time-name="fbcae36a-7c01-472d-b1b0-cce2fbf8b20e" type="xs:int" minOccurs="0" />
+                  <xs:element name="Branchement" msprop:FriendlyName="Branchement" msprop:DbColumnName="Branchement" msprop:design-time-name="793c7929-ee91-4032-8b76-cc574e7046a9" type="xs:int" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Fact_Casses" msprop:design-time-name="9e1eabf7-7915-435f-a5eb-a8d3061aaa38" msprop:FriendlyName="Fact_Casses" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Fact_Casses">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Casse_Key" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="Casse_Key" msprop:DbColumnName="Casse_Key" msprop:design-time-name="35a9c264-1e4a-4974-abaa-5c839e283295" type="xs:int" />
+                  <xs:element name="Temps_Key" msprop:FriendlyName="Temps_Key" msprop:DbColumnName="Temps_Key" msprop:design-time-name="df47c540-57b8-427c-afff-890452a6a794" type="xs:int" minOccurs="0" />
+                  <xs:element name="Adduction_Casses_Spontanees" msprop:FriendlyName="Adduction_Casses_Spontanees" msprop:DbColumnName="Adduction_Casses_Spontanees" msprop:design-time-name="bc772084-74ab-405e-bb84-5362ac1d9bd0" type="xs:int" minOccurs="0" />
+                  <xs:element name="Adduction_Casses_Provoquees" msprop:FriendlyName="Adduction_Casses_Provoquees" msprop:DbColumnName="Adduction_Casses_Provoquees" msprop:design-time-name="8d63d477-2efa-4727-a287-4ce3d589be8e" type="xs:int" minOccurs="0" />
+                  <xs:element name="Distribution_Casses_Spontanees" msprop:FriendlyName="Distribution_Casses_Spontanees" msprop:DbColumnName="Distribution_Casses_Spontanees" msprop:design-time-name="0a6e3451-3447-4bc3-93c9-ede03c7b992b" type="xs:int" minOccurs="0" />
+                  <xs:element name="Distribution_Casses_Provoquees" msprop:FriendlyName="Distribution_Casses_Provoquees" msprop:DbColumnName="Distribution_Casses_Provoquees" msprop:design-time-name="baff2926-23f9-4cf7-b4f1-901343b79c3a" type="xs:int" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Fact_Abonnes" msprop:design-time-name="1f35d8aa-b1b9-492b-a87f-c00525cb440d" msprop:FriendlyName="Fact_Abonnes" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Fact_Abonnes">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Abonne_Key" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="Abonne_Key" msprop:DbColumnName="Abonne_Key" msprop:design-time-name="8bb1239a-a313-4e9f-b52b-467c98efbadc" type="xs:int" />
+                  <xs:element name="Temps_Key" msprop:FriendlyName="Temps_Key" msprop:DbColumnName="Temps_Key" msprop:design-time-name="37461fd8-6bdd-405c-83c6-42d912a3f41f" type="xs:int" minOccurs="0" />
+                  <xs:element name="Domestique_Branche" msprop:FriendlyName="Domestique_Branche" msprop:DbColumnName="Domestique_Branche" msprop:design-time-name="f6848819-4fbf-49e5-94b5-e425b35331a0" type="xs:int" minOccurs="0" />
+                  <xs:element name="Domestique_Non_Branche" msprop:FriendlyName="Domestique_Non_Branche" msprop:DbColumnName="Domestique_Non_Branche" msprop:design-time-name="647288cc-d428-4c4f-9a11-cf35c4c72d23" type="xs:int" minOccurs="0" />
+                  <xs:element name="Commerce" msprop:FriendlyName="Commerce" msprop:DbColumnName="Commerce" msprop:design-time-name="e06547a9-32b3-4944-aa2c-c029a605a8e8" type="xs:int" minOccurs="0" />
+                  <xs:element name="Administration" msprop:FriendlyName="Administration" msprop:DbColumnName="Administration" msprop:design-time-name="3b7a0796-16f3-426c-88cf-8a4fc6820211" type="xs:int" minOccurs="0" />
+                  <xs:element name="Municipal" msprop:FriendlyName="Municipal" msprop:DbColumnName="Municipal" msprop:design-time-name="82f57f5a-db8b-4de0-9387-bef409b3e431" type="xs:int" minOccurs="0" />
+                  <xs:element name="Industrie" msprop:FriendlyName="Industrie" msprop:DbColumnName="Industrie" msprop:design-time-name="66664b57-3bdc-46d0-ba8b-e51b0d83eea8" type="xs:int" minOccurs="0" />
+                  <xs:element name="Tourisme" msprop:FriendlyName="Tourisme" msprop:DbColumnName="Tourisme" msprop:design-time-name="1ddd7d61-bbe5-4cc6-b07f-97c4730661b7" type="xs:int" minOccurs="0" />
+                  <xs:element name="Divers" msprop:FriendlyName="Divers" msprop:DbColumnName="Divers" msprop:design-time-name="f62ea9f4-4d93-4469-a3a0-f64a81aae6f6" type="xs:int" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Fact_Branchements" msprop:design-time-name="80304c92-d865-4864-bfb3-dc1cf2d940e6" msprop:FriendlyName="Fact_Branchements" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Fact_Branchements">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Branchements_Key" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="Branchements_Key" msprop:DbColumnName="Branchements_Key" msprop:design-time-name="dc8dd753-f66a-47c7-a65b-38a608f9b700" type="xs:int" />
+                  <xs:element name="Region_Key" msprop:FriendlyName="Region_Key" msprop:DbColumnName="Region_Key" msprop:design-time-name="f3abc63b-725a-452d-a023-3f16b01fcd44" type="xs:int" minOccurs="0" />
+                  <xs:element name="Entreprise" msprop:FriendlyName="Entreprise" msprop:DbColumnName="Entreprise" msprop:design-time-name="4dbed921-9df7-462e-8956-648dedcd3418" type="xs:int" minOccurs="0" />
+                  <xs:element name="SONEDE" msprop:FriendlyName="SONEDE" msprop:DbColumnName="SONEDE" msprop:design-time-name="90b31436-b578-44a1-852e-c36fbdb85f09" type="xs:int" minOccurs="0" />
+                  <xs:element name="Total_Branchements" msprop:FriendlyName="Total_Branchements" msprop:DbColumnName="Total_Branchements" msprop:design-time-name="60ff9b6e-03d7-4e49-83fe-050f7f7e01b6" type="xs:int" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Fact_Qualite" msprop:design-time-name="708bf79c-9e98-448e-b2d1-34ff2690247c" msprop:FriendlyName="Fact_Qualite" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Fact_Qualite">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Qualite_Key" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="Qualite_Key" msprop:DbColumnName="Qualite_Key" msprop:design-time-name="7b5ff530-63a6-49ca-8a40-76728e559fe2" type="xs:int" />
+                  <xs:element name="Temps_Key" msprop:FriendlyName="Temps_Key" msprop:DbColumnName="Temps_Key" msprop:design-time-name="614cd497-7920-41c9-a0f3-8fe6fb4e18af" type="xs:int" minOccurs="0" />
+                  <xs:element name="Nombre_Prelevements" msprop:FriendlyName="Nombre_Prelevements" msprop:DbColumnName="Nombre_Prelevements" msprop:design-time-name="fe995c40-b41f-4f84-8858-97971f8b36b8" type="xs:int" minOccurs="0" />
+                  <xs:element name="Nombre_Cas_Impropres" msprop:FriendlyName="Nombre_Cas_Impropres" msprop:DbColumnName="Nombre_Cas_Impropres" msprop:design-time-name="4136df0a-eb9c-45eb-ae58-84b7516310d2" type="xs:int" minOccurs="0" />
+                  <xs:element name="Pourcentage_Cas_Impropres" msprop:FriendlyName="Pourcentage_Cas_Impropres" msprop:DbColumnName="Pourcentage_Cas_Impropres" msprop:design-time-name="fdec9632-b87d-4462-9e0c-00f4f456f7e2" type="xs:double" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_sysdiagrams" msprop:design-time-name="c1fb2170-e88e-4a97-bbfa-f9c8df00b795" msprop:FriendlyName="sysdiagrams" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="sysdiagrams">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="name" msprop:FriendlyName="name" msprop:DbColumnName="name" msprop:design-time-name="5f38cf1b-1e8a-4058-bbe9-817b4a81c303">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="128" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="principal_id" msprop:FriendlyName="principal_id" msprop:DbColumnName="principal_id" msprop:design-time-name="5b92770c-7e9e-4c95-b986-0db754bf5d60" type="xs:int" />
+                  <xs:element name="diagram_id" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="diagram_id" msprop:DbColumnName="diagram_id" msprop:design-time-name="b2f97c9d-f2a2-4e2f-bd38-4765db552004" type="xs:int" />
+                  <xs:element name="version" msprop:FriendlyName="version" msprop:DbColumnName="version" msprop:design-time-name="70ae526c-9c69-4aa1-86c2-d91be15c56b8" type="xs:int" minOccurs="0" />
+                  <xs:element name="definition" msprop:DataSize="0" msprop:FriendlyName="definition" msprop:DbColumnName="definition" msprop:design-time-name="d0bc7a15-7e9b-4bc2-83ad-fba12ed03730" type="xs:base64Binary" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:choice>
+        </xs:complexType>
+        <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Temps" />
+          <xs:field xpath="Temps_Key" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Region_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Region" />
+          <xs:field xpath="Region_Key" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Source_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Source" />
+          <xs:field xpath="Source_Key" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Usage_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Usage" />
+          <xs:field xpath="Usage_Key" />
+        </xs:unique>
+        <xs:unique name="dbo_Fact_Production_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Fact_Production" />
+          <xs:field xpath="Production_Key" />
+        </xs:unique>
+        <xs:unique name="dbo_Fact_Distribution_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Fact_Distribution" />
+          <xs:field xpath="Distribution_Key" />
+        </xs:unique>
+        <xs:unique name="dbo_Fact_Fuites_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Fact_Fuites" />
+          <xs:field xpath="Fuite_Key" />
+        </xs:unique>
+        <xs:unique name="dbo_Fact_Casses_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Fact_Casses" />
+          <xs:field xpath="Casse_Key" />
+        </xs:unique>
+        <xs:unique name="dbo_Fact_Abonnes_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Fact_Abonnes" />
+          <xs:field xpath="Abonne_Key" />
+        </xs:unique>
+        <xs:unique name="dbo_Fact_Branchements_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Fact_Branchements" />
+          <xs:field xpath="Branchements_Key" />
+        </xs:unique>
+        <xs:unique name="dbo_Fact_Qualite_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Fact_Qualite" />
+          <xs:field xpath="Qualite_Key" />
+        </xs:unique>
+        <xs:unique name="dbo_sysdiagrams_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_sysdiagrams" />
+          <xs:field xpath="diagram_id" />
+        </xs:unique>
+        <xs:keyref name="FK__Fact_Qual__Temps__5EBF139D" refer="Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Qualite" />
+          <xs:field xpath="Temps_Key" />
+        </xs:keyref>
+        <xs:keyref name="FK__Fact_Bran__Regio__5BE2A6F2" refer="dbo_Dim_Region_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Branchements" />
+          <xs:field xpath="Region_Key" />
+        </xs:keyref>
+        <xs:keyref name="FK__Fact_Abon__Temps__59063A47" refer="Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Abonnes" />
+          <xs:field xpath="Temps_Key" />
+        </xs:keyref>
+        <xs:keyref name="FK__Fact_Cass__Temps__5629CD9C" refer="Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Casses" />
+          <xs:field xpath="Temps_Key" />
+        </xs:keyref>
+        <xs:keyref name="FK__Fact_Fuit__Temps__534D60F1" refer="Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Fuites" />
+          <xs:field xpath="Temps_Key" />
+        </xs:keyref>
+        <xs:keyref name="FK__Fact_Dist__Temps__5070F446" refer="Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Distribution" />
+          <xs:field xpath="Temps_Key" />
+        </xs:keyref>
+        <xs:keyref name="FK__Fact_Prod__Temps__72C60C4A" refer="Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Production" />
+          <xs:field xpath="Temps_Key" />
+        </xs:keyref>
+        <xs:keyref name="FK__Fact_Prod__Sourc__73BA3083" refer="dbo_Dim_Source_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Production" />
+          <xs:field xpath="Source_Key" />
+        </xs:keyref>
+      </xs:element>
+    </xs:schema>
+    <SONEDE_x0020_DW xmlns="" />
+  </Schema>
+</DataSourceView>

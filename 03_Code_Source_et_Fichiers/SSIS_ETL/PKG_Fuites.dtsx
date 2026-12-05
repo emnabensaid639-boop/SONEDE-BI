@@ -1,0 +1,644 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/26/2026 5:39:22 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="BOCHRASARRA"
+  DTS:CreatorName="BOCHRASARRA\Bochr"
+  DTS:DTSID="{D1056A08-C554-499D-BFA3-E144B7011B44}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{871EACCB-8A95-4494-BE0C-D44811D0348B}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{077BC1BA-1495-4C91-98A6-DE3097BAA48A}"
+      DTS:ObjectName="Excel Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\Bochr\Documents\9raya\3bi sem 1\scorlling tp\DS1_TB_DOC\evolution-du-nombre-de-fuites-reparees.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{5EF4985F-D5CF-4A41-B8A0-C8EF04995F79}"
+      DTS:ObjectName="localhost\SQLEXPRESS.SA_SONEDE">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\SQLEXPRESS;Initial Catalog=SA_SONEDE;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Trust Server Certificate=True;Application Name=SSIS-Package1-{5EF4985F-D5CF-4A41-B8A0-C8EF04995F79}localhost\SQLEXPRESS.SA_SONEDE;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_STG_Fuites"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{72A93235-C93B-426F-882C-AF30541D2777}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_STG_Fuites"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_STG_Fuites\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_STG_Fuites\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_STG_Fuites\Data Conversion.Inputs[Data Conversion Input].Columns[Année]"
+                      cachedDataType="r8"
+                      cachedName="Année"
+                      lineageId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].Columns[Année]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Fuites\Data Conversion.Inputs[Data Conversion Input].Columns[Adduction]"
+                      cachedDataType="r8"
+                      cachedName="Adduction"
+                      lineageId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].Columns[Adduction]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Fuites\Data Conversion.Inputs[Data Conversion Input].Columns[Distribution]"
+                      cachedDataType="r8"
+                      cachedName="Distribution"
+                      lineageId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].Columns[Distribution]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Fuites\Data Conversion.Inputs[Data Conversion Input].Columns[Branchement]"
+                      cachedDataType="r8"
+                      cachedName="Branchement"
+                      lineageId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].Columns[Branchement]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_STG_Fuites\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\DFT_STG_Fuites\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_STG_Fuites\Data Conversion.Outputs[Data Conversion Output].Columns[Annee_conv]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_STG_Fuites\Data Conversion.Outputs[Data Conversion Output].Columns[Annee_conv]"
+                      name="Annee_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].Columns[Année]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_STG_Fuites\Data Conversion.Outputs[Data Conversion Output].Columns[Adduction_conv]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_STG_Fuites\Data Conversion.Outputs[Data Conversion Output].Columns[Adduction_conv]"
+                      name="Adduction_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].Columns[Adduction]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_STG_Fuites\Data Conversion.Outputs[Data Conversion Output].Columns[Distribution_conv]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_STG_Fuites\Data Conversion.Outputs[Data Conversion Output].Columns[Distribution_conv]"
+                      name="Distribution_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].Columns[Distribution]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_STG_Fuites\Data Conversion.Outputs[Data Conversion Output].Columns[Branchement_conv]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_STG_Fuites\Data Conversion.Outputs[Data Conversion Output].Columns[Branchement_conv]"
+                      name="Branchement_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].Columns[Branchement]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_STG_Fuites\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\DFT_STG_Fuites\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_STG_Fuites\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_STG_Fuites\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Fuites\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_STG_Fuites\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_STG_Fuites\Excel Source"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Excel Source"
+              name="Excel Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">Feuil1$</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mapping from parameters in the SQL command to variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_STG_Fuites\Excel Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output]"
+                  name="Excel Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].Columns[Année]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].ExternalColumns[Année]"
+                      lineageId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].Columns[Année]"
+                      name="Année"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].Columns[Adduction]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].ExternalColumns[Adduction]"
+                      lineageId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].Columns[Adduction]"
+                      name="Adduction"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].Columns[Distribution]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].ExternalColumns[Distribution]"
+                      lineageId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].Columns[Distribution]"
+                      name="Distribution"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].Columns[Branchement]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].ExternalColumns[Branchement]"
+                      lineageId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].Columns[Branchement]"
+                      name="Branchement"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].ExternalColumns[Année]"
+                      dataType="r8"
+                      name="Année" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].ExternalColumns[Adduction]"
+                      dataType="r8"
+                      name="Adduction" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].ExternalColumns[Distribution]"
+                      dataType="r8"
+                      name="Distribution" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output].ExternalColumns[Branchement]"
+                      dataType="r8"
+                      name="Branchement" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Error Output].Columns[Année]"
+                      dataType="r8"
+                      lineageId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Error Output].Columns[Année]"
+                      name="Année" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Error Output].Columns[Adduction]"
+                      dataType="r8"
+                      lineageId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Error Output].Columns[Adduction]"
+                      name="Adduction" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Error Output].Columns[Distribution]"
+                      dataType="r8"
+                      lineageId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Error Output].Columns[Distribution]"
+                      name="Distribution" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Error Output].Columns[Branchement]"
+                      dataType="r8"
+                      lineageId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Error Output].Columns[Branchement]"
+                      name="Branchement" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_STG_Fuites\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[STG_Fuites]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_STG_Fuites\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost\SQLEXPRESS.SA_SONEDE]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_STG_Fuites\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_STG_Fuites\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Annee_conv]"
+                      cachedDataType="i4"
+                      cachedName="Annee_conv"
+                      externalMetadataColumnId="Package\DFT_STG_Fuites\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Annee]"
+                      lineageId="Package\DFT_STG_Fuites\Data Conversion.Outputs[Data Conversion Output].Columns[Annee_conv]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Fuites\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Adduction_conv]"
+                      cachedDataType="i4"
+                      cachedName="Adduction_conv"
+                      externalMetadataColumnId="Package\DFT_STG_Fuites\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Adduction]"
+                      lineageId="Package\DFT_STG_Fuites\Data Conversion.Outputs[Data Conversion Output].Columns[Adduction_conv]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Fuites\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Distribution_conv]"
+                      cachedDataType="i4"
+                      cachedName="Distribution_conv"
+                      externalMetadataColumnId="Package\DFT_STG_Fuites\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Distribution]"
+                      lineageId="Package\DFT_STG_Fuites\Data Conversion.Outputs[Data Conversion Output].Columns[Distribution_conv]" />
+                    <inputColumn
+                      refId="Package\DFT_STG_Fuites\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Branchement_conv]"
+                      cachedDataType="i4"
+                      cachedName="Branchement_conv"
+                      externalMetadataColumnId="Package\DFT_STG_Fuites\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Branchement]"
+                      lineageId="Package\DFT_STG_Fuites\Data Conversion.Outputs[Data Conversion Output].Columns[Branchement_conv]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Fuites\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Annee]"
+                      dataType="i4"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Fuites\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Adduction]"
+                      dataType="i4"
+                      name="Adduction" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Fuites\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Distribution]"
+                      dataType="i4"
+                      name="Distribution" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_STG_Fuites\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Branchement]"
+                      dataType="i4"
+                      name="Branchement" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_STG_Fuites\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_STG_Fuites\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_STG_Fuites\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_STG_Fuites\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_STG_Fuites\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_STG_Fuites\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_STG_Fuites.Paths[Data Conversion Output]"
+              endId="Package\DFT_STG_Fuites\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\DFT_STG_Fuites\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\DFT_STG_Fuites.Paths[Excel Source Output]"
+              endId="Package\DFT_STG_Fuites\Data Conversion.Inputs[Data Conversion Input]"
+              name="Excel Source Output"
+              startId="Package\DFT_STG_Fuites\Excel Source.Outputs[Excel Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\DFT_STG_Fuites"
+          TopLeft="162.142857488017,136.882352821194" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_STG_Fuites">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="138.4,41.6"
+          Id="Package\DFT_STG_Fuites\Excel Source"
+          TopLeft="172.85714322511,136.882352821194" />
+        <NodeLayout
+          Size="155.2,41.6"
+          Id="Package\DFT_STG_Fuites\Data Conversion"
+          TopLeft="185.000000393816,250.058823310226" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\DFT_STG_Fuites\OLE DB Destination"
+          TopLeft="182.857143246398,337.99999970373" />
+        <EdgeLayout
+          Id="Package\DFT_STG_Fuites.Paths[Excel Source Output]"
+          TopLeft="242.05714322511,178.482352821194">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="20.5428571687061,71.5764704890317"
+              Start="0,0"
+              End="20.5428571687061,64.0764704890317">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.7882352445159" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31.7882352445159"
+                    Point2="0,35.7882352445159"
+                    Point3="4,35.7882352445159" />
+                  <mssgle:LineSegment
+                    End="16.5428571687061,35.7882352445159" />
+                  <mssgle:CubicBezierSegment
+                    Point1="16.5428571687061,35.7882352445159"
+                    Point2="20.5428571687061,35.7882352445159"
+                    Point3="20.5428571687061,39.7882352445159" />
+                  <mssgle:LineSegment
+                    End="20.5428571687061,64.0764704890317" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_STG_Fuites.Paths[Data Conversion Output]"
+          TopLeft="265.328571820107,291.658823310226">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,46.3411763935044"
+              Start="0,0"
+              End="0,38.8411763935044">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.8411763935044" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_STG_Fuites\Excel Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_STG_Fuites\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

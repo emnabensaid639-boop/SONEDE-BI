@@ -1,0 +1,145 @@
+﻿<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="16d71b58-8361-461f-a7ba-9c0061a75ec9" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>SONEDE DW</ID>
+  <MeasureGroups>
+    <MeasureGroup>
+      <ID>Fact Production</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="d28793eb-d5ea-40f2-a34f-d806a1122647">
+          <ID>Fact Production</ID>
+          <Name>Fact Production</Name>
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="6b364005-c0d8-4cd4-9e19-42f1fd8db419">
+            <DataSourceViewID>SONEDE DW</DataSourceViewID>
+            <TableID>dbo_Fact_Production</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Fact Distribution</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="df4966b7-43d0-4589-a5bd-5a027fb11d7d">
+          <ID>Fact Distribution</ID>
+          <Name>Fact Distribution</Name>
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="a1fbb349-84c5-4d24-82de-f188199eab24">
+            <DataSourceViewID>SONEDE DW</DataSourceViewID>
+            <TableID>dbo_Fact_Distribution</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Fact Fuites</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="59844f14-07e1-49fb-acf3-baaa7c292c4f">
+          <ID>Fact Fuites</ID>
+          <Name>Fact Fuites</Name>
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="ec945330-6c2c-444d-ad46-ae38519b19ae">
+            <DataSourceViewID>SONEDE DW</DataSourceViewID>
+            <TableID>dbo_Fact_Fuites</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Fact Casses</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="563b3d87-7f30-4105-953c-c99573db1bf5">
+          <ID>Fact Casses</ID>
+          <Name>Fact Casses</Name>
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="767df12c-84ca-4fab-9c3c-61cd1e3db488">
+            <DataSourceViewID>SONEDE DW</DataSourceViewID>
+            <TableID>dbo_Fact_Casses</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Fact Abonnes</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="04b3d8c4-d72a-4472-b1f7-4d7e17033b55">
+          <ID>Fact Abonnes</ID>
+          <Name>Fact Abonnes</Name>
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="6dd8334d-f266-4876-be8e-aa249612b1a3">
+            <DataSourceViewID>SONEDE DW</DataSourceViewID>
+            <TableID>dbo_Fact_Abonnes</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Fact Branchements</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="f9867f8e-aac7-41f0-ade9-12429a22c060">
+          <ID>Fact Branchements</ID>
+          <Name>Fact Branchements</Name>
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="db6a1394-8e24-41d4-9373-8d8dc6d216a6">
+            <DataSourceViewID>SONEDE DW</DataSourceViewID>
+            <TableID>dbo_Fact_Branchements</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Fact Qualite</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="1b13ca12-2d21-4b77-ad31-acc395123232">
+          <ID>Fact Qualite</ID>
+          <Name>Fact Qualite</Name>
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="207a2245-9763-43fc-860f-12a04e0613cc">
+            <DataSourceViewID>SONEDE DW</DataSourceViewID>
+            <TableID>dbo_Fact_Qualite</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+  </MeasureGroups>
+</Cube>
