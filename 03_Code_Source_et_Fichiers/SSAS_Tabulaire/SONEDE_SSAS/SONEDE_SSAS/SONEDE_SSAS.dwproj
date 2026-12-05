@@ -8,18 +8,27 @@
   </Database>
   <Cubes>
     <ProjectItem>
+  saghairnour-objectif4-5
       <Name>SONEDE_DW_DSV.cube</Name>
       <FullPath>SONEDE_DW_DSV.cube</FullPath>
       <Dependencies>
         <ProjectItem>
           <Name>SONEDE_DW_DSV.partitions</Name>
           <FullPath>SONEDE_DW_DSV.partitions</FullPath>
+=======
+      <Name>SONEDE DW.cube</Name>
+      <FullPath>SONEDE DW.cube</FullPath>
+      <Dependencies>
+        <ProjectItem>
+          <Name>SONEDE DW.partitions</Name>
+  main
         </ProjectItem>
       </Dependencies>
     </ProjectItem>
   </Cubes>
   <Dimensions>
     <ProjectItem>
+  saghairnour-objectif4-5
       <Name>Dim Temps.dim</Name>
       <FullPath>Dim Temps.dim</FullPath>
     </ProjectItem>
@@ -30,18 +39,40 @@
     <ProjectItem>
       <Name>Dim Reseau Incident Obj5.dim</Name>
       <FullPath>Dim Reseau Incident Obj5.dim</FullPath>
+=======
+      <Name>Dim Source.dim</Name>
+      <FullPath>Dim Source.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Dim Temps.dim</Name>
+      <FullPath>Dim Temps.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Dim Region.dim</Name>
+      <FullPath>Dim Region.dim</FullPath>
+  main
     </ProjectItem>
   </Dimensions>
   <DataSources>
     <ProjectItem>
+  saghairnour-objectif4-5
       <Name>SONEDE_DW.ds</Name>
       <FullPath>SONEDE_DW.ds</FullPath>
+=======
+      <Name>SONEDE DW.ds</Name>
+      <FullPath>SONEDE DW.ds</FullPath>
+  main
     </ProjectItem>
   </DataSources>
   <DataSourceViews>
     <ProjectItem>
+  saghairnour-objectif4-5
       <Name>SONEDE_DW_DSV.dsv</Name>
       <FullPath>SONEDE_DW_DSV.dsv</FullPath>
+=======
+      <Name>SONEDE DW.dsv</Name>
+      <FullPath>SONEDE DW.dsv</FullPath>
+  main
     </ProjectItem>
   </DataSourceViews>
   <Configurations>
@@ -50,15 +81,26 @@
       <Options>
         <ConnectionMappings>
           <ConfigurationSetting>
+  saghairnour-objectif4-5
             <Id>SONEDE_DW</Id>
             <Name>SONEDE_DW</Name>
             <Value xsi:type="xsd:string">Provider=MSOLEDBSQL.1;Data Source=localhost;Integrated Security=SSPI;Initial Catalog=SONEDE_DW</Value>
+=======
+            <Id>SONEDE DW</Id>
+            <Name>SONEDE DW</Name>
+            <Value xsi:type="xsd:string">Provider=MSOLEDBSQL.1;Data Source=bochrasarra\SQLEXPRESS;Integrated Security=SSPI;Initial Catalog=SONEDE_DW</Value>
+  main
           </ConfigurationSetting>
         </ConnectionMappings>
         <ConnectionSecurityMappings>
           <ConfigurationSetting>
+  saghairnour-objectif4-5
             <Id>SONEDE_DW</Id>
             <Name>SONEDE_DW</Name>
+=======
+            <Id>SONEDE DW</Id>
+            <Name>SONEDE DW</Name>
+  main
             <Value xsi:type="xsd:int">0</Value>
           </ConfigurationSetting>
         </ConnectionSecurityMappings>

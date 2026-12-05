@@ -1,0 +1,6 @@
+USE SONEDE_DW;
+GO
+
+ALTER TABLE DW.Fact_Analyses_Bacteriologiques
+ALTER COLUMN Temps_Key INT NOT NULL;
+GO

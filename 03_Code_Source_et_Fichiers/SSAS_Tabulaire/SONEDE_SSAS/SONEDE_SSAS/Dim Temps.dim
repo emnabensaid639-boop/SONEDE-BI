@@ -1,4 +1,8 @@
+  saghairnour-objectif4-5
 ﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="ba08e8e0-5329-4437-a26b-fb68b491cb41" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+=======
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="dd861e1f-c8b8-4359-8de0-6245ee295777" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  main
   <ID>Dim Temps</ID>
   <Name>Dim Temps</Name>
   <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
@@ -42,29 +46,49 @@
   </Annotations>
   <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
   <State>Unprocessed</State>
+ saghairnour-objectif4-5
   <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="e1905d76-580d-4c81-9383-b31792b1049c">
     <DataSourceViewID>SONEDE_DW_DSV</DataSourceViewID>
   </Source>
   <ErrorConfiguration dwd:design-time-name="a6883e2a-d0f9-43b2-80b8-0860632c3db9">
+=======
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="816c1947-68e1-4ff1-878c-e4ecae97fb34">
+    <DataSourceViewID>SONEDE DW</DataSourceViewID>
+  </Source>
+  <UnknownMember>Visible</UnknownMember>
+  <ErrorConfiguration dwd:design-time-name="1d3da175-2c8a-467e-85a8-cf8f69e94162">
+  main
     <KeyNotFound>ReportAndStop</KeyNotFound>
     <KeyDuplicate>ReportAndStop</KeyDuplicate>
     <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
   </ErrorConfiguration>
   <CurrentStorageMode>Molap</CurrentStorageMode>
   <Attributes>
+  saghairnour-objectif4-5
     <Attribute dwd:design-time-name="bda9f79e-7bd7-425d-840d-29aa0f0cf857">
+=======
+    <Attribute dwd:design-time-name="e3231103-fc66-4607-89b3-3fa504303b6b">
+  main
       <ID>Temps Key</ID>
       <Name>Temps Key</Name>
       <Usage>Key</Usage>
       <KeyColumns>
+  saghairnour-objectif4-5
         <KeyColumn dwd:design-time-name="fbae6de1-f6ed-4496-ac2f-b3c052c452c5">
           <DataType>Integer</DataType>
           <Source xsi:type="ColumnBinding" dwd:design-time-name="abc33096-a574-4ad6-81c8-f5e65060631a">
+=======
+        <KeyColumn dwd:design-time-name="18f31163-6fe1-4e17-86d3-77e04b8e4042">
+          <DataType>Integer</DataType>
+          <NullProcessing>UnknownMember</NullProcessing>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="6b2ae529-cbc9-463f-859e-fd0c35fbd005">
+  main
             <TableID>dbo_Dim_Temps</TableID>
             <ColumnID>Temps_Key</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
+  saghairnour-objectif4-5
       <AttributeRelationships>
         <AttributeRelationship dwd:design-time-name="c49f38e8-1a82-462b-8d8e-a97c7a7e16c4">
           <AttributeID>Annee</AttributeID>
@@ -128,6 +152,8 @@
           </Source>
         </KeyColumn>
       </KeyColumns>
+=======
+  main
       <OrderBy>Key</OrderBy>
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>

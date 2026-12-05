@@ -1,0 +1,3 @@
+SELECT *
+FROM DW.Dim_Temps
+ORDER BY Annee;

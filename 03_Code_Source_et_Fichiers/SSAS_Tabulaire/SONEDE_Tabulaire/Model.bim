@@ -1,0 +1,626 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1700,
+  "model": {
+    "culture": "en-US",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/localhost;SONEDE_DW",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "localhost",
+            "database": "SONEDE_DW"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "Windows",
+          "kind": "SQL",
+          "path": "localhost;SONEDE_DW",
+          "Username": "HELLO-KITTY-S-L\\BEN SAID",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "Dim_Barrage",
+        "columns": [
+          {
+            "name": "Barrage_Key",
+            "dataType": "int64",
+            "sourceColumn": "Barrage_Key"
+          },
+          {
+            "name": "Nom_Barrage",
+            "dataType": "string",
+            "sourceColumn": "Nom_Barrage"
+          },
+          {
+            "name": "Nom_Arabe",
+            "dataType": "string",
+            "sourceColumn": "Nom_Arabe"
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region"
+          },
+          {
+            "name": "Gouvernorat",
+            "dataType": "string",
+            "sourceColumn": "Gouvernorat"
+          },
+          {
+            "name": "Latitude",
+            "dataType": "double",
+            "sourceColumn": "Latitude",
+            "dataCategory": "Latitude"
+          },
+          {
+            "name": "Longitude",
+            "dataType": "double",
+            "sourceColumn": "Longitude",
+            "dataCategory": "Longitude"
+          },
+          {
+            "name": "Annee_Mise_Service",
+            "dataType": "int64",
+            "sourceColumn": "Annee_Mise_Service"
+          },
+          {
+            "name": "Capacite_Nominale_Mm3",
+            "dataType": "double",
+            "sourceColumn": "Capacite_Nominale_Mm3"
+          },
+          {
+            "name": "Source_Capacite",
+            "dataType": "string",
+            "sourceColumn": "Source_Capacite"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;SONEDE_DW\",",
+                "    dbo_Dim_Barrage = Source{[Schema=\"dbo\",Item=\"Dim_Barrage\"]}[Data]",
+                "in",
+                "    dbo_Dim_Barrage"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Hiérarchie Barrage",
+            "levels": [
+              {
+                "name": "Region",
+                "ordinal": 0,
+                "column": "Region"
+              },
+              {
+                "name": "Nom_Barrage",
+                "ordinal": 1,
+                "column": "Nom_Barrage"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Dim_Source",
+        "columns": [
+          {
+            "name": "Source_Key",
+            "dataType": "int64",
+            "sourceColumn": "Source_Key"
+          },
+          {
+            "name": "Nom_Source",
+            "dataType": "string",
+            "sourceColumn": "Nom_Source"
+          },
+          {
+            "name": "Type_Source",
+            "dataType": "string",
+            "sourceColumn": "Type_Source"
+          },
+          {
+            "name": "Categorie_Ressource",
+            "dataType": "string",
+            "sourceColumn": "Categorie_Ressource"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;SONEDE_DW\",",
+                "    dbo_Dim_Source = Source{[Schema=\"dbo\",Item=\"Dim_Source\"]}[Data]",
+                "in",
+                "    dbo_Dim_Source"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Hiérarchie Source",
+            "levels": [
+              {
+                "name": "Categorie_Ressource",
+                "ordinal": 0,
+                "column": "Categorie_Ressource"
+              },
+              {
+                "name": "Type_Source",
+                "ordinal": 1,
+                "column": "Type_Source"
+              },
+              {
+                "name": "Nom_Source",
+                "ordinal": 2,
+                "column": "Nom_Source"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Dim_Pole",
+        "columns": [
+          {
+            "name": "Pole_Key",
+            "dataType": "int64",
+            "sourceColumn": "Pole_Key"
+          },
+          {
+            "name": "Nom_Pole",
+            "dataType": "string",
+            "sourceColumn": "Nom_Pole"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;SONEDE_DW\",",
+                "    dbo_Dim_Pole = Source{[Schema=\"dbo\",Item=\"Dim_Pole\"]}[Data]",
+                "in",
+                "    dbo_Dim_Pole"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Temps",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "Temps_Key",
+            "dataType": "int64",
+            "sourceColumn": "Temps_Key"
+          },
+          {
+            "name": "Date_Complete",
+            "dataType": "dateTime",
+            "isKey": true,
+            "sourceColumn": "Date_Complete"
+          },
+          {
+            "name": "Annee",
+            "dataType": "int64",
+            "sourceColumn": "Annee"
+          },
+          {
+            "name": "Trimestre",
+            "dataType": "int64",
+            "sourceColumn": "Trimestre"
+          },
+          {
+            "name": "Mois",
+            "dataType": "int64",
+            "sourceColumn": "Mois"
+          },
+          {
+            "name": "Nom_Mois",
+            "dataType": "string",
+            "sourceColumn": "Nom_Mois",
+            "sortByColumn": "Mois"
+          },
+          {
+            "name": "Annee_Mois",
+            "dataType": "string",
+            "sourceColumn": "Annee_Mois"
+          },
+          {
+            "name": "Annee_Hydrologique",
+            "dataType": "string",
+            "sourceColumn": "Annee_Hydrologique"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;SONEDE_DW\",",
+                "    dbo_Dim_Temps = Source{[Schema=\"dbo\",Item=\"Dim_Temps\"]}[Data]",
+                "in",
+                "    dbo_Dim_Temps"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Hiérarchie Temps",
+            "levels": [
+              {
+                "name": "Annee",
+                "ordinal": 0,
+                "column": "Annee"
+              },
+              {
+                "name": "Trimestre",
+                "ordinal": 1,
+                "column": "Trimestre"
+              },
+              {
+                "name": "Nom_Mois",
+                "ordinal": 2,
+                "column": "Nom_Mois"
+              }
+            ]
+          },
+          {
+            "name": "Hiérarchie Année hydrologique",
+            "levels": [
+              {
+                "name": "Annee_Hydrologique",
+                "ordinal": 0,
+                "column": "Annee_Hydrologique"
+              },
+              {
+                "name": "Nom_Mois",
+                "ordinal": 1,
+                "column": "Nom_Mois"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Fact_Situation_Barrage",
+        "columns": [
+          {
+            "name": "Temps_Key",
+            "dataType": "int64",
+            "sourceColumn": "Temps_Key"
+          },
+          {
+            "name": "Barrage_Key",
+            "dataType": "int64",
+            "sourceColumn": "Barrage_Key"
+          },
+          {
+            "name": "Reserve_Mm3",
+            "dataType": "double",
+            "sourceColumn": "Reserve_Mm3"
+          },
+          {
+            "name": "Reserve_N1_Mm3",
+            "dataType": "double",
+            "sourceColumn": "Reserve_N1_Mm3"
+          },
+          {
+            "name": "Capacite_Mm3",
+            "dataType": "double",
+            "sourceColumn": "Capacite_Mm3"
+          },
+          {
+            "name": "Taux_Source_Pct",
+            "dataType": "double",
+            "sourceColumn": "Taux_Source_Pct"
+          },
+          {
+            "name": "Apports_Mois_Mm3",
+            "dataType": "double",
+            "sourceColumn": "Apports_Mois_Mm3"
+          },
+          {
+            "name": "Apports_Cumules_Mm3",
+            "dataType": "double",
+            "sourceColumn": "Apports_Cumules_Mm3"
+          },
+          {
+            "type": "calculated",
+            "name": "Ajouter une colonne2",
+            "dataType": "int64",
+            "isDataTypeInferred": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;SONEDE_DW\",",
+                "    dbo_Fact_Situation_Barrage = Source{[Schema=\"dbo\",Item=\"Fact_Situation_Barrage\"]}[Data]",
+                "in",
+                "    dbo_Fact_Situation_Barrage"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Réserve Mm3",
+            "expression": [
+              "",
+              "VAR DerniereCle = MAX ( Fact_Situation_Barrage[Temps_Key] )",
+              "RETURN",
+              "    CALCULATE ( SUM ( Fact_Situation_Barrage[Reserve_Mm3] ), Fact_Situation_Barrage[Temps_Key] = DerniereCle )"
+            ]
+          },
+          {
+            "name": "Réserve N-1 Mm3",
+            "expression": [
+              "",
+              "VAR DerniereCle = MAX ( Fact_Situation_Barrage[Temps_Key] )",
+              "RETURN",
+              "    CALCULATE ( SUM ( Fact_Situation_Barrage[Reserve_N1_Mm3] ), Fact_Situation_Barrage[Temps_Key] = DerniereCle )"
+            ]
+          },
+          {
+            "name": "Capacité Mm3",
+            "expression": [
+              "",
+              "VAR DerniereCle = MAX ( Fact_Situation_Barrage[Temps_Key] )",
+              "RETURN",
+              "    CALCULATE ( SUM ( Fact_Situation_Barrage[Capacite_Mm3] ), Fact_Situation_Barrage[Temps_Key] = DerniereCle )"
+            ]
+          },
+          {
+            "name": "Taux Remplissage",
+            "expression": [
+              "",
+              "VAR DerniereCle = MAX ( Fact_Situation_Barrage[Temps_Key] )",
+              "VAR Cap =",
+              "    CALCULATE ( SUM ( Fact_Situation_Barrage[Capacite_Mm3] ), Fact_Situation_Barrage[Temps_Key] = DerniereCle )",
+              "VAR Res =",
+              "    CALCULATE (",
+              "        SUM ( Fact_Situation_Barrage[Reserve_Mm3] ),",
+              "        Fact_Situation_Barrage[Temps_Key] = DerniereCle,",
+              "        Fact_Situation_Barrage[Capacite_Mm3] <> BLANK ()",
+              "    )",
+              "RETURN",
+              "    DIVIDE ( Res, Cap )"
+            ]
+          },
+          {
+            "name": "Seuil Critique",
+            "expression": " 0.2"
+          },
+          {
+            "name": "Barrages Critiques",
+            "expression": [
+              "",
+              "COUNTROWS (",
+              "    FILTER (",
+              "        VALUES ( Dim_Barrage[Nom_Barrage] ),",
+              "        NOT ISBLANK ( [Taux Remplissage] ) && [Taux Remplissage] < [Seuil Critique]",
+              "    )",
+              ") + 0"
+            ]
+          },
+          {
+            "name": "Variation Réserve N-1",
+            "expression": " DIVIDE ( [Réserve Mm3] - [Réserve N-1 Mm3], [Réserve N-1 Mm3] )"
+          },
+          {
+            "name": "Apports Cumulés Mm3",
+            "expression": [
+              "",
+              "VAR DerniereCle = MAX ( Fact_Situation_Barrage[Temps_Key] )",
+              "RETURN",
+              "    CALCULATE ( SUM ( Fact_Situation_Barrage[Apports_Cumules_Mm3] ), Fact_Situation_Barrage[Temps_Key] = DerniereCle )"
+            ]
+          },
+          {
+            "name": "Nb Barrages",
+            "expression": " DISTINCTCOUNT ( Fact_Situation_Barrage[Barrage_Key] )"
+          }
+        ]
+      },
+      {
+        "name": "Fact_Production_Source",
+        "columns": [
+          {
+            "name": "Temps_Key",
+            "dataType": "int64",
+            "sourceColumn": "Temps_Key"
+          },
+          {
+            "name": "Source_Key",
+            "dataType": "int64",
+            "sourceColumn": "Source_Key"
+          },
+          {
+            "name": "Volume_Produit_Mm3",
+            "dataType": "double",
+            "sourceColumn": "Volume_Produit_Mm3"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;SONEDE_DW\",",
+                "    dbo_Fact_Production_Source = Source{[Schema=\"dbo\",Item=\"Fact_Production_Source\"]}[Data]",
+                "in",
+                "    dbo_Fact_Production_Source"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Volume Produit Mm3",
+            "expression": " SUM ( Fact_Production_Source[Volume_Produit_Mm3] )"
+          },
+          {
+            "name": "Volume Produit N-1 Mm3",
+            "expression": [
+              "",
+              "CALCULATE ( [Volume Produit Mm3], SAMEPERIODLASTYEAR ( Dim_Temps[Date_Complete] ) )"
+            ]
+          },
+          {
+            "name": "Croissance Production",
+            "expression": [
+              "",
+              "DIVIDE ( [Volume Produit Mm3] - [Volume Produit N-1 Mm3], [Volume Produit N-1 Mm3] )"
+            ]
+          },
+          {
+            "name": "Part Source",
+            "expression": [
+              "",
+              "DIVIDE ( [Volume Produit Mm3], CALCULATE ( [Volume Produit Mm3], ALL ( Dim_Source ) ) )"
+            ]
+          },
+          {
+            "name": "Part Dessalement",
+            "expression": [
+              "",
+              "DIVIDE (",
+              "    CALCULATE ( [Volume Produit Mm3], Dim_Source[Categorie_Ressource] = \"Dessalement\" ),",
+              "    [Volume Produit Mm3]",
+              ")"
+            ]
+          },
+          {
+            "name": "Production Pôle Mm3",
+            "expression": " SUM ( Fact_Production_Pole[Production_Mm3] )"
+          }
+        ]
+      },
+      {
+        "name": "Fact_Production_Pole",
+        "columns": [
+          {
+            "name": "Temps_Key",
+            "dataType": "int64",
+            "sourceColumn": "Temps_Key"
+          },
+          {
+            "name": "Pole_Key",
+            "dataType": "int64",
+            "sourceColumn": "Pole_Key"
+          },
+          {
+            "name": "Production_Mm3",
+            "dataType": "double",
+            "sourceColumn": "Production_Mm3"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;SONEDE_DW\",",
+                "    dbo_Fact_Production_Pole = Source{[Schema=\"dbo\",Item=\"Fact_Production_Pole\"]}[Data]",
+                "in",
+                "    dbo_Fact_Production_Pole"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "ec4b5242-146d-4e21-baee-6956340207f3",
+        "fromTable": "Fact_Situation_Barrage",
+        "fromColumn": "Barrage_Key",
+        "toTable": "Dim_Barrage",
+        "toColumn": "Barrage_Key"
+      },
+      {
+        "name": "4e16758f-0535-48af-b902-a16934de75f7",
+        "fromTable": "Fact_Production_Source",
+        "fromColumn": "Source_Key",
+        "toTable": "Dim_Source",
+        "toColumn": "Source_Key"
+      },
+      {
+        "name": "c12507fa-6b9a-4a91-8331-db81cdddf202",
+        "fromTable": "Fact_Production_Pole",
+        "fromColumn": "Pole_Key",
+        "toTable": "Dim_Pole",
+        "toColumn": "Pole_Key"
+      },
+      {
+        "name": "eec6fe87-2b11-4996-801e-14ca560ddcec",
+        "fromTable": "Fact_Production_Pole",
+        "fromColumn": "Temps_Key",
+        "toTable": "Dim_Temps",
+        "toColumn": "Temps_Key"
+      },
+      {
+        "name": "5fdab454-cb5d-4bee-8c01-d17dcedec794",
+        "fromTable": "Fact_Production_Source",
+        "fromColumn": "Temps_Key",
+        "toTable": "Dim_Temps",
+        "toColumn": "Temps_Key"
+      },
+      {
+        "name": "a5b82c35-2b80-4437-8ab6-190369527414",
+        "fromTable": "Fact_Situation_Barrage",
+        "fromColumn": "Temps_Key",
+        "toTable": "Dim_Temps",
+        "toColumn": "Temps_Key"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "800"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}
